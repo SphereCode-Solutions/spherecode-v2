@@ -16,20 +16,14 @@
 
 import { useState } from 'react'
 import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
-import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
+import { Sphere } from '../ui/Fx.jsx'
+import { Sec, Ledger, WorkCards } from '../ui/Editorial.jsx'
 import { EMAIL } from '../seo.js'
 import { IArrow, ICheck } from '../ui/Icons.jsx'
 import WORK from '../../data/work.json'
 
 const FORM = 'https://formspree.io/f/xjglrypl'
 
-const SECTIONS = [
-  ['why', '01', 'Why it is paid'],
-  ['week', '02', 'The week itself'],
-  ['need', '03', 'What we need'],
-  ['end', '04', 'What you end with'],
-  ['start', '05', 'Ask for one'],
-]
 
 const WHY = [
   ['Free work gets staffed like free work',
@@ -165,7 +159,7 @@ function PilotForm() {
                   placeholder="The one or two numbers that would make this worth continuing. If you do not know yet, say so." />
       </div>
 
-      <button type="submit" className="btn btn--ink btn--full" disabled={st === 'busy'}>
+      <button type="submit" className="btn btn--acc btn--full" disabled={st === 'busy'}>
         {st === 'busy' ? 'Sending…' : 'Ask for a pilot week'}
       </button>
       <p className="pf-fine">
@@ -178,9 +172,10 @@ function PilotForm() {
 
 export default function Pilot() {
   return (
-    <Page current="pilot">
+    <Page current="pilot" overlay>
       <div className="pm">
-        <section className="wk-head">
+        <section className="wk-head" data-cover>
+          <Sphere className="sph--side" />
           <div className="wrap">
             <Reveal as="span" className="eyebrow">Pilot week</Reveal>
             <Reveal as="h1" className="d1 wk-h1" delay={60}>
@@ -197,7 +192,7 @@ export default function Pilot() {
                 Book a call instead
               </a>
             </Reveal>
-            <Reveal as="p" className="hero-note" delay={200} style={{ color: 'var(--dim)' }}>
+            <Reveal as="p" className="hero-note" delay={200}>
               <ICheck size={16} />No notice period. No annual contract to sign first.
             </Reveal>
           </div>
@@ -291,8 +286,6 @@ export default function Pilot() {
             day.
           </Reveal>
         </Sec>
-
-        <SectionNav sections={SECTIONS} endSel="#start" />
       </div>
     </Page>
   )
