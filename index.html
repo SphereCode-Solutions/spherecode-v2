@@ -6,10 +6,23 @@
   <title>SphereCode Solutions — Customer support, handled</title>
   <meta name="description" content="Outsourced customer support for ecommerce brands and property management companies. A trained team inside your own tools. Start with a paid pilot week." />
   <link rel="canonical" href="https://spherecode.dev/" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0B0A1F" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- The loader: a night screen with the emblem, lifted by useFx() once the
+       type has landed. Set by script, so without JS (or with reduced
+       motion) there is no loader at all; it lifts itself after 3s whatever
+       happens. -->
+  <style>
+    html.ld body::before{content:"";position:fixed;inset:0;z-index:2000;background:#0B0A1F;transition:opacity .38s cubic-bezier(.2,.8,.21,1)}
+    html.ld body::after{content:"";position:fixed;z-index:2001;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;background:url(/images/favicon-256.png) center/contain no-repeat;mix-blend-mode:lighten;animation:ldp 1.2s cubic-bezier(.2,.8,.21,1) infinite alternate;transition:opacity .25s ease}
+    html.ld-out body::before,html.ld-out body::after{opacity:0;pointer-events:none}
+    @keyframes ldp{from{transform:scale(.92);opacity:.6}to{transform:scale(1);opacity:1}}
+  </style>
+  <script>
+    (function(d){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.classList.add('fx','ld');setTimeout(function(){d.classList.remove('ld','ld-out')},3000)})(document.documentElement)
+  </script>
   <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-256.png" />
   <link rel="apple-touch-icon" href="/images/favicon-256.png" />
 
