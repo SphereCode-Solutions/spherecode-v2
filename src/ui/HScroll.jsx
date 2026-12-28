@@ -1,0 +1,207 @@
+/* =====================================================================
+   The horizontal rail: vertical scroll drives a row of cards sideways.
+
+   The section pins to the viewport, and while you scroll down through it
+   the row slides left by exactly the distance it overflows, so the last
+   card arrives as the section lets go. It is the effect asked for on the
+   home and software pages, built the way every other animation on this
+   site is built:
+
+     The settled state is the CSS default. Without JavaScript, on a touch
+     screen, below 900px, or with reduced motion asked for, this is a plain
+     native scroller with snap points — swipe it, shift-scroll it, tab
+     through it. JS opts the section INTO pinning only once it knows frames
+     are coming and the row really overflows. A dead script can never leave
+     cards stranded off-screen.
+
+   Pinned, the section is made exactly as tall as the viewport plus the
+   overflow, so a pixel of scroll is a pixel of travel: no easing to fight,
+   no scroll-jacking of the wheel. Keyboard users are not left behind —
+   focusing a card that is out of view scrolls the page to the point where
+   that card is on screen.
+
+   Only transform is animated, on one element, inside rAF.
+   ===================================================================== */
+import { useLayoutEffect, useRef } from 'react'
+
+const WANT = '(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+
+export default function HScroll({ id, tone = 'paper', head, label, children, className = '' }) {
+  const sec = useRef(null)
+  const view = useRef(null)
+  const track = useRef(null)
+
+  useLayoutEffect(() => {
+    const s = sec.current, v = view.current, t = track.current
+    if (!s || !v || !t) return
+    const mq = window.matchMedia(WANT)
+    let dist = 0, on = false, raf = 0, hold = 0
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const cards = [...t.children]
+    let lastX = null, lean = 0
+
+    /* The angled motion. Each card's place across the screen, c (-1 at the
+       left edge, 0 at the centre, 1 at the right), sets it on a slope: lower
+       and tipped clockwise on the right, higher and level-going on the
+       left, turned in depth toward the centre and a touch smaller off it.
+       The row also leans (skewX) with how fast it is travelling, and comes
+       back upright, eased, once it stops. Transform only. */
+    const fan = (x) => {
+      if (still.matches) return false
+      const vw = window.innerWidth
+      const v = lastX === null ? 0 : x - lastX
+      lastX = x
+      lean += (Math.max(-9, Math.min(9, v * 0.22)) - lean) * 0.2
+      if (Math.abs(lean) < 0.02) lean = 0
+      for (const el of cards) {
+        const r = el.getBoundingClientRect()
+        const c = Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - vw / 2) / (vw / 2)))
+        const y = c * 54 + c * c * 10
+        el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) rotateZ(${(c * 3.2).toFixed(2)}deg) rotateY(${(c * -11).toFixed(2)}deg) scale(${(1 - Math.abs(c) * 0.05).toFixed(3)})`
+      }
+      return lean !== 0
+    }
+    const unfan = () => { for (const el of cards) el.style.transform = ''; t.classList.remove('is-fan') }
+
+    const update = () => {
+      raf = 0
+      if (!on) return
+      const r = s.getBoundingClientRect()
+      /* the first stretch of the pin is a hold: the row stays put while its
+         first cards reveal and can be looked at, then it starts to travel */
+      const run = r.height - window.innerHeight - hold
+      const p = run > 0 ? Math.min(1, Math.max(0, (-r.top - hold) / run)) : 0
+      const x = -p * dist
+      const going = fan(x)
+      t.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${(-lean).toFixed(2)}deg)`
+      s.style.setProperty('--hs-p', p.toFixed(4))
+      if (going) raf = requestAnimationFrame(update)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    /* not pinned (touch, narrow): the native scroller gets the same angles */
+    let vraf = 0
+    const native = () => { vraf = 0; if (!on && fan(-v.scrollLeft)) vraf = requestAnimationFrame(native) }
+    const onView = () => { if (!on && !vraf) vraf = requestAnimationFrame(native) }
+
+    const measure = () => {
+      if (!still.matches) t.classList.add('is-fan'); else unfan()
+      if (!mq.matches) { stop(); onView(); return }
+      // the track is max-content wide in both modes, so this reads the same
+      // whether or not the section is pinned yet
+      dist = Math.max(0, t.scrollWidth - v.clientWidth)
+      if (dist < 48) { stop(); onView(); return }
+      s.style.setProperty('--hs-dist', dist + 'px')
+      hold = Math.round(window.innerHeight * 0.75)
+      s.style.setProperty('--hs-hold', hold + 'px')
+      if (!on) { on = true; s.classList.add('is-pin'); v.scrollLeft = 0 }
+      fit()
+      update()
+    }
+    /* the stage is one screen tall: the cards get what the head and the
+       foot leave of it, so a tall head is never pushed up under the header */
+    const fit = () => {
+      const st = s.querySelector('.hs-stick')
+      if (!st) return
+      const cs = getComputedStyle(st)
+      const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+      const head = s.querySelector('.hs-head'), foot = s.querySelector('.hs-foot')
+      const hm = head ? head.offsetHeight + parseFloat(getComputedStyle(head).marginBottom) : 0
+      const fh = foot ? foot.offsetHeight + parseFloat(getComputedStyle(foot).marginTop || 0) : 0
+      s.style.setProperty('--hs-room', Math.max(240, st.clientHeight - pad - hm - fh - 8) + 'px')
+    }
+    const stop = () => {
+      if (!on) return
+      on = false
+      s.classList.remove('is-pin')
+      s.style.removeProperty('--hs-dist')
+      s.style.removeProperty('--hs-hold')
+      s.style.removeProperty('--hs-room')
+      t.style.transform = ''
+    }
+
+    /* a card focused from the keyboard is brought on screen by scrolling the
+       page to the point in the pin where it is visible */
+    const onFocus = (e) => {
+      if (!on) return
+      // .hs-track is position:relative, so a card's offsetLeft is its x in the row
+      const card = e.target.closest('.hs-card')
+      if (!card) return
+      const left = card.offsetLeft
+      const want = Math.min(dist, Math.max(0, left - parseFloat(getComputedStyle(t).paddingLeft || 0)))
+      const run = s.offsetHeight - window.innerHeight - hold
+      const top = s.getBoundingClientRect().top + window.scrollY + hold + (dist ? (want / dist) * run : 0)
+      window.scrollTo({ top, behavior: 'auto' })
+    }
+
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(t); ro.observe(v)
+    const hd = s.querySelector('.hs-head'); if (hd) ro.observe(hd)
+    mq.addEventListener('change', measure)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    v.addEventListener('scroll', onView, { passive: true })
+    window.addEventListener('scroll', onView, { passive: true })
+    t.addEventListener('focusin', onFocus)
+    return () => {
+      ro.disconnect()
+      mq.removeEventListener('change', measure)
+      window.removeEventListener('scroll', onScroll)
+      v.removeEventListener('scroll', onView)
+      window.removeEventListener('scroll', onView)
+      t.removeEventListener('focusin', onFocus)
+      if (raf) cancelAnimationFrame(raf)
+      if (vraf) cancelAnimationFrame(vraf)
+      stop(); unfan()
+    }
+  }, [])
+
+  return (
+    <section ref={sec} id={id} className={('hs hs--' + tone + ' ' + className).trim()}
+             aria-labelledby={id ? id + '-h' : undefined}>
+      <div className="hs-stick">
+        {head && <div className="wrap hs-head">{head}</div>}
+        <div className="hs-view" ref={view} role="region" aria-label={label} tabIndex={-1}>
+          <ul className="hs-track" ref={track}>{children}</ul>
+        </div>
+        <div className="wrap hs-foot" aria-hidden="true">
+          <span className="hs-bar"><i /></span>
+          <span className="hs-hint mono">Scroll</span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* The rail's head, laid out like an editorial section's (number in the
+   margin, heading, one line of prose) so a rail reads as a chapter of the
+   same page rather than as a widget dropped into it. `aside` sits hard
+   right on the same baseline — a link onward, usually. */
+export function RailHead({ id, n, title, children, lead, note, aside }) {
+  return (
+    <div className="hs-head-in">
+      {n && <span className="hs-n mono" aria-hidden="true">{n}</span>}
+      <div className="hs-head-t">
+        <h2 className="d2 hs-h" id={id + '-h'}>{title}</h2>
+        {lead && <p className="hs-p">{lead}</p>}
+        {children && <p className="hs-p">{children}</p>}
+      </div>
+      {(note || aside) && (
+        <div className="hs-aside">
+          {note && <p className="hs-note"><span className="pm-note-l mono">Note</span>{note}</p>}
+          {aside}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* One card in the rail. `wide` doubles the measure for a card that carries
+   a screenshot; `end` is the closing card that links on. */
+export function HCard({ children, wide = false, end = false, className = '' }) {
+  return (
+    <li className={('hs-card' + (wide ? ' hs-card--wide' : '') + (end ? ' hs-card--end' : '')
+      + ' ' + className).trim()}>
+      {children}
+    </li>
+  )
+}

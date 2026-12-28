@@ -15,15 +15,17 @@
    data/work.json which renders nothing at all until a real one exists.
    ===================================================================== */
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
+import { Sphere } from '../ui/Fx.jsx'
 import { WorkCards } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import WORK from '../../data/work.json'
 
 export default function Work() {
   return (
-    <Page current="work">
+    <Page current="work" overlay>
       <div className="pm wk">
-        <section className="wk-head">
+        <section className="wk-head" data-cover>
+          <Sphere className="sph--side" />
           <div className="wrap">
             <Reveal as="span" className="eyebrow">Work we already run</Reveal>
             <Reveal as="h1" className="d1 wk-h1" delay={60}>

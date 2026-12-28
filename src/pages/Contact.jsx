@@ -17,18 +17,14 @@
 
 import { useState } from 'react'
 import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
-import { Sec, SectionNav, Ledger } from '../ui/Editorial.jsx'
+import { Sphere } from '../ui/Fx.jsx'
+import { Sec, Ledger } from '../ui/Editorial.jsx'
 import { EMAIL, PHONE, OFFICES } from '../seo.js'
 import { BOOKING_URL } from '../config.js'
 import { IArrow, ICheck } from '../ui/Icons.jsx'
 
 const FORM = 'https://formspree.io/f/xjglrypl'
 
-const SECTIONS = [
-  ['send', '01', 'Send a message'],
-  ['direct', '02', 'Direct lines'],
-  ['next', '03', 'What happens next'],
-]
 
 /* A real sequence, so these rows carry their own named markers rather than
    a running count. */
@@ -109,7 +105,7 @@ function ContactForm() {
                   placeholder="Which queue, roughly how many conversations a week, and the hours you need covered. If you do not know the numbers yet, say so — that is a normal place to start." />
       </div>
 
-      <button type="submit" className="btn btn--ink btn--full" disabled={st === 'busy'}>
+      <button type="submit" className="btn btn--acc btn--full" disabled={st === 'busy'}>
         {st === 'busy' ? 'Sending…' : 'Send message'}
       </button>
       <p className="pf-fine">
@@ -122,9 +118,10 @@ function ContactForm() {
 
 export default function Contact() {
   return (
-    <Page current="contact">
+    <Page current="contact" overlay>
       <div className="pm">
-        <section className="wk-head">
+        <section className="wk-head" data-cover>
+          <Sphere className="sph--side" />
           <div className="wrap">
             <Reveal as="span" className="eyebrow">Contact</Reveal>
             <Reveal as="h1" className="d1 wk-h1" delay={60}>
@@ -143,7 +140,7 @@ export default function Contact() {
             </Reveal>
             {/* Booking link not set yet — set BOOKING_URL in src/config.js and this note goes. */}
             {!BOOKING_URL && (
-              <Reveal as="p" className="hero-note" delay={200} style={{ color: 'var(--dim)' }}>
+              <Reveal as="p" className="hero-note" delay={200}>
                 <ICheck size={16} />Prefer a calendar? Send a note and we will reply with times.
               </Reveal>
             )}
@@ -221,8 +218,6 @@ export default function Contact() {
             </Reveal>
           </div>
         </section>
-
-        <SectionNav sections={SECTIONS} endSel=".pm-cta" />
       </div>
     </Page>
   )

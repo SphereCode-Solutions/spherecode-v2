@@ -8,9 +8,9 @@
    day the ecommerce page needed them too, which is why the class prefix is
    still pm-: the stylesheet treats it as the shared editorial namespace.
    ===================================================================== */
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { Reveal } from './Shell.jsx'
-import { IArrow, IChevron } from './Icons.jsx'
+import { IArrow } from './Icons.jsx'
 import { Logo } from './BrandLogos.jsx'
 
 export function Sec({ id, n, title, children, notes, full, wide = false }) {
@@ -25,7 +25,9 @@ export function Sec({ id, n, title, children, notes, full, wide = false }) {
         <div className="pm-notes">
           {(notes || []).map(([label, body, source, url]) => (
             <Reveal className="pm-note" key={label}>
-              <span className="pm-note-l mono">[ {label} ]</span>
+              {/* the label used to point at a margin number ("01.A"); with the
+                  numbers gone it just says what this is */}
+              <span className="pm-note-l mono">Note</span>
               <p>{body}</p>
               {source && (
                 <p className="pm-note-s mono">
@@ -43,9 +45,6 @@ export function Sec({ id, n, title, children, notes, full, wide = false }) {
   )
 }
 
-/* A contents pill that tracks the section you are in. It takes its list from
-   the page rather than owning one, and stands down over the closing CTA,
-   where it would sit on top of the copy instead of beside it. */
 /* ============================================================ logo wall ===
    One row of marks, every one at the same height and in one grey.
 
@@ -339,73 +338,6 @@ export function WorkCards({ clients, heading, lede, nums = true, hl: NH = 'h3' }
           </Reveal>
         ))}
       </ul>
-    </div>
-  )
-}
-
-export function SectionNav({ sections, endSel = '.pm-cta' }) {
-  const [at, setAt] = useState(-1)
-  const [open, setOpen] = useState(false)
-  const box = useRef(null)
-
-  useEffect(() => {
-    let raf = 0
-    const read = () => {
-      raf = 0
-      const line = window.innerHeight * 0.4
-      let found = -1
-      sections.forEach(([id], i) => {
-        const n = document.getElementById(id)
-        if (n && n.getBoundingClientRect().top <= line) found = i
-      })
-      // stand down over the closing CTA and the footer, where it would sit
-      // on top of the copy instead of beside it
-      const end = document.querySelector(endSel)
-      if (end && end.getBoundingClientRect().top < window.innerHeight * 0.85) found = -1
-      setAt(found)
-    }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(read) }
-    read()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!open) return
-    const away = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false) }
-    const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('pointerdown', away)
-    document.addEventListener('keydown', esc)
-    return () => {
-      document.removeEventListener('pointerdown', away)
-      document.removeEventListener('keydown', esc)
-    }
-  }, [open])
-
-  // nothing to point at until the first section is behind you
-  const cur = at < 0 ? null : sections[at]
-
-  return (
-    <div className={'pm-secnav' + (cur ? ' show' : '')} ref={box}>
-      <div className={'pm-secnav-list' + (open ? ' open' : '')}>
-        {sections.map(([id, n, label]) => (
-          <a key={id} href={'#' + id} onClick={() => setOpen(false)}
-             aria-current={cur && cur[0] === id ? 'true' : undefined}>
-            <i className="mono">{n}</i>{label}
-          </a>
-        ))}
-      </div>
-      <button type="button" className="pm-secnav-btn" aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}>
-        <i className="mono">{cur ? cur[1] : '—'}</i>
-        <span>{cur ? cur[2] : 'Contents'}</span>
-        <IChevron cls="chev" />
-      </button>
     </div>
   )
 }

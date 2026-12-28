@@ -76,6 +76,49 @@ stalled observer, a script error or `prefers-reduced-motion` therefore leaves
 content visible rather than stranded. If you add motion, follow the same shape —
 the reverse has broken this page twice.
 
+The horizontal rails (`src/ui/HScroll.jsx`, used on the home and software
+pages) follow the same rule. By default a rail is a native swipe scroller with
+snap points. On a desktop with a fine pointer and motion allowed, the section
+pins and vertical scroll moves the row sideways, one pixel for one pixel.
+Keyboard focus scrolls the page so the focused card is on screen.
+
+Covers are lit Averlo's way: one long, slowly drifting beam of light in the
+emblem's indigo, under film grain, with the emblem itself in CSS 3D in front
+of it: the star, the turning torus and two orbits carrying their beads
+(`Sphere` in `Fx.jsx`). Ecommerce and Software pass `plain` and keep only
+the light, because their covers carry drawings of their own. On the way
+into the footer, Averlo's arch (`FootArch`, ported from how their page
+draws it): a small canvas sticky at the top of the footer paints a soft
+bell-shaped arch of lilac and indigo that rises with the scroll, pins, climbs
+off the top and fades to uncover the footer. It trails the scroll slightly,
+so it flows on for a moment after the wheel stops, and runs back down the
+same way. Images (and the drawn figures that stand in for one) reveal with a
+slow diagonal sweep led by a white and lilac blade, settling from a zoom
+and tilt; it follows the scroll both ways, and in a pinned rail the cards
+open one after another once the rail has locked (`scrub` in `Fx.jsx`). In the rails, cards ride a diagonal,
+tilt and turn in depth as they cross the screen, and the row leans with the
+speed of the scroll (`HScroll.jsx`). The footer's `Deck` stacks the real
+work screenshots as cards: the front card lifts off and goes to the back
+every few seconds, the deck leans toward the pointer, and it pauses on hover
+and on its own button.
+
+The header and footer follow Averlo's patterns, rebuilt in SphereCode's own
+colours. The header is a row of equal glass tiles: Services and Contact
+open stacks of cards, and two live clocks show the Islamabad desk's time and
+the visitor's own. The footer is one screen of night that starts below the
+fixed bar. `useFx()` also runs the loader (set up in `index.html`), smooth
+wheel scrolling, the heading mask reveals, the eyebrow decode, the picture
+wipes and the cue: the device's own pointer, with a small one-word card on a
+hairline that trails it and names the section or card underneath (the words
+are in `CUE_CARDS` and `CUE_IDS` in `Fx.jsx`; any element can set its own
+with `data-cue`). All of it is skipped under reduced motion.
+
+Brand motion lives in `src/ui/Fx.jsx`: the 3D sphere behind every cover, the
+cursor spotlight on cards and the parallax. Every moving rule in the
+stylesheet hangs off `html.fx`, which is only set when motion is allowed, so
+reduced motion leaves a finished, still page. The colours all come from the
+emblem; the tokens at the top of `src/styles.css` list them.
+
 ## Before any of this goes live
 
 - [ ] `CALENDLY` in `src/seo.js` is empty, so every "Book a call" falls back to

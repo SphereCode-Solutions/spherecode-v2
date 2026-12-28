@@ -16,11 +16,14 @@
    than its equivalent on either industry page. It is the same editorial kit:
    numbered margin marks, a prose column, side notes, full-measure figures.
    ===================================================================== */
-import { useEffect, useState } from 'react'
-import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
+import { Fragment, useEffect, useLayoutEffect, useState } from 'react'
+import { BASE, Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
-import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants, WorkCards } from '../ui/Editorial.jsx'
+import { Sec, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
+import HScroll, { HCard, RailHead } from '../ui/HScroll.jsx'
+import { PlanVsActual, Signals } from '../ui/Figures.jsx'
+import { Sphere } from '../ui/Fx.jsx'
 import HOME from '../../data/home.json'
 import CONVOS from '../../data/convos.json'
 import STACK from '../../data/stack.json'
@@ -29,19 +32,6 @@ import COST from '../../data/cost.json'
 import VA from '../../data/assistants.json'
 import WORK from '../../data/work.json'
 
-const SECTIONS = [
-  ['hours', '01', 'The hours'],
-  ['work', '02', 'Work we run'],
-  ['build', '03', 'Software we build'],
-  ['who', '04', 'Which one are you'],
-  ['cost', '05', 'What it costs'],
-  ['handle', '06', 'What we handle'],
-  ['convos', '07', 'Conversations'],
-  ['tools', '08', 'Your tools'],
-  ['how', '09', 'How it works'],
-  ['assistants', '10', 'Add an assistant'],
-  ['faq', '11', 'Questions'],
-]
 
 /* ---------------------------------------------- the hero confluence ---
    Two bundles of lanes, one from a store and one from a building, arriving
@@ -138,15 +128,41 @@ function Fork() {
    version of it, and it sits straight after the work cards because those
    cards are where SiteTrack is first mentioned. */
 const BUILDS = [
-  ['SiteTrack',
-   'A construction programme management system: every project\u2019s progress, contracts and payments in one place, with a field app that keeps working without a signal. Built for FAHHM.'],
-  ['A clinic management system',
-   'The queue, the patients, the stock and the money on one screen, run by the people at the front desk rather than by a developer.'],
-  ['Storefronts and sites',
-   'Surkhab\u2019s Shopify store and FAHHM\u2019s website. Built so the owner can change a price or a product without booking us first.'],
-  ['AI inside a channel you already have',
-   'We implemented the AI that answers live chat on Frontier Windows\u2019 site. The trained team takes whatever it hands over.'],
+  { t: 'SiteTrack', fig: <PlanVsActual />,
+    b: 'A construction programme management system: every project\u2019s progress, contracts and payments in one place, with a field app that keeps working without a signal. Built for FAHHM.' },
+  { t: 'A clinic management system',
+    shot: ['shot-clinic.jpg', 1700, 1062, 'The clinic dashboard: today\u2019s visits, the live queue and a visit statistics chart, on demo data.'],
+    b: 'The queue, the patients, the stock and the money on one screen, run by the people at the front desk rather than by a developer.' },
+  { t: 'Storefronts and sites',
+    shot: ['shot-surkhab.jpg', 1600, 956, 'Surkhab\u2019s Shopify storefront: a seasonal sale banner over the shop navigation.'],
+    b: 'Surkhab\u2019s Shopify store and FAHHM\u2019s website. Built so the owner can change a price or a product without booking us first.' },
+  { t: 'AI inside a channel you already have', fig: <Signals />,
+    b: 'We implemented the AI that answers live chat on Frontier Windows\u2019 site. The trained team takes whatever it hands over.' },
 ]
+
+/* ------------------------------------------------- the hero headline ---
+   Two lines, each in its own mask, rising once on load. It is the page's
+   one orchestrated moment, so nothing else on the cover moves with it. The
+   settled state is the CSS default; .is-in is only withheld (and so the
+   lines only start low) once JS knows motion is wanted. */
+function HeroTitle() {
+  const [ready, setReady] = useState(false)
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return
+    setReady(true)
+  }, [])
+  const lines = [['Someone answers.', ''], ['Every time.', 'muted']]
+  return (
+    <h1 className={'d1 hm-h1' + (ready ? ' is-anim' : '')}>
+      {lines.map(([t, cls], i) => (
+        <Fragment key={t}>
+          <span className="ln" style={{ '--i': i }}><span className={cls || undefined}>{t}</span></span>
+          {i < lines.length - 1 && ' '}
+        </Fragment>
+      ))}
+    </h1>
+  )
+}
 
 const PICKED = HOME.convos.map(([set, id, tab]) => ({
   ...CONVOS[set].find((c) => c.id === id),
@@ -163,31 +179,39 @@ export default function Home() {
   return (
     <Page current="home" overlay>
       <div className="pm hm">
-        {/* ------------------------------------------------------- hero */}
+        {/* ------------------------------------------------------- hero ---
+            Averlo's cover: the headline set as large as the measure allows,
+            a hairline across the lower third, and the facts in a row of
+            columns under it — what we do, the two doors, and the action. */}
         <section className="pm-hero hm-hero" data-cover>
-          <div className="wrap pm-hero-in">
-            <div className="pm-hero-t">
-              <Reveal as="span" className="eyebrow">
-                Customer support, staffed and run by us
-              </Reveal>
-              <Reveal as="h1" className="d1 pm-h1" delay={60}>
-                Someone answers.{' '}
-                <span className="muted">Every time.</span>
-              </Reveal>
-              <Reveal as="p" className="lede pm-lede" delay={120}>
+          <Sphere className="sph--hero" />
+          <div className="wrap hm-hero-in">
+            <div className="hm-hero-top">
+              <span className="eyebrow">Customer support, staffed and run by us</span>
+              <HeroTitle />
+            </div>
+
+            <div className="hm-info">
+              <p className="hm-info-lede">
                 A trained team that answers every customer and resident, in your name, inside
                 your tools, with AI handling the simple repeat questions. For ecommerce brands
                 and property management companies.
-              </Reveal>
-              <Reveal className="btn-row" delay={180}>
-                <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
+              </p>
+              <a className="hm-door" href={href('ecommerce')}>
+                <span className="mono">If you sell</span>
+                <b>Ecommerce brands <IArrow size={15} /></b>
+              </a>
+              <a className="hm-door" href={href('property')}>
+                <span className="mono">If you manage</span>
+                <b>Property management <IArrow size={15} /></b>
+              </a>
+              <div className="hm-info-cta">
+                <a className="btn btn--acc" href={bookHref()} {...bookAttrs()}>
                   Book a 15-minute call <IArrow />
                 </a>
                 <a className="btn btn--ghost" href="#who">Which one are you?</a>
-              </Reveal>
+              </div>
             </div>
-
-            <Reveal className="hm-hero-art" delay={260}><Confluence /></Reveal>
           </div>
         </section>
 
@@ -209,44 +233,74 @@ export default function Home() {
           </Reveal>
         </Sec>
 
-        {/* --------------------------------------------------- 02 work */}
-        <Sec
-          id="work" n="02"
-          title={<>Work we <span className="muted">already run.</span></>}
-          notes={[['02.A',
-            'No logos borrowed, no numbers we did not measure, and no quotes until the people who would be quoted have written them. Every company here approved being named.']]}
-          full={<>
-            <WorkCards clients={WORK.clients} />
-            <Reveal className="work-more">
-              <a href={href('work')}>All three, in full <IArrow /></a>
-            </Reveal>
-          </>}
-          wide
+        {/* --------------------------------------------------- 02 work ---
+            The three accounts as a pinned rail on the night band: scroll
+            down and the clients slide past. Each card is the same spec
+            sheet as /work, cut to the facts that compare. */}
+        <HScroll
+          id="work" tone="night" label="Client accounts we run"
+          head={
+            <RailHead id="work" n="02"
+              title={<>Work we <span className="muted">already run.</span></>}
+              note="No logos borrowed, no numbers we did not measure, and no quotes until the people who would be quoted have written them. Every company here approved being named."
+              aside={<a className="hs-link" href={href('work')}>All three, in full <IArrow size={15} /></a>}>
+              Three accounts running right now, described in facts you can check. Every company
+              here approved being named.
+            </RailHead>
+          }
         >
-          <Reveal as="p" className="pm-p">
-            Three accounts running right now, described in facts you can check.
-          </Reveal>
-        </Sec>
+          {WORK.clients.map((c) => (
+            <HCard key={c.id} className="hs-card--client">
+              <span className="hs-tag mono">{c.tag}</span>
+              <h3 className="hs-name">{c.name}</h3>
+              <p className="hs-card-p">{c.line}</p>
+              <dl className="hs-facts">
+                {c.facts.map(([k, v]) => (
+                  <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>
+                ))}
+              </dl>
+              <a className="hs-ext mono" href={c.url} target="_blank" rel="noopener noreferrer">
+                {c.url.replace(/^https?:\/\//, '')} <IArrow size={13} />
+                <span className="sr"> (opens in a new tab)</span>
+              </a>
+            </HCard>
+          ))}
+          <HCard end>
+            <p className="hs-end-p">The full spec sheet for each account, and what we built for two of them.</p>
+            <a className="btn btn--onband" href={href('work')}>See the work <IArrow /></a>
+          </HCard>
+        </HScroll>
 
-        {/* ------------------------------------------------- 03 build */}
-        <Sec
-          id="build" n="03"
-          /* the nbsp keeps "Not only" together: without it the first line ended
-     on a stranded "Not" at every desktop width */
-          title={<>We also build it. <span className="muted">Not&nbsp;only answer on it.</span></>}
-          notes={[['03.A',
-            'A support desk finds out what is broken in a business before anyone else does, because the customers say so. Several of these started as a problem our own team kept running into.']]}
-          full={<Ledger items={BUILDS} plain />}
-          wide
+        {/* ------------------------------------------------- 03 build ---
+            Four builds, each with a face: a screenshot off the running
+            software where there is one, the drawn figure where there is
+            not. Never a stock image standing in for either. */}
+        <HScroll
+          id="build" label="Software we have built"
+          head={
+            <RailHead id="build" n="03"
+              /* the nbsp keeps "Not only" together on one line */
+              title={<>We also build it. <span className="muted">Not&nbsp;only answer on it.</span></>}
+              note="A support desk finds out what is broken in a business before anyone else does, because the customers say so. Several of these started as a problem our own team kept running into."
+              aside={<a className="hs-link" href={href('software')}>What we build, and what we shipped <IArrow size={15} /></a>}>
+              Operations software, clinic systems, dashboards, storefronts and the AI that
+              answers inside them. Several started as a problem our own team kept running into.
+            </RailHead>
+          }
         >
-          <Reveal as="p" className="pm-p">
-            Operations software, clinic systems, dashboards, storefronts and the AI that answers
-            inside them.
-          </Reveal>
-          <Reveal className="work-more" delay={60}>
-            <a href={href('software')}>What we build, and what we shipped <IArrow /></a>
-          </Reveal>
-        </Sec>
+          {BUILDS.map((x) => (
+            <HCard key={x.t} wide className="hs-card--build">
+              <div className="hs-face">
+                {x.shot
+                  ? <img src={BASE + 'images/' + x.shot[0]} width={x.shot[1]} height={x.shot[2]}
+                         alt={x.shot[3]} loading="lazy" decoding="async" />
+                  : x.fig}
+              </div>
+              <h3 className="hs-card-h">{x.t}</h3>
+              <p className="hs-card-p">{x.b}</p>
+            </HCard>
+          ))}
+        </HScroll>
 
         {/* ---------------------------------------------------- 02 who */}
         <Sec
@@ -254,7 +308,7 @@ export default function Home() {
           title={<>Two kinds of business. <span className="muted">The same job.</span></>}
           notes={[['04.A',
             'An ecommerce queue and a property queue look different and are not: somebody writes outside your hours, the answer has to come from your rules rather than a guess, and the work after the reply has to happen inside your own system.']]}
-          full={<Fork />}
+          full={<><Reveal className="hm-who-art"><Confluence /></Reveal><Fork /></>}
           wide
         >
           <Reveal as="p" className="pm-p">
@@ -407,8 +461,6 @@ export default function Home() {
             </Reveal>
           </div>
         </section>
-
-        <SectionNav sections={SECTIONS} />
       </div>
     </Page>
   )

@@ -19,16 +19,12 @@
    halves and the lede links to /software/ rather than pretending otherwise. */
 
 import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
-import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
+import { Sphere } from '../ui/Fx.jsx'
+import { Sec, Ledger, WorkCards } from '../ui/Editorial.jsx'
 import { OFFICES } from '../seo.js'
 import { IArrow } from '../ui/Icons.jsx'
 import WORK from '../../data/work.json'
 
-const SECTIONS = [
-  ['people', '01', 'Who answers'],
-  ['practice', '02', 'Day to day'],
-  ['where', '03', 'Where we work'],
-]
 
 /* Principles, not a sequence — so the rows carry no running number. */
 const PEOPLE = [
@@ -67,9 +63,10 @@ const WHERE = [
 
 export default function About() {
   return (
-    <Page current="about">
+    <Page current="about" overlay>
       <div className="pm">
-        <section className="wk-head">
+        <section className="wk-head" data-cover>
+          <Sphere className="sph--side" />
           <div className="wrap">
             <Reveal as="span" className="eyebrow">About</Reveal>
             <Reveal as="h1" className="d1 wk-h1" delay={60}>
@@ -166,8 +163,6 @@ export default function About() {
             </Reveal>
           </div>
         </section>
-
-        <SectionNav sections={SECTIONS} />
       </div>
     </Page>
   )

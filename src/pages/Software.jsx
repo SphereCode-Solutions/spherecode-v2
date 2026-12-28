@@ -32,15 +32,13 @@
 
 import { useEffect, useState } from 'react'
 import { BASE, Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
-import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
+import { Sec, Ledger, WorkCards } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
+import { PlanVsActual, Signals } from '../ui/Figures.jsx'
+import HScroll, { HCard, RailHead } from '../ui/HScroll.jsx'
 import WORK from '../../data/work.json'
+import { Sphere } from '../ui/Fx.jsx'
 
-const SECTIONS = [
-  ['build', '01', 'What we build'],
-  ['shipped', '02', 'What we shipped'],
-  ['how', '03', 'How we work'],
-]
 
 /* ------------------------------------------------------- the hero art ---
    A screen that assembles itself. Every other hero on this site draws lines
@@ -137,47 +135,6 @@ function Rig() {
         A wireframe <i>&middot;</i> the real ones are below
       </figcaption>
     </figure>
-  )
-}
-
-/* ------------------------------------------------------- panel figures ---
-   For the two builds we cannot screenshot. Both are shapes in the page's
-   own line weight, not charts: no axis, no scale, no number anywhere, so
-   there is nothing to source and nothing to mistake for a claim. */
-function PlanVsActual() {
-  /* the fill is never longer than its track: a bar that overran read as a
-     rendering fault rather than as being ahead of plan */
-  const rows = [[100, 88], [93, 89], [97, 62], [85, 79], [100, 44], [78, 70], [89, 56], [71, 32]]
-  return (
-    <div className="sw-fig sw-fig--bars" aria-hidden="true">
-      {rows.map(([plan, actual], i) => (
-        <div className="sw-bar" key={i}>
-          <span className="sw-bar-plan" style={{ width: plan + '%' }} />
-          <span className={'sw-bar-act' + (i === 4 ? ' is-acc' : '')} style={{ width: actual + '%' }} />
-        </div>
-      ))}
-      <p className="sw-fig-cap mono">Planned <i>&middot;</i> actually built</p>
-    </div>
-  )
-}
-
-function Signals() {
-  const pts = [4, 26, 18, 44, 38, 70, 62, 92]
-  const d = pts.map((v, i) => `${i === 0 ? 'M' : 'L'}${(i / (pts.length - 1)) * 300} ${96 - v * 0.82}`).join(' ')
-  return (
-    <div className="sw-fig sw-fig--sig" aria-hidden="true">
-      <svg viewBox="0 0 300 100" className="sw-sig-svg">
-        {[24, 48, 72].map((y) => <line key={y} className="sw-sig-rule" x1="0" y1={y} x2="300" y2={y} />)}
-        <path className="sw-sig-line" d={d} />
-        <circle className="sw-sig-dot" cx="300" cy={96 - 92 * 0.82} r="4" />
-      </svg>
-      <ul className="sw-sig-tiles">
-        <li><span /><span /></li>
-        <li><span /><span /></li>
-        <li><span /><span /></li>
-      </ul>
-      <p className="sw-fig-cap mono">One view <i>&middot;</i> whoever is asking</p>
-    </div>
   )
 }
 
@@ -332,6 +289,7 @@ export default function Software() {
       <div className="pm sw">
         {/* ------------------------------------------------------- hero */}
         <section className="pm-hero sw-hero" data-cover>
+          <Sphere className="sph--side" plain />
           <div className="wrap pm-hero-in">
             <div className="pm-hero-t">
               <Reveal as="span" className="eyebrow">Software development</Reveal>
@@ -358,21 +316,33 @@ export default function Software() {
 
         <Strip label="Already building for" />
 
-        {/* ------------------------------------------------- 01 build */}
-        <Sec
-          id="build" n="01"
-          title={<>Six kinds of thing, <span className="muted">all of them shipped.</span></>}
-          notes={[['01.A',
-            'Nothing on this list is a capability we have only read about. Each line names work that is running for somebody, and section 02 opens four of them up \u2014 three of those photographed off the software itself.']]}
-          full={<Ledger items={BUILD} plain />}
-          wide
+        {/* ------------------------------------------------- 01 build ---
+            The six kinds of thing, as a pinned rail: scroll down and the row
+            runs sideways. Not numbered — they are concurrent, not a
+            sequence — so each card leads with its name, not a counter. */}
+        <HScroll
+          id="build" label="Six kinds of software we build"
+          head={
+            <RailHead id="build" n="01"
+              title={<>Six kinds of thing, <span className="muted">all of them shipped.</span></>}
+              note={'Nothing on this list is a capability we have only read about. Each line names work that is running for somebody, and section 02 opens four of them up \u2014 three of those photographed off the software itself.'}>
+              We are not a software house that will build anything. We build the kinds of thing we
+              have built before, for businesses whose work we understand because we answer their
+              customers.
+            </RailHead>
+          }
         >
-          <Reveal as="p" className="pm-p">
-            We are not a software house that will build anything. We build the kinds of thing we
-            have built before, for businesses whose work we understand because we answer their
-            customers.
-          </Reveal>
-        </Sec>
+          {BUILD.map(([t, b]) => (
+            <HCard key={t} className="hs-card--kind">
+              <h3 className="hs-card-h">{t}</h3>
+              <p className="hs-card-p">{b}</p>
+            </HCard>
+          ))}
+          <HCard end>
+            <p className="hs-end-p">Four of these, opened up and photographed off the software itself.</p>
+            <a className="btn btn--acc" href="#shipped">See what we shipped <IArrow /></a>
+          </HCard>
+        </HScroll>
 
         {/* ----------------------------------------------- 02 shipped */}
         <Sec
@@ -431,8 +401,6 @@ export default function Software() {
             </Reveal>
           </div>
         </section>
-
-        <SectionNav sections={SECTIONS} />
       </div>
     </Page>
   )
