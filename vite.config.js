@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { PAGES, ROUTED } from './src/config/pages.js'
 
 const root = dirname(fileURLToPath(import.meta.url))
@@ -34,8 +35,31 @@ const stripNotes = () => ({
   },
 })
 
+/* The offline service worker (src/service-worker/sw.template.js), written
+   into the build with this build's file list and a version taken from their
+   contents, so every deploy gets a fresh cache and nothing stale survives it.
+   Pages are listed by their directory URL (about/ for about/index.html). A
+   few pictures most pages show are saved up front; the rest as they are seen. */
+const PRECACHE_IMAGES = ['images/favicon-256.png', 'images/shot-surkhab-960.jpg',
+  'images/shot-fahhm-960.jpg', 'images/shot-clinic-960.jpg', 'images/property-night.jpg']
+const serviceWorker = () => ({
+  name: 'service-worker',
+  apply: 'build',
+  enforce: 'post',   // after Vite has added the HTML pages to the bundle
+  generateBundle(_, bundle) {
+    const files = Object.keys(bundle).filter((f) => !f.endsWith('.map')).sort()
+    const hash = createHash('sha1')
+    for (const f of files) hash.update(f).update(bundle[f].code || bundle[f].source || '')
+    const urls = files.map((f) => (f === 'index.html' ? './' : f.replace(/index\.html$/, '')))
+    const source = readFileSync(resolve(root, 'src/service-worker/sw.template.js'), 'utf8')
+      .replace("'__VERSION__'", JSON.stringify(hash.digest('hex').slice(0, 12)))
+      .replace('__PRECACHE__', JSON.stringify([...urls, ...PRECACHE_IMAGES]))
+    this.emitFile({ type: 'asset', fileName: 'sw.js', source })
+  },
+})
+
 export default defineConfig(({ command }) => ({
-  plugins: [react(), ...(command === 'build' ? [stripNotes()] : [])],
+  plugins: [react(), ...(command === 'build' ? [stripNotes(), serviceWorker()] : [])],
   resolve: { alias: { '@': resolve(root, 'src') } },
   base: command === 'build' ? (process.env.VITE_BASE || '/') : '/',
   server: { host: true, port: 5173 },
