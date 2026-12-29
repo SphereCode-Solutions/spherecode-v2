@@ -347,12 +347,17 @@ export function WorkCards({ clients, heading, lede, nums = true, hl: NH = 'h3' }
 export function SectionNav({ sections, endSel = '.pm-cta' }) {
   const [at, setAt] = useState(-1)
   const [open, setOpen] = useState(false)
+  const [tuck, setTuck] = useState(false)
   const box = useRef(null)
 
   useEffect(() => {
-    let raf = 0
+    let raf = 0, lastY = window.scrollY
     const read = () => {
       raf = 0
+      // out of the way while reading down the page, back on the way up:
+      // on a short screen the pill would otherwise sit on the copy
+      const y = window.scrollY
+      if (Math.abs(y - lastY) > 6) { setTuck(y > lastY); lastY = y }
       const line = window.innerHeight * 0.4
       let found = -1
       sections.forEach(([id], i) => {
@@ -392,7 +397,7 @@ export function SectionNav({ sections, endSel = '.pm-cta' }) {
   const cur = at < 0 ? null : sections[at]
 
   return (
-    <div className={'pm-secnav' + (cur ? ' show' : '')} ref={box}>
+    <div className={'pm-secnav' + (cur ? ' show' : '') + (tuck && !open ? ' tuck' : '')} ref={box}>
       <div className={'pm-secnav-list' + (open ? ' open' : '')}>
         {sections.map(([id, n, label]) => (
           <a key={id} href={'#' + id} onClick={() => setOpen(false)}

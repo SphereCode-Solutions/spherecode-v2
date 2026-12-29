@@ -294,7 +294,10 @@ export function useFx() {
       if (still.matches) return
       offs.push(reveals())
       offs.push(pauseOff())
-      if (fine.matches) offs.push(smoothWheel())
+      // eased wheel scrolling is for Mac trackpads and mice; elsewhere (Windows
+      // laptops) the browser already smooths the wheel, and taking it over
+      // moves every scroll onto the main thread, where a slow frame stutters
+      if (fine.matches && !root.classList.contains('lite')) offs.push(smoothWheel())
     }
     if (root.classList.contains('ld')) {
       const lift = () => {

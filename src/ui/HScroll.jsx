@@ -35,7 +35,7 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
     const s = sec.current, v = view.current, t = track.current
     if (!s || !v || !t) return
     const mq = window.matchMedia(WANT)
-    let dist = 0, on = false, raf = 0, hold = 0
+    let dist = 0, on = false, raf = 0, hold = 0, lift = 0
     const still = window.matchMedia('(prefers-reduced-motion: reduce)')
     const cards = [...t.children]
     let lastX = null, lean = 0
@@ -78,8 +78,8 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       if (r.bottom < -vh * 0.25 || r.top > vh * 1.25) { lean = 0; lastX = null; return }
       /* the first stretch of the pin is a hold: the row stays put while its
          first cards reveal and can be looked at, then it starts to travel */
-      const run = r.height - window.innerHeight - hold
-      const p = run > 0 ? Math.min(1, Math.max(0, (-r.top - hold) / run)) : 0
+      const run = r.height - window.innerHeight - hold - lift
+      const p = run > 0 ? Math.min(1, Math.max(0, (-r.top - lift - hold) / run)) : 0
       const x = -p * dist
       const going = fan(x)
       t.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${(-lean).toFixed(2)}deg)`
@@ -95,28 +95,59 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
     const measure = () => {
       if (!still.matches) t.classList.add('is-fan'); else unfan()
       if (!mq.matches) { stop(); onView(); return }
-      // the track is max-content wide in both modes, so this reads the same
-      // whether or not the section is pinned yet
+      if (!on) { on = true; s.classList.add('is-pin'); v.scrollLeft = 0 }
+      hold = Math.round(window.innerHeight * 0.75)
+      s.style.setProperty('--hs-hold', hold + 'px')
+      fit()
+      // the track is max-content wide in both modes; read after fit(), which
+      // may widen the view when the row is drawn smaller
       dist = Math.max(0, t.scrollWidth - v.clientWidth)
       if (dist < 48) { stop(); onView(); return }
       s.style.setProperty('--hs-dist', dist + 'px')
-      hold = Math.round(window.innerHeight * 0.75)
-      s.style.setProperty('--hs-hold', hold + 'px')
-      if (!on) { on = true; s.classList.add('is-pin'); v.scrollLeft = 0 }
-      fit()
       update()
     }
-    /* the stage is one screen tall: the cards get what the head and the
-       foot leave of it, so a tall head is never pushed up under the header */
+    /* The stage is one screen tall. Cards are never cut to fit it:
+       1. if the head and the tallest card fit together, both stay pinned;
+       2. if not (a short laptop screen), the head scrolls away first and the
+          cards pin alone, with the whole screen under the header;
+       3. if the cards are still taller than that, the row is drawn smaller
+          (transform, so the layout and the travel stay exact). */
+    const unscale = () => {
+      v.style.width = ''; v.style.transform = ''; v.style.marginTop = ''; v.style.marginBottom = ''
+    }
     const fit = () => {
       const st = s.querySelector('.hs-stick')
       if (!st) return
+      unscale()
+      s.style.setProperty('--hs-room', 'none')
+      s.style.setProperty('--hs-lift', '0px')
+      s.classList.remove('is-lift')
       const cs = getComputedStyle(st)
       const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
       const head = s.querySelector('.hs-head'), foot = s.querySelector('.hs-foot')
       const hm = head ? head.offsetHeight + parseFloat(getComputedStyle(head).marginBottom) : 0
       const fh = foot ? foot.offsetHeight + parseFloat(getComputedStyle(foot).marginTop || 0) : 0
-      s.style.setProperty('--hs-room', Math.max(240, st.clientHeight - pad - hm - fh - 8) + 'px')
+      const need = Math.max(1, ...cards.map((c) => c.offsetHeight))
+      const base = window.innerHeight - pad - fh - 8
+      let room = base - hm
+      lift = 0
+      // a small squeeze keeps the head on screen; more than that, lift it
+      if (room / need < 0.88 && hm > 0) {
+        lift = Math.round(hm)
+        room = base
+        s.classList.add('is-lift')
+        s.style.setProperty('--hs-lift', lift + 'px')
+      }
+      const k = Math.max(0.7, Math.min(1, room / need))
+      s.style.setProperty('--hs-room', Math.max(240, room / k) + 'px')
+      if (k < 0.995) {
+        const h = v.offsetHeight
+        const pb = parseFloat(getComputedStyle(v).paddingTop) || 0
+        v.style.width = (100 / k) + '%'
+        v.style.transform = `scale(${k.toFixed(4)})`
+        const m = -(pb + ((1 - k) * h) / 2) + 'px'
+        v.style.marginTop = m; v.style.marginBottom = m
+      }
     }
     const stop = () => {
       if (!on) return
@@ -125,6 +156,9 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       s.style.removeProperty('--hs-dist')
       s.style.removeProperty('--hs-hold')
       s.style.removeProperty('--hs-room')
+      s.style.removeProperty('--hs-lift')
+      s.classList.remove('is-lift')
+      unscale(); lift = 0
       t.style.transform = ''
     }
 
@@ -137,8 +171,8 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       if (!card) return
       const left = card.offsetLeft
       const want = Math.min(dist, Math.max(0, left - parseFloat(getComputedStyle(t).paddingLeft || 0)))
-      const run = s.offsetHeight - window.innerHeight - hold
-      const top = s.getBoundingClientRect().top + window.scrollY + hold + (dist ? (want / dist) * run : 0)
+      const run = s.offsetHeight - window.innerHeight - hold - lift
+      const top = s.getBoundingClientRect().top + window.scrollY + lift + hold + (dist ? (want / dist) * run : 0)
       window.scrollTo({ top, behavior: 'auto' })
     }
 
