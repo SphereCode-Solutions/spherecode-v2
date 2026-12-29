@@ -53,12 +53,17 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       lastX = x
       lean += (Math.max(-9, Math.min(9, v * 0.22)) - lean) * 0.2
       if (Math.abs(lean) < 0.02) lean = 0
-      for (const el of cards) {
+      // read every card first, then write: reading one card's box after
+      // moving the one before it would make the browser lay the page out
+      // again for every card, every frame
+      const cs = cards.map((el) => {
         const r = el.getBoundingClientRect()
-        const c = Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - vw / 2) / (vw / 2)))
-        const y = c * 54 + c * c * 10
+        return Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - vw / 2) / (vw / 2)))
+      })
+      cards.forEach((el, i) => {
+        const c = cs[i], y = c * 54 + c * c * 10
         el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) rotateZ(${(c * 3.2).toFixed(2)}deg) rotateY(${(c * -11).toFixed(2)}deg) scale(${(1 - Math.abs(c) * 0.05).toFixed(3)})`
-      }
+      })
       return lean !== 0
     }
     const unfan = () => { for (const el of cards) el.style.transform = ''; t.classList.remove('is-fan') }
@@ -67,6 +72,10 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       raf = 0
       if (!on) return
       const r = s.getBoundingClientRect()
+      // nothing to move while the rail is off screen; it was left settled
+      // at its start or its end on the way out
+      const vh = window.innerHeight
+      if (r.bottom < -vh * 0.25 || r.top > vh * 1.25) { lean = 0; lastX = null; return }
       /* the first stretch of the pin is a hold: the row stays put while its
          first cards reveal and can be looked at, then it starts to travel */
       const run = r.height - window.innerHeight - hold

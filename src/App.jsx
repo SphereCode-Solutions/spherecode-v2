@@ -1,30 +1,26 @@
-import Home from './pages/Home.jsx'
-import Ecommerce from './pages/Ecommerce.jsx'
-import Property from './pages/Property.jsx'
-import Pilot from './pages/Pilot.jsx'
-import About from './pages/About.jsx'
-import Contact from './pages/Contact.jsx'
-import Work from './pages/Work.jsx'
-import Software from './pages/Software.jsx'
-import { Privacy, Terms } from './pages/Legal.jsx'
+import { lazy, Suspense } from 'react'
 
 /* Static multi-page build: each URL is a real HTML file, so routing here
-   only picks which component hydrates into it. */
+   only picks which component hydrates into it. Each page is its own chunk,
+   so a visitor downloads the code for the page they are on (and the shared
+   shell), not all nine. The loader in index.html covers the moment it
+   takes to arrive. */
+const Home = lazy(() => import('./pages/Home.jsx'))
 const ROUTES = [
-  [/\/ecommerce\/?$/, Ecommerce],
-  [/\/property-management\/?$/, Property],
-  [/\/pilot\/?$/, Pilot],
-  [/\/about\/?$/, About],
-  [/\/contact\/?$/, Contact],
-  [/\/work\/?$/, Work],
-  [/\/software\/?$/, Software],
-  [/\/privacy\/?$/, Privacy],
-  [/\/terms\/?$/, Terms],
+  [/\/ecommerce\/?$/, lazy(() => import('./pages/Ecommerce.jsx'))],
+  [/\/property-management\/?$/, lazy(() => import('./pages/Property.jsx'))],
+  [/\/pilot\/?$/, lazy(() => import('./pages/Pilot.jsx'))],
+  [/\/about\/?$/, lazy(() => import('./pages/About.jsx'))],
+  [/\/contact\/?$/, lazy(() => import('./pages/Contact.jsx'))],
+  [/\/work\/?$/, lazy(() => import('./pages/Work.jsx'))],
+  [/\/software\/?$/, lazy(() => import('./pages/Software.jsx'))],
+  [/\/privacy\/?$/, lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Privacy })))],
+  [/\/terms\/?$/, lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Terms })))],
 ]
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   const hit = ROUTES.find(([re]) => re.test(path))
   const View = hit ? hit[1] : Home
-  return <View />
+  return <Suspense fallback={null}><View /></Suspense>
 }

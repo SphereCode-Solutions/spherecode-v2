@@ -17,7 +17,7 @@
    numbered margin marks, a prose column, side notes, full-measure figures.
    ===================================================================== */
 import { Fragment, useEffect, useLayoutEffect, useState } from 'react'
-import { BASE, Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
+import { BASE, Page, Reveal, bookHref, bookAttrs, href, shotSet } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
 import { Sec, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
@@ -297,7 +297,8 @@ export default function Home() {
             <HCard key={x.t} wide className="hs-card--build">
               <div className="hs-face">
                 {x.shot
-                  ? <img src={BASE + 'images/' + x.shot[0]} width={x.shot[1]} height={x.shot[2]}
+                  ? <img src={BASE + 'images/' + x.shot[0]} srcSet={shotSet(x.shot[0], x.shot[1])}
+                         sizes="(max-width: 899px) 86vw, 46vw" width={x.shot[1]} height={x.shot[2]}
                          alt={x.shot[3]} loading="lazy" decoding="async" />
                   : x.fig}
               </div>

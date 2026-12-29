@@ -2450,23 +2450,6 @@ html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
   will-change:clip-path}
 
 /* the cursor: a lagging ring and a dot, inverting what is under them */
-/* the cue (Fx.jsx): the device's own pointer, with a one-word card tied to it */
-.cue{position:fixed; left:0; top:0; z-index:3000; pointer-events:none; opacity:0; transition:opacity .25s ease}
-.cue.on{opacity:1}
-.cue-line{position:absolute; left:0; top:0; height:1px; transform-origin:0 50%;
-  background:linear-gradient(90deg, rgba(185,178,238,.5), #7367D4); box-shadow:0 0 6px rgba(115,103,212,.5)}
-.cue-line::before{content:""; position:absolute; left:-2.5px; top:-2px; width:5px; height:5px; border-radius:50%; background:#7367D4}
-.cue-card{position:absolute; left:0; top:0; display:flex; align-items:center; gap:7px; height:26px; padding:0 10px 0 8px;
-  border-radius:7px; background:rgba(14,12,40,.92); color:#fff; box-shadow:0 0 0 1px rgba(185,178,238,.22) inset, 0 10px 24px -10px rgba(0,0,0,.5);
-  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); font:500 11.5px/1 var(--f-mono); letter-spacing:-.01em;
-  translate:0 -50%; scale:.9; transition:scale .3s var(--out)}
-.cue.on .cue-card{scale:1}
-.cue-dot{width:5px; height:5px; border-radius:50%; background:#B9B2EE; box-shadow:0 0 8px #7367D4}
-.cue-w{position:relative; display:block; width:var(--w,40px); height:14px; overflow:hidden; transition:width .3s var(--out)}
-.cue-w b{position:absolute; left:0; top:0; font-weight:500; white-space:nowrap; transform:translateY(110%);
-  transition:transform .35s var(--out), opacity .35s ease; opacity:0}
-.cue-w b.in{transform:none; opacity:1}
-.cue-w b.out{transform:translateY(-110%); opacity:0}
 
 /* ---------- footer ----------
    Averlo's sign-off, in the emblem's colours: one screen of night with a
@@ -2615,3 +2598,6 @@ html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
 @media (max-width:767px){ .hm-scroll{gap:8px; scale:.85; transform-origin:50% 100%} }
 /* below desktop the hero's last row reaches its foot, so the cue gets a row of its own */
 @media (max-width:1100px){ .hm-hero{padding-bottom:calc(clamp(32px,4vw,56px) + 62px)} }
+
+/* off screen, looping motion holds still (pauseOff, Fx.jsx) */
+.fx-off,.fx-off *,.fx-off::after,.fx-off *::after{animation-play-state:paused !important}
