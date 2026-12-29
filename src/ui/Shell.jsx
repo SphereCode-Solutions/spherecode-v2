@@ -40,7 +40,8 @@ export function Emblem({ className = 'logo-mark' }) {
   const [still, setStill] = useState(true)
   useEffect(() => { setStill(window.matchMedia('(prefers-reduced-motion:reduce)').matches) }, [])
   return (
-    <svg className={cls} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <span className={cls + ' emb'} aria-hidden="true">
+    <svg viewBox="0 0 64 64" focusable="false">
       <defs>
         <linearGradient id={g('r')} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#5576F9" />
@@ -74,15 +75,17 @@ export function Emblem({ className = 'logo-mark' }) {
             paintOrder="stroke" />
       {/* the bead rides the orbit, which is what the drawing always
           implied. Rendered still when reduced motion is asked for. */}
-      {still
-        ? <circle cx="15.16" cy="34.07" r="2.53" fill="#CFC6F2"
-                  stroke="var(--logo-bg,#FAF9F6)" strokeWidth="1.1" paintOrder="stroke" />
-        : <circle r="2.53" fill="#CFC6F2" stroke="var(--logo-bg,#FAF9F6)" strokeWidth="1.1"
-                  paintOrder="stroke">
-            <animateMotion dur="9s" repeatCount="indefinite"
-              path="M9.46 31.61 A23.32 3.89 0 0 0 56.1 31.61 A23.32 3.89 0 0 0 9.46 31.61" />
-          </circle>}
+      {still && <circle cx="15.16" cy="34.07" r="2.53" fill="#CFC6F2"
+                        stroke="var(--logo-bg,#FAF9F6)" strokeWidth="1.1" paintOrder="stroke" />}
     </svg>
+    {/* Moving, the bead is a dot over the drawing rather than part of it: an
+        SVG shape that moves (by animateMotion or by CSS) makes the browser
+        lay out the whole page every frame, on every page, for as long as it
+        is open. A dot moved by transform is the graphics card's alone.
+        (emb-orbit is the size of the emblem, so its translate is in emblem
+        widths; see logoBead in styles.css.) */}
+    {!still && <i className="emb-orbit"><i className="emb-bead" /></i>}
+    </span>
   )
 }
 
@@ -144,19 +147,22 @@ const SERVICES = [
   ['software', IWrench, 'Software development', 'The systems several of our clients run on'],
   ['pilot', IRocket, 'Pilot week', 'One real queue, five days, reported daily'],
 ]
-/* what each industry desk answers: the copy of the original menus */
+/* what each industry desk answers: the copy of the original menus. The
+   last field is the section of that industry's page that covers it, so
+   each row opens there rather than at the top of the page, and the rows
+   run in the order the sections do */
 const MENUS = [
   { key: 'ecommerce', label: 'Ecommerce & Shopify', head: 'What we answer for stores', items: [
-    [IBox, 'Order and delivery questions', 'Where is it, when does it land, why has it not moved'],
-    [IChat, 'Returns and exchanges', 'Handled to your policy, not improvised'],
-    [IClock, 'Peak and overflow cover', 'Sales, launches and the week before a holiday'],
-    [IChat, 'Every channel', 'Email, live chat, Instagram and Facebook DMs, WhatsApp, phone'],
+    [IClock, 'Peak and overflow cover', 'Sales, launches and the week before a holiday', 'hours'],
+    [IChat, 'Every channel', 'Email, live chat, Instagram and Facebook DMs, WhatsApp, phone', 'stack'],
+    [IBox, 'Order and delivery questions', 'Where is it, when does it land, why has it not moved', 'handle'],
+    [IChat, 'Returns and exchanges', 'Handled to your policy, not improvised', 'hard'],
   ] },
   { key: 'property', label: 'Property management', head: 'What we answer for property teams', items: [
-    [IKey, 'Leasing inquiries', 'Captured, qualified and booked into your calendar'],
-    [IClock, 'After-hours line', 'Nights, weekends and holidays, with no voicemail'],
-    [IChat, 'Maintenance triage', 'Emergency or not \u2014 decided against your rules, then dispatched'],
-    [IBox, 'Logged in your software', 'Every call written up in your PMS before morning'],
+    [IClock, 'After-hours line', 'Nights, weekends and holidays, with no voicemail', 'problem'],
+    [IBox, 'Logged in your software', 'Every call written up in your PMS before morning', 'software'],
+    [IChat, 'Maintenance triage', 'Emergency or not \u2014 decided against your rules, then dispatched', 'get'],
+    [IKey, 'Leasing inquiries', 'Captured, qualified and booked into your calendar', 'journey'],
   ] },
 ]
 
@@ -290,8 +296,8 @@ export function Header({ current }) {
                   <span className="mono">{m.head}</span>
                   <b>{m.label} <IArrow size={14} /></b>
                 </a>
-                {m.items.map(([Icon, t, b]) => (
-                  <a key={t} className="stk-row" href={href(m.key)}>
+                {m.items.map(([Icon, t, b, at]) => (
+                  <a key={t} className="stk-row" href={href(m.key) + (at ? '#' + at : '')}>
                     <span className="stk-ico"><Icon size={17} /></span>
                     <span><b>{t}</b><span>{b}</span></span>
                   </a>

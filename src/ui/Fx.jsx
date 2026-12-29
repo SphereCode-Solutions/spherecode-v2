@@ -218,7 +218,11 @@ function scrub(els) {
 function reveals() {
   const opt = (sel, cls) => [...document.querySelectorAll(sel)].map((el) => { el.classList.add(cls); return el })
   const masks = opt(MASK, 'mk')
-  const stopScrub = scrub(opt(WIPE, 'wp'))
+  // a page's first section (its cover) is on screen the moment the page
+  // opens, so its pictures are simply there: only what you scroll to reveals
+  const wipes = [...document.querySelectorAll(WIPE)].filter((el) => !el.closest('[data-cover]'))
+  wipes.forEach((el) => el.classList.add('wp'))
+  const stopScrub = scrub(wipes)
   const decks = opt('.deck', 'dk')
   const codes = [...document.querySelectorAll(CODE)]
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -253,19 +257,40 @@ function pauseOff() {
   return () => { io.disconnect(); els.forEach((el) => el.classList.remove('fx-off')) }
 }
 
+/* A link to a section of another page (#cost, say) arrives before the page
+   has rendered, so the browser finds nothing to scroll to and stays at the
+   top. Once the page is drawn, and again once the type and the pinned rails
+   have settled the layout, go to the section the link named. */
+function toHash() {
+  const id = decodeURIComponent(window.location.hash.slice(1))
+  const el = id && document.getElementById(id)
+  if (el) el.scrollIntoView({ block: 'start' })
+}
+
 export function useFx() {
   useEffect(() => {
+    const offs0 = []
     const root = document.documentElement
     const still = window.matchMedia('(prefers-reduced-motion:reduce)')
     const fine = window.matchMedia('(pointer:fine)')
+    if (window.location.hash) {
+      requestAnimationFrame(toHash)
+      const t = setTimeout(toHash, 700)
+      const settle = () => toHash()
+      window.addEventListener('load', settle, { once: true })
+      offs0.push(() => { clearTimeout(t); window.removeEventListener('load', settle) })
+    }
     const set = () => root.classList.toggle('fx', !still.matches)
     set()
     still.addEventListener('change', set)
-    const offs = []
+    const offs = offs0
 
     /* the loader (set up in index.html) lifts once the type has landed, and
        only then does the page start moving */
     const start = () => {
+      // the loader has lifted and the layout has settled: land on the linked
+      // section before the smooth scroll takes its starting point
+      if (window.location.hash && window.scrollY < 4) toHash()
       if (still.matches) return
       offs.push(reveals())
       offs.push(pauseOff())

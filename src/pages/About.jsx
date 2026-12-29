@@ -20,10 +20,16 @@
 
 import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
 import { Sphere } from '../ui/Fx.jsx'
-import { Sec, Ledger, WorkCards } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
 import { OFFICES } from '../seo.js'
 import { IArrow } from '../ui/Icons.jsx'
 import WORK from '../../data/work.json'
+
+const SECTIONS = [
+  ['people', '01', 'Who answers'],
+  ['practice', '02', 'Day to day'],
+  ['where', '03', 'Where we work'],
+]
 
 
 /* Principles, not a sequence — so the rows carry no running number. */
@@ -163,6 +169,7 @@ export default function About() {
             </Reveal>
           </div>
         </section>
+        <SectionNav sections={SECTIONS} />
       </div>
     </Page>
   )

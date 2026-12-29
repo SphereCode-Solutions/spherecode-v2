@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href, BASE } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
-import { Sec, LogoWall, ConvoTabs, CostTable, Assistants, WorkCards, Calc, fmt, money, count } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, CostTable, Assistants, WorkCards, Calc, fmt, money, count } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import AFTER from '../../data/afterhours.json'
 import SOFTWARE from '../../data/software.json'
@@ -12,6 +12,20 @@ import WORK from '../../data/work.json'
 import SPEED from '../../data/speed.json'
 import OUT from '../../data/outcomes.json'
 import STATS from '../../data/stats.json'
+
+const SECTIONS = [
+  ['problem', '01', 'The problem'],
+  ['speed', '02', 'Speed wins the lease'],
+  ['changes', '03', 'What changes'],
+  ['cost', '04', 'What it costs'],
+  ['software', '05', 'Your software'],
+  ['get', '06', 'What you get'],
+  ['journey', '07', 'Resident journey'],
+  ['how', '08', 'How it works'],
+  ['ai', '09', 'Implement AI'],
+  ['assistants', '10', 'Add an assistant'],
+  ['faq', '11', 'Questions'],
+]
 
 /* =====================================================================
    /property-management — editorial build.
@@ -581,6 +595,7 @@ export default function Property() {
             </Reveal>
           </div>
         </section>
+        <SectionNav sections={SECTIONS} />
       </div>
     </Page>
   )
