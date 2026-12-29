@@ -17,7 +17,7 @@
    ===================================================================== */
 import { useEffect, useState } from 'react'
 import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sec, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants, WorkCards, fmt, money } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants, WorkCards, fmt, money } from '../ui/Editorial.jsx'
 import Faq from '../ui/Faq.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import STACK from '../../data/stack.json'
@@ -28,6 +28,19 @@ import COST from '../../data/cost.json'
 import VA from '../../data/assistants.json'
 import WORK from '../../data/work.json'
 import { Sphere } from '../ui/Fx.jsx'
+
+const SECTIONS = [
+  ['hours', '01', 'The hours'],
+  ['stack', '02', 'Your stack'],
+  ['handle', '03', 'What we handle'],
+  ['convos', '04', 'Conversations'],
+  ['worth', '05', 'What it is worth'],
+  ['cost', '06', 'What it costs'],
+  ['hard', '07', 'A hard one'],
+  ['how', '08', 'How it works'],
+  ['assistants', '09', 'Add an assistant'],
+  ['faq', '10', 'Questions'],
+]
 
 
 /* --------------------------------------------------- the hero braid ---
@@ -640,6 +653,7 @@ export default function Ecommerce() {
             </Reveal>
           </div>
         </section>
+        <SectionNav sections={SECTIONS} />
       </div>
     </Page>
   )
