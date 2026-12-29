@@ -23,7 +23,7 @@ import { reveals } from '@/motion/reveals'
 import { SPOT } from '@/motion/selectors'
 import { smoothWheel } from '@/motion/smoothWheel'
 import { toHash } from '@/motion/toHash'
-import { openCover, pageWipe } from '@/motion/cover'
+import { HOLD_MS, openCover, pageWipe } from '@/motion/cover'
 
 export function useFx() {
   useEffect(() => {
@@ -61,7 +61,9 @@ export function useFx() {
     if (root.classList.contains('ld')) {
       // open as soon as the page has painted once; the page's own entrances
       // start with it, so they are set before anything is uncovered
-      requestAnimationFrame(() => requestAnimationFrame(() => { start(); openCover() }))
+      // (held a moment after arrival, so the logo reads rather than flickers)
+      const wait = Math.max(0, HOLD_MS - performance.now())
+      requestAnimationFrame(() => setTimeout(() => { start(); openCover() }, wait))
     } else start()
 
     let raf = 0, ev = null

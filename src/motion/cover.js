@@ -14,8 +14,11 @@
    the panel has closed the next page is usually already here. */
 
 // the longest panel's run plus its delay (index.html)
-const OPEN_MS = 650
-const CLOSE_MS = 620
+const OPEN_MS = 960
+// closed, and the logo has faded in
+const CLOSE_MS = 820
+// how long the logo stays up on arrival before the cover opens
+export const HOLD_MS = 300
 
 const root = () => document.documentElement
 const flush = () => { const w = document.getElementById('wipe'); if (w) void w.offsetWidth }
