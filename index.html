@@ -10,18 +10,88 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <!-- The loader: a night screen with the emblem, lifted by useFx() once the
-       type has landed. Set by script, so without JS (or with reduced
-       motion) there is no loader at all; it lifts itself after 3s whatever
-       happens. -->
+  <!-- The scene wipe and the page skeleton. Inline, because both have to
+       work before any stylesheet or script of the site has arrived.
+
+       Wipe: three diagonal panels (lilac, indigo, night) sweep in from the
+       left one after another when you follow a link (src/motion/cover.js),
+       with the emblem, the name and a loading line on the night. Every page
+       starts covered (html.ld); useFx() opens it the moment the page has
+       drawn, and the panels leave to the right in reverse order. On a slow
+       connection the cover does not wait: after 2.2s it opens anyway, onto
+       the skeleton below, which the page replaces when it arrives.
+       Set by script, so without JS or with reduced motion there is no cover.
+
+       Skeleton: the shape of a page (bar, night cover, sections) with a slow
+       sheen. It is the first thing in #root, so it shows before the site's
+       code has loaded; React replaces it. PageSkeleton.jsx draws the same
+       shapes while a page's code loads, and when it cannot (offline). -->
   <style>
-    html.ld body::before{content:"";position:fixed;inset:0;z-index:2000;background:#0B0A1F;transition:opacity .38s cubic-bezier(.2,.8,.21,1)}
-    html.ld body::after{content:"";position:fixed;z-index:2001;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;background:url(/images/favicon-256.png) center/contain no-repeat;mix-blend-mode:lighten;animation:ldp 1.2s cubic-bezier(.2,.8,.21,1) infinite alternate;transition:opacity .25s ease}
-    html.ld-out body::before,html.ld-out body::after{opacity:0;pointer-events:none}
-    @keyframes ldp{from{transform:scale(.92);opacity:.6}to{transform:scale(1);opacity:1}}
+    #wipe{position:fixed;inset:0;z-index:2000;overflow:hidden;visibility:hidden;pointer-events:none}
+    html.ld #wipe,html.wipe #wipe,html.wipe-pre #wipe{visibility:visible;pointer-events:auto}
+    #wipe .wp-l{position:absolute;top:-20vh;bottom:-20vh;left:-60vw;width:220vw;
+      transform:translate3d(calc(160vw + 20vh + 40px),0,0) skewX(-14deg);will-change:transform}
+    #wipe .wp-1{background:linear-gradient(90deg,#E9E6FB,#B9B2EE)}
+    #wipe .wp-2{background:linear-gradient(90deg,#7367D4,#5B46E8)}
+    #wipe .wp-3{background:radial-gradient(60vw 60vh at 50% 50%,#17133F,#0B0A1F 70%)}
+    #wipe .wp-mark{position:absolute;left:50%;top:50%;display:grid;justify-items:center;gap:18px;
+      transform:translate(-50%,-50%);opacity:0;transition:opacity .25s ease,transform .5s cubic-bezier(.2,.8,.21,1)}
+    #wipe .wp-name{display:flex;align-items:center;gap:12px;color:#F5F4FB;
+      font:600 22px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.03em}
+    #wipe .wp-name i{width:34px;height:34px;background:url(/images/favicon-256.png) center/contain no-repeat}
+    #wipe .wp-bar{position:relative;width:132px;height:2px;border-radius:2px;overflow:hidden;background:rgba(185,178,238,.18)}
+    #wipe .wp-bar i{position:absolute;inset:0 auto 0 0;width:40%;border-radius:2px;
+      background:linear-gradient(90deg,transparent,#B9B2EE,#F5F4FB);animation:wpBar 1.15s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes wpBar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+    /* arriving: covered, and the mark held */
+    html.ld #wipe .wp-l{transform:translate3d(0,0,0) skewX(-14deg);transition:none}
+    html.ld #wipe .wp-mark{opacity:1;transition:none}
+    /* leaving: start off to the left, then sweep in, lilac first */
+    html.wipe-pre #wipe .wp-l{transform:translate3d(calc(-160vw - 20vh - 40px),0,0) skewX(-14deg);transition:none}
+    html.wipe #wipe .wp-l{transform:translate3d(0,0,0) skewX(-14deg);transition:transform .78s cubic-bezier(.76,0,.24,1)}
+    html.wipe #wipe .wp-2{transition-delay:.08s}
+    html.wipe #wipe .wp-3{transition-delay:.16s}
+    html.wipe #wipe .wp-mark{opacity:1;transform:translate(-50%,-50%);transition-delay:.62s}
+    html.wipe-pre #wipe .wp-mark{transform:translate(-50%,calc(-50% + 10px))}
+    /* opening: the mark goes, then night, indigo and lilac leave in turn */
+    html.ld-out #wipe .wp-mark{opacity:0;transform:translate(-50%,calc(-50% - 10px));transition:opacity .22s ease,transform .3s ease}
+    html.ld-out #wipe .wp-l{transform:translate3d(calc(160vw + 20vh + 40px),0,0) skewX(-14deg);transition:transform .86s cubic-bezier(.76,0,.24,1)}
+    html.ld-out #wipe .wp-3{transition-delay:.12s}
+    html.ld-out #wipe .wp-2{transition-delay:.2s}
+    html.ld-out #wipe .wp-1{transition-delay:.28s}
+
+    .sk{min-height:100vh;background:#FAF9F6}
+    .sk i{display:block}
+    .sk-wrap{width:100%;max-width:1520px;margin:0 auto;padding-inline:clamp(18px,2.4vw,44px);box-sizing:border-box}
+    .sk-bar{position:fixed;z-index:90;inset:0 0 auto;display:flex;gap:10px;align-items:center;
+      padding:14px clamp(18px,2.4vw,44px);background:rgba(11,10,31,.94)}
+    .sk-bar i{flex:1;height:30px;border-radius:7px;background-color:rgba(255,255,255,.07)}
+    .sk-bar .sk-logo{flex:0 0 140px;background-color:rgba(255,255,255,.12)}
+    .sk-bar .sk-inv{background-color:rgba(255,255,255,.22)}
+    .sk-cover{background:#0B0A1F;padding:calc(58px + clamp(80px,12vh,140px)) 0 clamp(56px,8vh,96px)}
+    .sk-line{height:14px;margin-top:14px;max-width:620px;border-radius:6px;background-color:rgba(11,10,31,.07)}
+    .sk-cover .sk-line{background-color:rgba(255,255,255,.08)}
+    .sk-h{height:clamp(40px,6vw,84px);max-width:min(760px,80%);margin-top:0;border-radius:10px}
+    .sk-h2{max-width:min(540px,60%);margin:12px 0 30px}
+    .sk-h3{height:clamp(26px,3vw,40px);max-width:min(560px,70%);margin:0 0 18px;border-radius:8px}
+    .sk-short{max-width:340px}
+    .sk-body{padding-block:clamp(48px,7vw,96px)}
+    .sk-sec+.sk-sec{margin-top:clamp(48px,7vw,96px)}
+    .sk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+    .sk-cards i{height:clamp(120px,16vw,200px);border-radius:14px;background-color:rgba(11,10,31,.05)}
+    @media (max-width:720px){.sk-cards{grid-template-columns:1fr}.sk-bar i:not(.sk-logo):not(.sk-inv){display:none}}
+    .sk-note{display:grid;gap:10px;justify-items:start;max-width:52ch;margin-top:36px;color:#F5F4FB}
+    .sk-note b{font-size:clamp(20px,2vw,26px);font-weight:500;letter-spacing:-.02em}
+    .sk-note span{font-size:15px;line-height:1.6;color:rgba(245,244,251,.7)}
+    .sk-note .btn{margin-top:8px}
+    .sk-line,.sk-cards i,.sk-bar i{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%);
+      background-size:220% 100%;animation:skSheen 1.6s ease-in-out infinite}
+    .sk-body .sk-line,.sk-cards i{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%)}
+    @keyframes skSheen{from{background-position:120% 0}to{background-position:-20% 0}}
+    @media (prefers-reduced-motion:reduce){.sk-line,.sk-cards i,.sk-bar i,#wipe .wp-bar i{animation:none}}
   </style>
   <script>
-    (function(d){if(!/Mac|iPhone|iPad/.test(navigator.platform||''))d.classList.add('lite');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.classList.add('fx','ld');setTimeout(function(){d.classList.remove('ld','ld-out')},3000)})(document.documentElement)
+    (function(d){if(!/Mac|iPhone|iPad/.test(navigator.platform||''))d.classList.add('lite');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.classList.add('fx','ld');setTimeout(function(){if(!d.classList.contains('ld'))return;d.classList.add('ld-out');setTimeout(function(){d.classList.remove('ld','ld-out')},1200)},2200)})(document.documentElement)
   </script>
   <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-256.png" />
   <link rel="apple-touch-icon" href="/images/favicon-256.png" />
@@ -70,7 +140,18 @@
   </script>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="wipe" aria-hidden="true">
+    <i class="wp-l wp-1"></i><i class="wp-l wp-2"></i><i class="wp-l wp-3"></i>
+    <div class="wp-mark"><span class="wp-name"><i></i>SphereCode</span><i class="wp-bar"><i></i></i></div>
+  </div>
+  <div id="root"><div class="sk" aria-busy="true">
+    <div class="sk-bar"><i class="sk-logo"></i><i></i><i></i><i></i><i class="sk-inv"></i></div>
+    <div class="sk-cover"><div class="sk-wrap"><i class="sk-line sk-h"></i><i class="sk-line sk-h sk-h2"></i><i class="sk-line"></i><i class="sk-line sk-short"></i></div></div>
+    <div class="sk-wrap sk-body">
+      <div class="sk-sec"><i class="sk-line sk-h3"></i><i class="sk-line"></i><i class="sk-line"></i><i class="sk-line sk-short"></i><div class="sk-cards"><i></i><i></i><i></i></div></div>
+      <div class="sk-sec"><i class="sk-line sk-h3"></i><i class="sk-line"></i><i class="sk-line"></i><i class="sk-line sk-short"></i><div class="sk-cards"><i></i><i></i><i></i></div></div>
+    </div>
+  </div></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
