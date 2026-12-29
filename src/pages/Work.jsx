@@ -14,11 +14,13 @@
    nobody's name under them. Every card carries an empty quote slot in
    data/work.json which renders nothing at all until a real one exists.
    ===================================================================== */
-import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sphere } from '../ui/Fx.jsx'
-import { WorkCards } from '../ui/Editorial.jsx'
-import { IArrow } from '../ui/Icons.jsx'
-import WORK from '../../data/work.json'
+import { bookHref, bookAttrs, href } from '@/lib/links'
+import { Sphere } from '@/components/brand/Sphere'
+import { IArrow } from '@/components/icons/Icons'
+import { Page } from '@/components/layout/Page'
+import { Reveal } from '@/components/motion/Reveal'
+import { WorkCards } from '@/components/sections/WorkCards'
+import WORK from '@/data/work.json'
 
 export default function Work() {
   return (

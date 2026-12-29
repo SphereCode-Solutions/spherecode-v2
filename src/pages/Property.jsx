@@ -1,17 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
-import { Page, Reveal, bookHref, bookAttrs, href, BASE } from '../ui/Shell.jsx'
-import Faq from '../ui/Faq.jsx'
-import { Sec, SectionNav, LogoWall, ConvoTabs, CostTable, Assistants, WorkCards, Calc, fmt, money, count } from '../ui/Editorial.jsx'
-import { IArrow } from '../ui/Icons.jsx'
-import AFTER from '../../data/afterhours.json'
-import SOFTWARE from '../../data/software.json'
-import CONVOSET from '../../data/convos.json'
-import COST from '../../data/cost.json'
-import VA from '../../data/assistants.json'
-import WORK from '../../data/work.json'
-import SPEED from '../../data/speed.json'
-import OUT from '../../data/outcomes.json'
-import STATS from '../../data/stats.json'
+import { useEffect, useState } from 'react'
+import { fmt, money, count } from '@/lib/format'
+import { bookHref, bookAttrs, href, BASE } from '@/lib/links'
+import { IArrow } from '@/components/icons/Icons'
+import { Page } from '@/components/layout/Page'
+import { Reveal } from '@/components/motion/Reveal'
+import { Assistants } from '@/components/sections/Assistants'
+import { Calc } from '@/components/sections/Calc'
+import { ConvoTabs } from '@/components/sections/ConvoTabs'
+import { CostTable } from '@/components/sections/CostTable'
+import Faq from '@/components/sections/Faq'
+import { LogoWall } from '@/components/sections/LogoWall'
+import { Sec } from '@/components/sections/Sec'
+import { SectionNav } from '@/components/sections/SectionNav'
+import { WorkCards } from '@/components/sections/WorkCards'
+import AFTER from '@/data/afterhours.json'
+import SOFTWARE from '@/data/software.json'
+import CONVOSET from '@/data/convos.json'
+import COST from '@/data/cost.json'
+import VA from '@/data/assistants.json'
+import WORK from '@/data/work.json'
+import SPEED from '@/data/speed.json'
+import OUT from '@/data/outcomes.json'
+import STATS from '@/data/stats.json'
 
 const SECTIONS = [
   ['problem', '01', 'The problem'],
@@ -276,7 +286,7 @@ function Ledger() {
    field never snaps back under the cursor; the maths clamps separately. */
 const CALC = OUT.calc
 
-/* The shell, the inputs and all the comma-wrangling live in Editorial.jsx;
+/* The shell, the inputs and all the comma-wrangling live in sections/Calc.jsx;
    this page supplies only its own arithmetic. */
 function Calculator() {
   return (
@@ -299,14 +309,14 @@ function Calculator() {
 }
 
 /* --------------------------------------------------- the software wall ---
-   The same wall the ecommerce page uses; it lives in Editorial.jsx. This page
+   The same wall the ecommerce page uses; it lives in sections/LogoWall.jsx. This page
    only says which marks go on it, from data/software.json. */
 function SoftwareWall() {
   return <LogoWall marks={SOFTWARE.marks} also={SOFTWARE.also} note={SOFTWARE.note} />
 }
 
 /* ------------------------------------------------- the resident journey ---
-   The tab machinery lives in Editorial.jsx and the conversations in
+   The tab machinery lives in sections/ConvoTabs.jsx and the conversations in
    data/convos.json; both are shared with the ecommerce and home pages. */
 const CONVOS = CONVOSET.property
 
@@ -344,7 +354,10 @@ export default function Property() {
                srcSet={`${BASE}images/property-night.jpg 1600w, ${BASE}images/property-night@2x.jpg 2880w`}
                sizes="100vw"
                alt="A residential tower at night: most of its windows are dark, a scatter are still lit."
-               width="1600" height="755" fetchpriority="high" />
+               width="1600" height="755"
+               // React 18 passes the lowercase attribute through as written
+               // eslint-disable-next-line react/no-unknown-property
+               fetchpriority="high" />
           <div className="wrap pm-hero-in">
             <div className="pm-hero-t">
               <Reveal as="span" className="eyebrow">Customer support for property managers</Reveal>
