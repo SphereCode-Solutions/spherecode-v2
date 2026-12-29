@@ -1,0 +1,188 @@
+/* =========================================================================
+   SphereCode Solutions — v4 brand system
+   -------------------------------------------------------------------------
+   Every colour on the site is taken off the emblem (src/components/brand/Emblem.jsx):
+     ring     #5576F9 blue  → #A66BDF orchid → #FF69C3 pink
+     torus    #D7AEEA lilac → #7FD6E6 cyan   → #5B33B4 violet
+     orbit    #79C8B2 mint  → #B9B2EE haze   → #7367D4 iris
+     star     #5B46E8 indigo        bead  #CFC6F2
+   The ring's gradient is the signature: it is the edge of the nav, the fill
+   of the primary button, the second clause of every headline and the
+   sphere that opens every page. The torus and orbit colours are the
+   supporting cast — glows, data marks, the industry accents.
+
+   Structure is still Averlo's: white paper, ink #121314, hairline rules,
+   one tight grotesk, mono labels, small radii, night bands.
+
+   Measured pairs:
+     ink #121314 on paper 18.6:1          dim #4E4C5C on paper 8.1:1
+     white on --grad-deep stops  ≥ 4.9:1  (#3552E8 6.0 · #7B3FD0 6.3 · #C02A80 5.1)
+     --grad-ink stops on paper   ≥ 4.6:1  (large display text only)
+     ink on pink #FF69C3 7.4:1  · on cyan #7FD6E6 12.6:1 · on iris #9D92F7 7.2:1
+   SF Pro Display, Averlo's face, cannot be licensed for the web; Inter
+   Tight is the closest open grotesk in proportion and tracking.
+   ========================================================================= */
+
+:root{
+  --f-display:'Inter Tight',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:'Inter Tight',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* the emblem */
+  --c-blue:#5576F9; --c-orchid:#A66BDF; --c-pink:#FF69C3;
+  --c-lilac:#D7AEEA; --c-cyan:#7FD6E6; --c-violet:#5B33B4;
+  --c-mint:#79C8B2; --c-haze:#B9B2EE; --c-iris:#7367D4;
+  --c-indigo:#5B46E8; --c-bead:#CFC6F2;
+
+  --grad:linear-gradient(100deg,#5576F9 0%,#7367D4 100%);
+  --grad-deep:linear-gradient(100deg,#4A5FF0 0%,#5B46E8 100%);
+  --grad-ink:linear-gradient(100deg,#3D4FD8 0%,#4F3FE0 100%);
+  --grad-cool:linear-gradient(120deg,#7FD6E6 0%,#B9B2EE 45%,#5B33B4 100%);
+  --grad-ring:conic-gradient(from var(--spin,0deg),#5576F9,#A66BDF,#FF69C3,#7FD6E6,#79C8B2,#5576F9);
+
+  --bg:#FFFFFF;
+  --soft:#F6F5FB;          /* a breath of the haze, not cream */
+  --soft2:#ECEAF7;
+  --mist:#F3F1FF;
+  --ink:#121314;
+  --dim:#4E4C5C;
+  --faint:#6B6880;
+  --line:#E6E4F0;
+  --rule:#E6E4F0;
+  --band:#0B0A1F;          /* night: the star's indigo taken almost to black */
+  --band2:#14122E;
+  --band-ink:#F5F4FB;
+  --band-dim:#ABA8C4;
+  --band-line:rgba(245,244,251,.13);
+
+  --out:cubic-bezier(.2,.8,.21,1);   /* Averlo's one curve */
+  --signal:#4F3FE0;
+  --signal-hi:#5D4EF0;
+  --haze:#B9B2EE;          /* the orbit's haze: the second clause on night */
+  --hush:#5C578F;          /* its daylight twin, 6.4:1 on paper */
+
+  /* ---- ACCENT, written per page by Page() onto <html data-acc>.
+     Home and the company pages: iris. Ecommerce: the ring's pink.
+     Property: the torus's cyan. A fill, a glow, a mark or a large figure —
+     small text uses --acc-deep. */
+  --acc-rgb:115,103,212;   /* the orbit's iris #7367D4: 4.6:1 on paper */
+  --acc:rgb(var(--acc-rgb));
+  --acc-ink:#fff;
+  --acc-deep:#5B46E8;
+
+  --r-lg:22px;
+  --r-md:16px;
+  --r-sm:10px;
+  --r-btn:.6em;
+  --pill:999px;
+  --gut:clamp(18px,2.4vw,44px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --shadow:0 1px 2px rgba(18,19,20,.04), 0 12px 32px -18px rgba(40,30,120,.22);
+  --shadow-lg:0 34px 90px -40px rgba(40,30,120,.45);
+}
+/* one accent on every page: the emblem's iris. The hook stays so an
+   industry can be re-skinned in one line if that is ever wanted. */
+:root[data-acc="ecommerce"],:root[data-acc="property"]{ --acc-rgb:115,103,212; --acc-deep:#4F3FE0; }
+
+/* the ring's rotation is an animatable angle, so gradients can turn */
+@property --spin{syntax:'<angle>'; inherits:true; initial-value:0deg}
+
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--f-body);
+  font-weight:400; font-size:16.5px; line-height:1.55; letter-spacing:-.006em;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; overflow-x:clip;
+}
+img{display:block; max-width:100%; height:auto}
+a{color:inherit}
+::selection{background:var(--signal); color:#fff}
+.mono{font-family:var(--f-mono); letter-spacing:-.01em}
+.wrap{width:100%; max-width:1520px; margin:0 auto; padding-inline:var(--gut)}
+
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--signal); outline-offset:3px; border-radius:4px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.skip{position:absolute; left:-9999px; top:0; z-index:200; background:var(--ink); color:#fff;
+  padding:12px 18px; border-radius:0 0 var(--r-sm) 0}
+.skip:focus{left:0}
+
+/* ---------- type ----------
+   One grotesk at every size, set the way Averlo sets it: medium weight,
+   tracking pulled in hard as the size grows, line-height under 1. The
+   second clause of a heading (.muted) keeps going in the regular italic and
+   drops to grey, so the emphasis is carried by weight and slant together —
+   Averlo's skewed-regular trick, with a real italic instead of a skew. */
+.d1,.d2,.d3{font-family:var(--f-display);
+  font-weight:500; letter-spacing:-.045em; line-height:.98; text-wrap:balance}
+.d1{font-size:clamp(46px,7.4vw,128px); letter-spacing:-.052em; line-height:.93}
+.d2{font-size:clamp(34px,4.9vw,80px)}
+.d3{font-size:clamp(24px,2.6vw,38px); line-height:1.06; letter-spacing:-.035em}
+.muted{color:var(--faint)}
+:is(.d1,.d2,.d3,.pm-h1,.ft-motto,.hs-h) .muted{font-style:italic; font-weight:400; letter-spacing:-.04em}
+.d1 em,.d2 em,.d3 em{font-style:italic; font-weight:400; color:inherit}
+
+.eyebrow{display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--f-mono); font-size:11.5px; font-weight:400;
+  letter-spacing:.02em; text-transform:uppercase; color:var(--faint)}
+.eyebrow::before{content:""; width:6px; height:6px; border-radius:1px;
+  background:var(--acc); flex:none}
+.eyebrow b{color:var(--acc-deep); font-weight:500}
+.lede{font-size:clamp(17px,1.4vw,21px); line-height:1.5; color:var(--dim); max-width:56ch;
+  letter-spacing:-.015em}
+.small{font-size:13.5px; line-height:1.6; color:var(--dim)}
+
+/* ---------- section rhythm ---------- */
+.sec{padding-block:clamp(64px,9vw,140px)}
+
+.sec--tight{padding-block:clamp(44px,6vw,80px)}
+.sec-head{max-width:820px}
+.sec-head .d1,.sec-head .d2{max-width:17ch}
+.sec-head .lede{max-width:54ch}
+
+.sec-head .eyebrow{display:inline-flex; margin-bottom:18px}
+.sec-head .lede{margin-top:18px}
+
+
+/* ---------- buttons ----------
+   Averlo's buttons: a small radius rather than a pill, a solid fill, and on
+   hover the label rolls — the word slides up and out while an identical copy
+   rises in from below, and the arrow nudges up and right.
+   The roll needs no extra markup. The label's own glyphs are made
+   transparent and the visible word is drawn by two text-shadows of it, one
+   in place and one a line below; hover moves both up a line together, which
+   the button's overflow clips into a roll. Every one of the site's ~50
+   buttons gets it without a wrapper span. In forced-colors mode shadows are
+   dropped and the real glyphs are repainted, so the label never vanishes;
+   under reduced motion the duration collapses and it simply swaps. */
+.btn{--bi:#fff; --bb:var(--ink); --bh:#2A2C2F; --roll:2.4em;
+  position:relative; overflow:hidden; isolation:isolate;
+  display:inline-flex; align-items:center; justify-content:center; gap:.7em;
+  font-family:inherit; font-size:15.5px; font-weight:500; letter-spacing:-.02em; line-height:1;
+  min-height:46px; padding:0 1.05em 0 1.15em; border-radius:var(--r-btn);
+  background:var(--bb); color:transparent; border:1px solid transparent;
+  text-shadow:0 0 0 var(--bi), 0 var(--roll) 0 var(--bi);
+  text-decoration:none; cursor:pointer; white-space:nowrap;
+  transition:text-shadow .5s var(--ease), background-color .25s ease, border-color .25s ease,
+    transform .2s var(--ease)}
+.btn:hover{background:var(--bh);
+  text-shadow:0 calc(-1 * var(--roll)) 0 var(--bi), 0 0 0 var(--bi)}
+.btn:active{transform:scale(.98); transition-duration:.07s}
+.btn > svg{color:var(--bi); flex:none; transition:translate .4s var(--ease)}
+.btn:hover > svg{translate:2px -2px}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.55; cursor:default; transform:none}
+@media (forced-colors:active){ .btn{color:ButtonText; text-shadow:none} .btn > svg{color:ButtonText} }
+
+.btn--ink{--bi:#fff; --bb:var(--ink); --bh:#2A2C2F}
+.btn--acc{--bi:#fff; --bb:var(--signal); --bh:var(--signal-hi)}
+.btn--ghost{--bi:var(--ink); --bb:transparent; --bh:var(--soft); border-color:rgba(18,19,20,.22)}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn--onband{--bi:var(--band-ink); --bb:rgba(247,246,243,.08); --bh:rgba(247,246,243,.16);
+  border-color:var(--band-line)}
+
+
+.btn--full{width:100%}
+.btn-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:28px}
+.btn .arw{transition:translate .4s var(--ease)}

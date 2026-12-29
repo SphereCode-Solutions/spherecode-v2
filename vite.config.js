@@ -3,11 +3,11 @@ import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
-import { PAGES, ROUTED } from './src/seo.js'
+import { PAGES, ROUTED } from './src/config/pages.js'
 
 const root = dirname(fileURLToPath(import.meta.url))
 
-/* Every data/*.json carries notes to whoever edits it next — why a figure is
+/* Every src/data/*.json carries notes to whoever edits it next — why a figure is
    there, what still needs confirming, what must never be said. Vite imports
    the file whole, so some of those notes were surviving into the production
    bundle, readable by anyone who opened it: the owner's pricing confirmation,
@@ -36,6 +36,7 @@ const stripNotes = () => ({
 
 export default defineConfig(({ command }) => ({
   plugins: [react(), ...(command === 'build' ? [stripNotes()] : [])],
+  resolve: { alias: { '@': resolve(root, 'src') } },
   base: command === 'build' ? (process.env.VITE_BASE || '/') : '/',
   server: { host: true, port: 5173 },
   build: {

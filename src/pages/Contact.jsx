@@ -16,12 +16,16 @@
    "chatbot" or "free trial". No invented numbers. */
 
 import { useState } from 'react'
-import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
-import { Sphere } from '../ui/Fx.jsx'
-import { Sec, SectionNav, Ledger } from '../ui/Editorial.jsx'
-import { EMAIL, PHONE, OFFICES } from '../seo.js'
-import { BOOKING_URL } from '../config.js'
-import { IArrow, ICheck } from '../ui/Icons.jsx'
+import { EMAIL, PHONE, OFFICES, BOOKING_URL, FORM_ENDPOINT } from '@/config/site'
+import { href, bookHref, bookAttrs } from '@/lib/links'
+import { Sphere } from '@/components/brand/Sphere'
+import { IArrow, ICheck } from '@/components/icons/Icons'
+import { Page } from '@/components/layout/Page'
+import { Reveal } from '@/components/motion/Reveal'
+import { Ledger } from '@/components/sections/Ledger'
+import { Sec } from '@/components/sections/Sec'
+import { SectionNav } from '@/components/sections/SectionNav'
+import { Strip } from '@/components/sections/Strip'
 
 const SECTIONS = [
   ['send', '01', 'Send a message'],
@@ -29,7 +33,6 @@ const SECTIONS = [
   ['next', '03', 'What happens next'],
 ]
 
-const FORM = 'https://formspree.io/f/xjglrypl'
 
 
 /* A real sequence, so these rows carry their own named markers rather than
@@ -55,7 +58,7 @@ function ContactForm() {
     if (data.get('_gotcha')) { setSt('sent'); return }       // bot
     setSt('busy'); setErr('')
     try {
-      const res = await fetch(FORM, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       if (!res.ok) throw new Error()
       setSt('sent')
     } catch { setSt('idle'); setErr(`Could not send. Please email ${EMAIL} instead.`) }
@@ -144,7 +147,7 @@ export default function Contact() {
                 {BOOKING_URL ? 'Book a call' : `Email ${EMAIL}`}
               </a>
             </Reveal>
-            {/* Booking link not set yet — set BOOKING_URL in src/config.js and this note goes. */}
+            {/* Booking link not set yet — set BOOKING_URL in src/config/site.js and this note goes. */}
             {!BOOKING_URL && (
               <Reveal as="p" className="hero-note" delay={200}>
                 <ICheck size={16} />Prefer a calendar? Send a note and we will reply with times.

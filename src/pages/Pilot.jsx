@@ -15,12 +15,18 @@
    numbers; there are none on this page at all. */
 
 import { useState } from 'react'
-import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
-import { Sphere } from '../ui/Fx.jsx'
-import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
-import { EMAIL } from '../seo.js'
-import { IArrow, ICheck } from '../ui/Icons.jsx'
-import WORK from '../../data/work.json'
+import { EMAIL, FORM_ENDPOINT } from '@/config/site'
+import { href, bookHref, bookAttrs } from '@/lib/links'
+import { Sphere } from '@/components/brand/Sphere'
+import { IArrow, ICheck } from '@/components/icons/Icons'
+import { Page } from '@/components/layout/Page'
+import { Reveal } from '@/components/motion/Reveal'
+import { Ledger } from '@/components/sections/Ledger'
+import { Sec } from '@/components/sections/Sec'
+import { SectionNav } from '@/components/sections/SectionNav'
+import { Strip } from '@/components/sections/Strip'
+import { WorkCards } from '@/components/sections/WorkCards'
+import WORK from '@/data/work.json'
 
 const SECTIONS = [
   ['why', '01', 'Why it is paid'],
@@ -30,7 +36,6 @@ const SECTIONS = [
   ['start', '05', 'Ask for one'],
 ]
 
-const FORM = 'https://formspree.io/f/xjglrypl'
 
 
 const WHY = [
@@ -97,7 +102,7 @@ function PilotForm() {
     if (data.get('_gotcha')) { setSt('sent'); return }       // bot
     setSt('busy'); setErr('')
     try {
-      const res = await fetch(FORM, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       if (!res.ok) throw new Error()
       setSt('sent')
     } catch { setSt('idle'); setErr(`Could not send. Please email ${EMAIL} instead.`) }

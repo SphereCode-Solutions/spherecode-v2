@@ -1,0 +1,604 @@
+/* =====================================================================
+   ECOMMERCE
+   The same editorial system as the property page — .pm-sec, .pm-grid,
+   .pm-n, .pm-note, .pm-figure are shared, and the page wraps itself in
+   `.pm .ec` to inherit them. What follows is only the parts that are this
+   page's own, because its argument is a different one.
+   ===================================================================== */
+
+/* ---------- the hero ----------
+   No photograph here. The property page opens on a building because its
+   argument is in that building; this page's argument is a diagram, so the
+   hero is drawn rather than shot — a faint grid of the page's own unit, one
+   warm bloom where the lines converge, and nothing else competing with it. */
+.ec-hero{background:#0B0A1F; align-content:center}
+.ec-hero::before{content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(247,246,243,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247,246,243,.05) 1px, transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(125% 95% at 46% 46%, #000 26%, transparent 76%);
+  mask-image:radial-gradient(125% 95% at 46% 46%, #000 26%, transparent 76%)}
+/* replaces the property cover's two scrims: one bloom behind the drawing,
+   and a floor so the section does not end on a hard edge */
+.ec-hero::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(760px 470px at 76% 54%, rgba(var(--acc-rgb),.17), transparent 66%),
+    linear-gradient(to bottom, rgba(11,10,31,.5) 0%, rgba(11,10,31,0) 34%, rgba(11,10,31,.62) 100%)}
+.ec-hero .pm-hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  align-items:center; gap:clamp(30px,4vw,64px)}
+.ec-hero .pm-hero-t{max-width:none}
+
+/* ---------- the braid ----------
+   Five lanes in, one out. Each is a dashed stroke whose offset animates to
+   zero, staggered the way the lines arrive. The settled state is the drawn
+   line and JS opts it into the animation, so reduced motion or a dead script
+   leaves a finished drawing rather than an empty box. */
+.ec-braid{margin:0; min-width:0}
+.ec-braid-in{display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(10px,1.4vw,18px); align-items:stretch}
+.ec-braid-keys{list-style:none; margin:0; padding:0;
+  display:grid; grid-template-rows:repeat(5,1fr); justify-items:end}
+.ec-braid-keys li{display:flex; align-items:center;
+  font-size:clamp(11.5px,1vw,13.5px); letter-spacing:.01em; line-height:1.2;
+  color:rgba(247,246,243,.74); white-space:nowrap}
+.ec-braid-keys li.is-acc{color:var(--acc); font-weight:500}
+.ec-braid-svg{display:block; width:100%; height:auto; aspect-ratio:660 / 250; overflow:visible}
+.ec-lane{fill:none; stroke:rgba(247,246,243,.42); stroke-width:1.4;
+  vector-effect:non-scaling-stroke}
+.ec-lane.is-acc{stroke:rgb(var(--acc-rgb)); stroke-width:2}
+.ec-braid-dot{fill:rgb(var(--acc-rgb))}
+.ec-braid.is-draw .ec-lane{stroke-dasharray:1400; stroke-dashoffset:1400;
+  animation:laneDraw 1.5s cubic-bezier(.32,.72,.3,1) forwards;
+  animation-delay:calc(var(--i) * 140ms + 260ms)}
+.ec-braid.is-draw .ec-braid-dot{opacity:0; animation:dotIn .5s ease 1.55s forwards}
+@keyframes laneDraw{to{stroke-dashoffset:0}}
+@keyframes dotIn{to{opacity:1}}
+.ec-braid-cap{margin-top:clamp(12px,1.6vw,18px); text-align:right;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(247,246,243,.6)}
+.ec-braid-cap i{font-style:normal; color:var(--acc); margin:0 4px}
+
+/* ================================================== HOME · the hero =====
+   The confluence. Two bundles of lanes, from a store and from a building,
+   arriving from opposite edges and leaving on one line. Mechanically it is
+   the ecommerce braid with the lanes grouped instead of evenly spaced, so it
+   borrows that animation wholesale; what is different is the left column,
+   which carries two labelled groups rather than one list, pinned to the top
+   and bottom so each sits beside the bundle it names. */
+.hm-conf{margin:0; min-width:0}
+.hm-conf-in{display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(10px,1.4vw,20px); align-items:stretch}
+.hm-conf-keys{display:grid; align-content:space-between; justify-items:end;
+  text-align:right; gap:clamp(14px,2vw,22px)}
+.hm-conf-g{display:block; margin-bottom:7px; font-size:10px; letter-spacing:.16em;
+  text-transform:uppercase; color:rgba(247,246,243,.46)}
+.hm-conf-keys ul{list-style:none; margin:0; padding:0; display:grid; gap:3px}
+.hm-conf-keys li{font-size:clamp(11.5px,1vw,13.5px); line-height:1.35;
+  color:rgba(247,246,243,.74); white-space:nowrap}
+.hm-conf-svg{display:block; width:100%; height:auto; aspect-ratio:660 / 260; overflow:visible}
+.hm-lane{fill:none; stroke:rgba(247,246,243,.38); stroke-width:1.4;
+  vector-effect:non-scaling-stroke}
+.hm-lane.is-acc{stroke:rgb(var(--acc-rgb)); stroke-width:2}
+.hm-conf-dot{fill:rgb(var(--acc-rgb))}
+.hm-conf.is-draw .hm-lane{stroke-dasharray:1400; stroke-dashoffset:1400;
+  animation:laneDraw 1.5s cubic-bezier(.32,.72,.3,1) forwards;
+  animation-delay:calc(var(--i) * 120ms + 260ms)}
+.hm-conf.is-draw .hm-conf-dot{opacity:0; animation:dotIn .5s ease 1.6s forwards}
+.hm-conf-cap{margin-top:clamp(12px,1.6vw,18px); text-align:right;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(247,246,243,.6)}
+.hm-conf-cap i{font-style:normal; color:var(--acc); margin:0 4px}
+.hm-hero{background:#0B0A1F; align-content:center}
+.hm-hero .pm-hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(30px,4.4vw,74px); align-items:center}
+.hm-hero .pm-hero-t{max-width:none}
+
+/* ================================================== HOME · the fork =====
+   Two panels of equal weight. No "most popular", no recommendation and no
+   visual preference between them, because which one you are is not a
+   preference anybody here gets to nudge — the only job is to be legible
+   fast enough that the wrong reader can leave. */
+/* The fork is two columns of one argument, not two cards. A fill and a radius
+   made them look like things to click; a rule between them says the same thing
+   with less furniture, and matches the client rows and the comparison table. */
+.hm-fork{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-top:clamp(18px,2.4vw,30px); border-top:1px solid var(--ink)}
+.hm-card{min-width:0; display:flex; flex-direction:column;
+  padding:clamp(24px,3.2vw,42px) clamp(26px,3.6vw,58px) clamp(22px,2.8vw,36px) 0}
+.hm-card + .hm-card{border-left:1px solid var(--line);
+  padding-right:0; padding-left:clamp(26px,3.6vw,58px)}
+.hm-card-k{display:block; font-size:10.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--faint)}
+.hm-card-h{margin-top:9px; font-size:clamp(26px,2.6vw,36px); line-height:1.05;
+  letter-spacing:-.015em}
+.hm-card-p{margin-top:clamp(11px,1.3vw,15px); font-size:clamp(14.5px,1.15vw,16px);
+  line-height:1.6; color:var(--dim)}
+.hm-card-l{list-style:none; margin:clamp(18px,2.2vw,26px) 0 0; padding:0; display:grid}
+.hm-card-l li{padding:10px 0; border-top:1px solid var(--line);
+  font-size:clamp(13.5px,1.05vw,14.5px); line-height:1.4; color:var(--ink)}
+.hm-card-a{margin-top:auto; padding-top:clamp(20px,2.4vw,30px);
+  align-self:flex-start; max-width:100%;
+  font-size:14.5px; font-weight:500; letter-spacing:-.01em; line-height:1.4;
+  color:var(--ink); text-decoration:none}
+.hm-card-a .nw{white-space:nowrap}
+.hm-card-a svg{display:inline-block; vertical-align:-2px; margin-left:9px;
+  transition:translate .22s ease}
+.hm-card-a:hover{color:var(--acc-deep)}
+.hm-card-a:hover svg{translate:4px 0}
+.hm-card-a:focus-visible{outline:2px solid var(--acc-deep); outline-offset:4px;
+  border-radius:4px}
+
+@media (max-width:860px){
+  .hm-fork{grid-template-columns:minmax(0,1fr)}
+  .hm-card{padding-right:0}
+  .hm-card + .hm-card{border-left:0; border-top:1px solid var(--line); padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){ .hm-card-a svg{transition:none} }
+@media (max-width:980px){
+  .hm-hero .pm-hero-in{grid-template-columns:minmax(0,1fr)}
+  
+  .hm-conf-cap{text-align:left; text-wrap:balance}
+}
+/* On a phone the lanes stack under the copy, and at the desktop proportion
+   the drawing alone was 300px: the hero ran a screen and a half long and the
+   art was cut through the middle of its own curve. Flatter, closer, and the
+   whole thing lands inside one screen. */
+@media (max-width:760px){
+  .pm-hero{min-height:0}
+  
+  .hm-conf-svg{aspect-ratio:660 / 150}
+  .hm-conf-cap{margin-top:10px}
+}
+@media (max-width:560px){
+  /* the eyebrow is one line of tracked-out mono; at this width the tracking
+     is what pushes it onto a second line, so the tracking is what gives */
+  .pm-hero .eyebrow{letter-spacing:.07em}
+  .hm-conf-in{grid-template-columns:minmax(0,1fr); gap:clamp(14px,3vw,20px)}
+  .hm-conf-keys{justify-items:start; text-align:left;
+    grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .hm-card-a svg{transition:none}
+}
+
+/* ---------- 01 · a week of 168 hours ----------
+   Squares again, as on the property page, but a week of them. The hours the
+   desk covers are hollow outlines and the rest are filled in the accent,
+   because the uncovered hours are the thing being sold against — the same
+   inversion as that page's dial, so the two read as one argument. */
+.ec-week-wrap{display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(8px,1vw,13px); align-items:stretch}
+.ec-week-days{display:grid; grid-template-rows:repeat(7,1fr); justify-items:end;
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.08em;
+  color:var(--faint)}
+.ec-week-days span{display:flex; align-items:center}
+/* minmax(0,1fr), not 1fr: a bare 1fr is minmax(auto,1fr), and aspect-ratio
+   gives each empty cell an automatic minimum it then refuses to shrink past,
+   so below ~390px the 24 tracks spilled out of the container. */
+.ec-week-grid{grid-column:2; display:grid; grid-template-columns:repeat(24,minmax(0,1fr));
+  gap:clamp(2px,.3vw,4px)}
+.ec-week-grid span{aspect-ratio:1; min-width:0; border-radius:1.5px;
+  background:rgb(var(--acc-rgb))}
+.ec-week-grid span.on{background:var(--bg); box-shadow:inset 0 0 0 1px var(--line)}
+/* settled state is the finished figure; Reveal opts it into the wipe, so a
+   stalled observer leaves a correct grid rather than a blank one */
+.ec-week.pre .ec-week-grid span{background:rgba(18,19,20,.062)}
+.ec-week.pre .ec-week-grid span.on{background:rgba(18,19,20,.062); box-shadow:none}
+.ec-week.in .ec-week-grid span{background:rgb(var(--acc-rgb));
+  transition:background .3s ease, box-shadow .3s ease;
+  transition-delay:calc(var(--i) * 3.5ms)}
+.ec-week.in .ec-week-grid span.on{background:var(--bg); box-shadow:inset 0 0 0 1px var(--line)}
+.ec-week-key{grid-column:2; display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:12px;
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+.ec-week-key span{display:inline-flex; align-items:center; gap:8px}
+.ec-week-key .k{width:11px; height:11px; border-radius:2px; flex:none}
+.ec-week-key .k--open{background:var(--bg); box-shadow:inset 0 0 0 1px var(--line)}
+.ec-week-key .k--shut{background:rgb(var(--acc-rgb))}
+
+.ec-week-read{display:grid; grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(20px,3vw,48px); align-items:start;
+  margin-top:clamp(24px,3vw,38px); padding-top:16px; border-top:1px solid var(--line)}
+.ec-week-figs{display:flex; gap:clamp(22px,3vw,44px)}
+.ec-week-fig{display:flex; flex-direction:column; gap:7px; margin:0}
+.ec-week-fig b{font-family:var(--f-display); font-weight:500; line-height:.9;
+  font-size:clamp(38px,4.2vw,58px); letter-spacing:-.03em; color:var(--faint)}
+.ec-week-fig.is-acc b{color:rgb(var(--acc-rgb))}
+.ec-week-fig span{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint)}
+.ec-week-note{font-size:14px; line-height:1.68; color:var(--dim); max-width:52ch}
+
+/* ---------- 02 · the tool wall ----------
+   Real marks, one flat grey, one height — and the same wall on both long
+   pages, which is why the class is `wall` and not `ec-`. Somebody finds
+   their own stack without reading a word. One ink keeps a dozen brand
+   palettes from fighting the page and reads as "named, not endorsed"; the
+   line under the wall says the rest out loud. The component is LogoWall in
+   src/components/sections/. */
+.wall{min-width:0; margin-top:clamp(16px,2vw,26px);
+  padding-top:clamp(16px,2vw,26px); border-top:1px solid var(--line)}
+.wall-row{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:center;
+  column-gap:clamp(26px,4.2vw,62px); row-gap:clamp(22px,3.2vw,40px)}
+/* one height for the row; each mark's own aspect and optical nudge decide
+   how wide it comes out */
+.wall-row > li{--h:clamp(19px,2vw,27px);
+  display:flex; align-items:center; justify-content:center; min-width:0;
+  height:var(--h); color:var(--faint);
+  transition:color .22s ease}
+.wall-row > li:hover{color:var(--ink)}
+.bmk{display:block; height:calc(var(--h) * var(--k));
+  width:calc(var(--h) * var(--k) * var(--r))}
+/* The tools whose mark we could not obtain are named here rather than set in
+   type on the wall itself, where they read as a louder second tier. The
+   disclaimer is in the same breath, directly under the marks. */
+.wall-cap{margin:clamp(20px,2.6vw,30px) auto 0; padding-top:14px;
+  border-top:1px solid var(--line); max-width:74ch; text-align:center;
+  font-size:11.5px; line-height:1.65; color:var(--faint)}
+.wall-cap b{font-weight:500; color:var(--dim)}
+@media (prefers-reduced-motion:reduce){ .wall-row > li{transition:none} }
+/* On a phone the free wrap leaves one mark stranded on a line of its own, so
+   below this width the row becomes two even columns. An odd last mark takes
+   the whole width and centres, which reads as the end of the list rather than
+   as something that fell off it. */
+@media (max-width:560px){
+  .wall-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(14px,4vw,24px); row-gap:clamp(22px,6vw,30px)}
+  .wall-row > li:last-child:nth-child(odd){grid-column:1 / -1}
+}
+
+/* ========================================== the cost comparison table ====
+   Two arrangements, row by row. The SphereCode column is the only thing on
+   the table carrying any emphasis — a tint and a heavier ink — because a
+   comparison with both sides shouting is not a comparison.
+
+   Below 760 the table stops being a grid: the row label becomes a heading
+   and the two answers stack under it, each tagged with the column it came
+   from by a data-l attribute. That keeps the comparison legible on a phone
+   without a horizontal scroller, which is the usual failure here. */
+.cmp{min-width:0; margin-top:clamp(14px,1.8vw,24px)}
+.cmp-t{width:100%; min-width:0; border-collapse:collapse; text-align:left}
+.cmp-cap{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+.cmp-t thead th{padding:14px 16px 13px; vertical-align:bottom; border-bottom:1px solid var(--ink);
+  font-family:var(--f-mono);
+  font-size:10.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--faint)}
+.cmp-t thead th.is-us{color:var(--acc-deep)}
+.cmp-t tbody th{width:28%; padding:clamp(15px,1.8vw,21px) 16px clamp(15px,1.8vw,21px) 0;
+  border-bottom:1px solid var(--line); vertical-align:top;
+  font-size:clamp(14px,1.1vw,15.5px); font-weight:500; letter-spacing:-.012em;
+  color:var(--ink)}
+.cmp-t tbody td{width:36%; padding:clamp(15px,1.8vw,21px) 16px; vertical-align:top;
+  border-bottom:1px solid var(--line);
+  font-size:clamp(14px,1.1vw,15.5px); line-height:1.5; color:var(--dim)}
+.cmp-t tbody td.is-us{background:rgba(var(--acc-rgb),.055); color:var(--ink);
+  padding-right:clamp(16px,2vw,24px)}
+.cmp-t tbody tr:last-child th, .cmp-t tbody tr:last-child td{border-bottom:0}
+.cmp-src{margin-top:clamp(14px,1.8vw,20px); font-size:11.5px; line-height:1.6;
+  color:var(--faint)}
+.cmp-src a{color:inherit; text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:var(--line)}
+.cmp-src a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
+.cmp-fine{margin-top:8px; font-size:11.5px; line-height:1.6; color:var(--faint)}
+
+@media (max-width:760px){
+  .cmp-t, .cmp-t tbody, .cmp-t tr, .cmp-t th, .cmp-t td{display:block; width:auto}
+  .cmp-t thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .cmp-t tbody tr{padding-block:clamp(14px,4vw,20px); border-bottom:1px solid var(--line)}
+  .cmp-t tbody tr:last-child{border-bottom:0}
+  .cmp-t tbody th{padding:0 0 10px; border-bottom:0; width:auto}
+  .cmp-t tbody td{padding:7px 12px; border-bottom:0; width:auto; border-left:2px solid var(--line)}
+  .cmp-t tbody td.is-us{border-left-color:rgb(var(--acc-rgb))}
+  /* the column header the cell came from, now that the real one is gone */
+  .cmp-t tbody td::before{content:attr(data-l) " \2014\a0";
+    font-family:var(--f-mono);
+    font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+}
+
+/* ============================================ the assistant add-on grid ==
+   Six short labels and one button. Deliberately the plainest block on the
+   page: the argument was made in the paragraph above it, and saying it
+   again in bigger type would only be louder. */
+.va{min-width:0; margin-top:clamp(14px,1.8vw,24px)}
+.va-grid{list-style:none; margin:0; padding:0; display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line); border-left:1px solid var(--line)}
+.va-grid li{padding:clamp(15px,1.9vw,22px) clamp(14px,1.6vw,20px);
+  border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  font-size:clamp(14px,1.1vw,15.5px); line-height:1.4; letter-spacing:-.012em;
+  color:var(--ink)}
+.va-cta{margin-top:clamp(20px,2.4vw,30px)}
+@media (max-width:860px){ .va-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .va-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* ===================================================== the client strip ==
+   Facts and a link, nothing else. No logos, no stars, no pull quotes with
+   nobody's name under them — the companies are named, which is the claim,
+   and the link is how anybody checks it. The quote slot is empty in the
+   data and renders nothing at all, rather than a placeholder. */
+.work{min-width:0}
+.work-top{max-width:62ch; margin-bottom:clamp(26px,3.4vw,40px)}
+.work-h{font-size:clamp(30px,3.6vw,50px); line-height:1.02; letter-spacing:-.018em}
+.work-lede{margin-top:clamp(12px,1.4vw,16px);
+  font-size:clamp(15px,1.25vw,17.5px); line-height:1.6; color:var(--dim)}
+/* Client rows, not cards. A card is a container for something you might
+   click; these are statements of fact, so they get the same hairline-rule
+   treatment as the queue table and the comparison table. Rows also mean the
+   layout does not care whether a page has one client to show or three. */
+.work-rows{list-style:none; margin:0; padding:0; border-top:1px solid var(--ink)}
+.wkr{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+  column-gap:clamp(28px,5vw,84px); align-items:start;
+  padding-block:clamp(28px,3.8vw,52px); border-bottom:1px solid var(--line)}
+.wkr-id{position:relative; min-width:0; padding-left:clamp(0px,4.6vw,66px)}
+.wkr-n{position:absolute; left:0; top:3px;
+  font-size:12px; letter-spacing:.14em; color:var(--faint)}
+.wkr-tag{display:block; font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--faint)}
+.wkr-name{margin-top:9px; font-family:var(--f-display);
+  font-size:clamp(32px,4vw,54px); font-weight:500; line-height:1.0;
+  letter-spacing:-.015em; color:var(--ink)}
+.wkr-line{margin-top:clamp(10px,1.3vw,16px); max-width:44ch;
+  font-size:clamp(14.5px,1.15vw,16px); line-height:1.55; color:var(--dim)}
+.wkr-a{display:inline-flex; align-items:center; gap:7px;
+  margin-top:clamp(16px,2vw,24px);
+  font-size:13px; letter-spacing:-.01em; color:var(--dim);
+  text-decoration:underline; text-underline-offset:3px;
+  text-decoration-color:var(--line); overflow-wrap:anywhere}
+.wkr-a svg{flex:none; transition:translate .22s ease}
+.wkr-a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
+.wkr-a:hover svg{translate:3px 0}
+.wkr-side{min-width:0}
+
+/* the facts read as a spec sheet: the same labels down the left of every
+   client, so two rows can be compared without reading a sentence */
+/* no column gap: the label pays for the gap out of its own padding, so the
+   two border-tops meet and each fact gets one unbroken rule */
+.wkr-facts{margin:0; display:grid;
+  grid-template-columns:minmax(0,auto) minmax(0,1fr); column-gap:0}
+.wkr-facts dt{padding:16px clamp(16px,2.4vw,34px) 11px 0;
+  border-top:1px solid var(--line);
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint); white-space:nowrap}
+.wkr-facts dd{margin:0; padding:11px 0; border-top:1px solid var(--line);
+  font-size:clamp(14px,1.1vw,15.5px); line-height:1.45; color:var(--ink)}
+.wkr-facts dt:first-of-type{border-top:0; padding-top:5px}
+.wkr-facts dd:first-of-type{border-top:0; padding-top:0}
+.wkr-q{margin-top:clamp(18px,2.2vw,26px); padding-left:14px;
+  border-left:2px solid rgb(var(--acc-rgb));
+  font-size:clamp(14.5px,1.15vw,16px); line-height:1.55; color:var(--ink)}
+
+@media (max-width:860px){
+  .wkr{grid-template-columns:minmax(0,1fr); row-gap:clamp(20px,3vw,28px)}
+  .wkr-id{padding-left:0}
+  .wkr-n{position:static; display:block; margin-bottom:7px}
+}
+@media (prefers-reduced-motion:reduce){ .wkr-a svg{transition:none} }
+
+/* --------------------------------------------------------- /work ------
+   A short page: a stated headline, a line about what is and is not on it,
+   and the cards. It gets no numbered margin marks because it is not an
+   argument in parts — it is three things that are true. */
+.wk-head{padding-block:clamp(96px,11vw,150px) clamp(30px,4vw,52px)}
+.wk-h1{margin-top:clamp(14px,1.6vw,20px); max-width:16ch}
+.wk-lede{margin-top:clamp(16px,2vw,24px); max-width:62ch}
+.wk-body{padding-bottom:clamp(58px,8vw,104px)}
+
+/* the strip the three long pages carry just before their final CTA */
+.work-strip{padding-block:clamp(58px,8vw,104px); background:var(--bg);
+  border-top:1px solid var(--line)}
+/* only the home page: the three cards there are a sample of a page */
+.work-more{margin-top:clamp(26px,3.2vw,38px)}
+.work-more a{display:inline-flex; align-items:center; gap:9px;
+  font-size:14.5px; font-weight:500; letter-spacing:-.01em;
+  color:var(--ink); text-decoration:none}
+.work-more a svg{transition:translate .22s ease}
+.work-more a:hover{color:var(--acc-deep)}
+.work-more a:hover svg{translate:4px 0}
+.work-more a:focus-visible{outline:2px solid var(--acc-deep); outline-offset:4px; border-radius:4px}
+@media (prefers-reduced-motion:reduce){ .work-more a svg{transition:none} }
+
+/* ---------- a sub-head inside a section ----------
+   Section 07 answers two things — how the desk starts and how it runs — and
+   this is the seam between them. It is a real h3 so the outline stays
+   truthful, set well below the section's own display size so it never
+   competes with it: a divider with a name, not a second headline. */
+.ec-sub{margin-top:clamp(30px,4vw,50px);
+  font-family:var(--f-mono);
+  font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--faint)}
+.ec-sub-p{margin-top:clamp(12px,1.4vw,16px); max-width:60ch}
+.ec-sub-p + ul,
+.ec-sub-p + ol{margin-top:clamp(18px,2.2vw,26px)}
+
+/* ---------- 03 · the cards ---------- */
+/* A manifest, not a card grid. The heading asks what lands and who takes it,
+   so the row is three columns that answer in that order, and the columns line
+   up down the page so the routing reads as a pattern rather than six
+   unrelated boxes. Hairlines only — the page already has enough boxes in 04. */
+.ec-queue{--qa:minmax(135px,1.1fr); --qb:minmax(0,3fr); --qc:minmax(132px,.95fr);
+  margin-top:clamp(16px,2vw,26px); border-top:1px solid var(--ink)}
+.ec-queue-head{display:grid; grid-template-columns:var(--qa) var(--qb) var(--qc);
+  gap:clamp(16px,2.2vw,34px); padding:12px 0 11px;
+  border-bottom:1px solid var(--line);
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+.ec-queue-head span:last-child{text-align:right}
+.ec-row{display:grid; grid-template-columns:var(--qa) var(--qb) var(--qc);
+  gap:clamp(16px,2.2vw,34px); align-items:start;
+  padding:clamp(20px,2.3vw,30px) 0; border-bottom:1px solid var(--line)}
+.ec-row-ch{font-size:11.5px; line-height:1.6; letter-spacing:.055em; color:var(--dim);
+  padding-top:3px}
+.ec-row-b{min-width:0}
+.ec-row-b h3{font-size:clamp(16.5px,1.35vw,19px); font-weight:600; letter-spacing:-.015em;
+  color:var(--ink)}
+.ec-row-b p{margin-top:8px; font-size:14px; line-height:1.65; color:var(--dim); max-width:56ch}
+/* the routing column: one word of weight on the right-hand edge, so you can
+   read straight down it and see where the judgment calls sit */
+.ec-row-who{justify-self:end; text-align:right; padding-top:3px;
+  font-size:11px; line-height:1.55; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--dim)}
+/* no accent here: three of six rows need a person, and coloring half a
+   column stops it being a signal. Weight does the same job quietly. */
+.ec-row-who.is-person,.ec-row-who.is-team{color:var(--ink); font-weight:500}
+
+/* ---------- 04 · the conversation and the worked examples ----------
+   The conversation is the same message bubbles section 05 uses, set as a
+   single thread in a narrow measure rather than beside a step: here it is
+   not illustrating a process, it is the thing itself.
+   The table is a real <table> — five measures across three stores, and the
+   argument is read along the rows as much as down the columns, which is
+   exactly what a table is for and what a stack of cards cannot do. */
+/* the store's side sits in from the left, the customer's from the right, so
+   the thread reads as two people without needing avatars or names */
+
+.ec-ex{margin-top:clamp(26px,3.2vw,42px)}
+.ec-ex .pm-figure-k{margin-top:6px}
+.ec-ex .pm-figure-t{text-wrap:balance}
+/* a narrow phone gets a scroller rather than a squeezed table; the first
+   column stays put so a row never loses its name */
+.ec-ex-scroll{margin-top:clamp(16px,2vw,26px); overflow-x:auto;
+  -webkit-overflow-scrolling:touch}
+.ec-ex-t{width:100%; border-collapse:collapse; min-width:480px}
+.ec-ex-t th,.ec-ex-t td{text-align:right; padding:clamp(11px,1.2vw,15px) 0;
+  border-bottom:1px solid var(--line); vertical-align:baseline}
+.ec-ex-t thead th{border-bottom:1px solid var(--ink); padding-bottom:11px}
+.ec-ex-t th[scope="row"]{text-align:left; padding-right:20px; font-weight:400;
+  font-size:14px; color:var(--dim); white-space:nowrap;
+  position:sticky; left:0; background:var(--bg)}
+.ec-ex-h{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+.ec-ex-t td{font-size:15px; color:var(--ink); padding-left:clamp(18px,2.6vw,42px)}
+/* the last row is the one they will repeat back, so it gets the serif and
+   the accent and everything above it stays quiet */
+.ec-ex-sum th[scope="row"]{color:var(--ink)}
+.ec-ex-sum th,.ec-ex-sum td{border-bottom:0; padding-top:clamp(15px,1.7vw,22px)}
+.ec-ex-sum td{font-family:var(--f-display); font-weight:500;
+  font-size:clamp(23px,2.5vw,34px); line-height:1; color:rgb(var(--acc-rgb))}
+.ec-ex .calc-sum{margin-top:clamp(18px,2.2vw,28px)}
+/* On a phone the table only needed a scroller because the row labels were
+   held on one line. Let them wrap and all three stores fit the measure, which
+   is the whole point of the table — you are meant to read across. */
+@media(max-width:620px){
+  .ec-ex-t{min-width:0}
+  .ec-ex-t th[scope="row"]{white-space:normal; position:static;
+    padding-right:10px; font-size:12.5px; line-height:1.35}
+  .ec-ex-t td{padding-left:10px; font-size:13px; white-space:nowrap}
+  .ec-ex-h{font-size:9px; letter-spacing:.07em}
+  .ec-ex-sum td{font-size:17px}
+}
+
+/* ---------- 04 · the difficult one ----------
+   A ruled chain, not four cards: the order is the argument, so the rows are
+   numbered and the art for each sits beside its own step rather than in a
+   gallery underneath. */
+.ec-chain{list-style:none; margin:clamp(14px,1.8vw,24px) 0 0; padding:0;
+  border-top:1px solid var(--ink)}
+.ec-step{display:grid; grid-template-columns:clamp(40px,4vw,58px) minmax(0,1fr) minmax(0,.92fr);
+  gap:clamp(14px,2vw,30px); align-items:start;
+  padding-block:clamp(20px,2.6vw,32px); border-bottom:1px solid var(--line)}
+.ec-step-n{font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--acc-deep);
+  padding-top:.35em}
+.ec-step-t h3{font-size:clamp(17px,1.5vw,21px); font-weight:600; letter-spacing:-.018em;
+  color:var(--ink); line-height:1.3}
+.ec-step-t p{margin-top:9px; font-size:14.5px; line-height:1.65; color:var(--dim); max-width:46ch}
+.ec-step-art{display:grid; gap:10px; min-width:0}
+
+.ec-msg{border-radius:var(--r-md); padding:13px 16px; min-width:0}
+.ec-msg--them{background:var(--soft); border:1px solid var(--line)}
+.ec-msg--us{background:var(--band); border:1px solid var(--band)}
+.ec-msg-m{display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--faint); margin-bottom:7px}
+.ec-msg--us .ec-msg-m{color:var(--band-dim)}
+.ec-msg p{font-size:14px; line-height:1.6; color:var(--ink)}
+.ec-msg--us p{color:var(--band-ink)}
+
+.ec-esc{border:1px solid var(--ink); border-radius:var(--r-md); padding:clamp(14px,1.6vw,19px)}
+.ec-esc-l{display:block; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--acc-deep); margin-bottom:12px}
+.ec-esc dl{margin:0; display:grid; gap:9px}
+.ec-esc dl > div{display:grid; grid-template-columns:clamp(84px,8vw,104px) minmax(0,1fr); gap:12px}
+.ec-esc dt{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint);
+  font-family:var(--f-mono); padding-top:.15em}
+.ec-esc dd{margin:0; font-size:13.5px; line-height:1.5; color:var(--ink)}
+
+/* ---------- 05 / 06 · the ledgers ---------- */
+.ec-layers{list-style:none; margin:clamp(14px,1.8vw,24px) 0 0; padding:0;
+  border-top:1px solid var(--ink)}
+.ec-layer{display:grid; grid-template-columns:clamp(40px,4vw,58px) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,24px); align-items:baseline;
+  padding-block:clamp(17px,2vw,24px); border-bottom:1px solid var(--line)}
+.ec-layer-n{font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--acc-deep)}
+/* no number column when the rows are not a sequence */
+.ec-layers.is-plain .ec-layer{grid-template-columns:minmax(0,1fr)}
+/* a named marker needs room that a two-digit number does not */
+.ec-layers.is-marked .ec-layer{grid-template-columns:clamp(96px,11vw,164px) minmax(0,1fr)}
+.ec-layers.is-marked .ec-layer-n{text-transform:uppercase; line-height:1.5;
+  font-size:10.5px; color:var(--faint)}
+@media (max-width:720px){
+  .ec-layers.is-marked .ec-layer{grid-template-columns:minmax(0,1fr); gap:6px}
+}
+.ec-layer h3{font-size:clamp(17px,1.5vw,21px); font-weight:600; letter-spacing:-.018em;
+  color:var(--ink); line-height:1.3}
+.ec-layer p{margin-top:8px; font-size:clamp(14.5px,1.15vw,16px); line-height:1.65;
+  color:var(--dim); max-width:62ch}
+
+@media (max-width:1180px){
+  .ec-queue{--qa:minmax(120px,1fr); --qc:minmax(118px,.9fr)}
+}
+@media (max-width:1040px){
+  /* the drawing drops under the headline and keeps its width */
+  .ec-hero .pm-hero-in{grid-template-columns:minmax(0,1fr)}
+  .ec-hero-art{margin-top:clamp(26px,4vw,40px)}
+  .ec-braid-cap{text-align:left; text-wrap:balance}
+  /* the art column goes under the step rather than beside it */
+  .ec-step{grid-template-columns:clamp(34px,4vw,50px) minmax(0,1fr)}
+  .ec-step-art{grid-column:2}
+}
+@media (max-width:760px){
+  .ec-week-read{grid-template-columns:minmax(0,1fr)}
+  .ec-week-days{font-size:9px}
+}
+@media (max-width:620px){
+  /* stacked: the two mono columns become a label above and a tag below, so
+     nothing is squeezed into a 60px column */
+  .ec-queue-head{display:none}
+  .ec-row{grid-template-columns:minmax(0,1fr); gap:9px}
+  .ec-row-ch{padding-top:0; order:-1; font-size:11px; color:var(--faint)}
+  .ec-row-who{justify-self:start; text-align:left; padding-top:2px}
+  .ec-step,.ec-layer{grid-template-columns:minmax(0,1fr)}
+  .ec-step-art{grid-column:1}
+  .ec-step-n,.ec-layer-n{padding-top:0}
+  /* 24 squares across a phone is 11px each; still legible, and losing the
+     shape of a week would cost more than the size does */
+  .ec-week-grid{gap:1.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ec-week.in .ec-week-grid span{transition:none; transition-delay:0s}
+}
+
+/* ---------- scroll reveal ----------
+   Settled state is the DEFAULT; JS opts an element INTO the animation once it
+   knows frames are coming. A stalled observer or reduced motion can never
+   leave content stranded invisible. */
+.rv{opacity:1; transform:none;
+  transition:opacity .55s var(--out) var(--d,0ms), transform .55s var(--out) var(--d,0ms)}
+.rv.pre{opacity:0; transform:translateY(11px)}
+.rv.pre.in{opacity:1; transform:none}
+/* cards arrive with a little scale as well as lift — it reads as the card
+   coming toward you rather than sliding up a track */
+.rv.pre.rv--card{transform:scale(.94)}
+.rv.pre.rv--card.in{transform:none}
+
+/* section heads stagger their own three parts */
+.sec-head.pre .eyebrow,.sec-head.pre .d1,.sec-head.pre .d2,.sec-head.pre .lede,
+.sec-head.pre .btn-row,.sec-head.pre .hero-note{
+  opacity:0; transform:translateY(11px);
+  transition:opacity .55s var(--out), transform .55s var(--out)}
+.sec-head.pre.in .eyebrow,.sec-head.pre.in .d1,.sec-head.pre.in .d2,.sec-head.pre.in .lede,
+.sec-head.pre.in .btn-row,.sec-head.pre.in .hero-note{opacity:1; transform:none}
+.sec-head.pre.in .d1,.sec-head.pre.in .d2{transition-delay:.08s}
+.sec-head.pre.in .lede{transition-delay:.17s}
+.sec-head.pre.in .btn-row{transition-delay:.25s}
+.sec-head.pre.in .hero-note{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important}
+}

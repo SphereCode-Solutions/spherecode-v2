@@ -17,13 +17,19 @@
    2026-12-21: the h1 used to read "We do one thing." That stopped being true
    the day development went back on the menu, so the headline now names both
    halves and the lede links to /software/ rather than pretending otherwise. */
+import { OFFICES } from '@/config/site'
+import { href, bookHref, bookAttrs } from '@/lib/links'
+import { Sphere } from '@/components/brand/Sphere'
+import { IArrow } from '@/components/icons/Icons'
+import { Page } from '@/components/layout/Page'
+import { Reveal } from '@/components/motion/Reveal'
+import { Ledger } from '@/components/sections/Ledger'
+import { Sec } from '@/components/sections/Sec'
+import { SectionNav } from '@/components/sections/SectionNav'
+import { Strip } from '@/components/sections/Strip'
+import { WorkCards } from '@/components/sections/WorkCards'
 
-import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
-import { Sphere } from '../ui/Fx.jsx'
-import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
-import { OFFICES } from '../seo.js'
-import { IArrow } from '../ui/Icons.jsx'
-import WORK from '../../data/work.json'
+import WORK from '@/data/work.json'
 
 const SECTIONS = [
   ['people', '01', 'Who answers'],

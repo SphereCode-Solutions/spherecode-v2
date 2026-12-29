@@ -4,14 +4,15 @@
  * single <title>. Each generated file carries its own title, description,
  * canonical and Open Graph tags — what a crawler reads before it runs any
  * JavaScript. index.html is both the home page and the template, and is
- * rewritten from PAGES.home so it can never drift from src/seo.js.
+ * rewritten from PAGES.home so it can never drift from src/config/pages.js.
  *
  * Runs automatically before `vite build` (see package.json prebuild).
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE, BRAND, EMAIL, OFFICES, SOCIAL, PAGES, ROUTED } from '../src/seo.js'
+import { SITE, BRAND, EMAIL, OFFICES, SOCIAL } from '../src/config/site.js'
+import { PAGES, ROUTED } from '../src/config/pages.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const indexPath = resolve(root, 'index.html')

@@ -106,7 +106,7 @@ export const LOGOS = {
 }
 
 /* 'bmk', not 'logo': .logo is already the site's own wordmark in the nav. */
-export function Logo({ name, className = '' }) {
+export function BrandLogo({ name, className = '' }) {
   const m = LOGOS[name]
   if (!m) return null
   return (

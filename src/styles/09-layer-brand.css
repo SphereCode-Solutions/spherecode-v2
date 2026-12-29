@@ -1,0 +1,455 @@
+/* =========================================================================
+   v5 · BRAND LAYER
+   -------------------------------------------------------------------------
+   Restraint is the brand. Ink, paper and night carry the page; the emblem's
+   indigo is the one colour of action; its haze is the one tonal accent; the
+   full gradient of the logo is kept for the sphere, the only object on the
+   site allowed to be decorative.
+   Everything that moves hangs off html.fx (useFx() in motion/useFx.js adds it only
+   when motion is wanted). Written last so that, at equal specificity, it wins.
+   ========================================================================= */
+
+html{scrollbar-color:#5C578F transparent}
+::selection{background:var(--signal); color:#fff}
+
+/* ---------- headlines ----------
+   The second clause turns: regular italic, one tonal step away from the
+   first — hush on paper, haze on night. No gradient text anywhere. */
+html :is(.d1,.d2,.d3,.pm-h1,.wk-h1,.hm-h1,.hs-h,.pm-cta-h,.work-h) .muted{color:var(--hush)}
+html :is([data-cover],.hs--night,.ft) :is(.d1,.d2,.d3,.pm-h1,.wk-h1,.hm-h1,.hs-h) .muted{color:var(--haze)}
+
+
+/* eyebrows: a hairline, not a sticker */
+.eyebrow{gap:12px}
+.eyebrow::before{width:18px; height:1px; border-radius:0; background:currentColor; opacity:.6; clip-path:none}
+
+/* ---------- buttons ---------- */
+.btn.btn--acc{--bi:#fff; --bb:var(--signal); --bh:var(--signal-hi); border:0;
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 0 0 1px rgba(79,63,224,.9),
+    0 8px 22px -12px rgba(79,63,224,.9)}
+.btn.btn--acc:hover{box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 0 0 1px rgba(93,78,240,1),
+    0 14px 30px -12px rgba(79,63,224,.95)}
+:is([data-cover],.hs--night,.ft) .btn--ghost{--bi:var(--band-ink); --bb:transparent;
+  --bh:rgba(255,255,255,.07); border-color:rgba(245,244,251,.22)}
+:is([data-cover],.hs--night,.ft) .btn--ghost:hover{border-color:rgba(245,244,251,.6)}
+:is([data-cover],.hs--night) .btn--ink{--bi:var(--ink); --bb:var(--band-ink); --bh:#fff}
+
+/* ---------- the editorial kit ---------- */
+.pm-n,.hs-n{display:none}
+.pm-grid{grid-template-columns:minmax(0,1fr) var(--pm-note)}
+@media (max-width:1040px){
+  .pm-grid{grid-template-columns:minmax(0,1fr)}
+  .pm-notes{grid-column:1}
+}
+.hs-head-in{grid-template-columns:minmax(0,1fr) auto}
+.pm-note{border-top:0; padding:14px 16px; border-radius:12px; background:var(--soft);
+  box-shadow:0 0 0 1px var(--line) inset}
+.pm-note-l{color:var(--hush)}
+.ec-layer-n,.ec-step-n{color:var(--signal); font-weight:500}
+.ec-layers,.hm-fork,.work-rows{border-top:1px solid var(--ink)}
+
+/* ---------- cursor light ----------
+   A faint pool of light under the pointer on cards, and on rail cards a
+   brightening of the hairline edge nearest it. Pointer devices only. */
+@media (hover:hover){
+  :is(.hs-card,.hm-card,.wkr,.sw-panel,.pm-card,.va-grid li,.pm-figure,.pm-journey){position:relative; isolation:isolate}
+  :is(.hs-card,.hm-card,.wkr,.sw-panel,.pm-card,.va-grid li,.pm-figure,.pm-journey)::after{
+    content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(480px circle at var(--mx,50%) var(--my,50%), rgba(79,63,224,.06), transparent 45%);
+    opacity:0; transition:opacity .5s ease}
+  .hs--night .hs-card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.05), transparent 45%)}
+  :is(.hs-card,.hm-card,.wkr,.sw-panel,.pm-card,.va-grid li,.pm-figure,.pm-journey):hover::after{opacity:1}
+  .hs-card::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(185,178,238,.9), transparent 70%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity:0; transition:opacity .5s ease}
+  .hs--paper .hs-card::before{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(79,63,224,.55), transparent 70%)}
+  .hs-card:hover::before{opacity:1}
+  .hs-card{transition:translate .7s var(--ease)}
+  .hs-card:hover{translate:0 -4px}
+}
+
+/* ---------- atmosphere ----------
+   Averlo's light: one long beam falling across a dark frame, a hotter
+   core inside it, and grain over everything. In the emblem's indigo and
+   lilac. Moves slowly enough that you notice it has moved, not moving. */
+.atm{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  --bx:62%; --by:-20%; --rot:24deg}
+.sph--side{--bx:70%}
+/* the home beam falls through the emblem, as on the inside covers, so its rings are lit from behind */
+.atm.sph--hero{--bx:74%}
+.atm-beam,.atm-core{position:absolute; left:var(--bx); top:var(--by); border-radius:50%;
+  transform-origin:50% 0; translate:-50% 0;
+  rotate:var(--rot)}
+.atm-beam--a{width:clamp(320px,34vw,640px); height:170%; filter:blur(70px);
+  background:radial-gradient(closest-side,rgba(130,118,240,.95),rgba(79,63,224,.68) 40%,rgba(45,32,150,.3) 70%,transparent)}
+.atm-beam--b{width:clamp(520px,60vw,1100px); height:190%; filter:blur(110px); opacity:.7;
+  background:radial-gradient(closest-side,rgba(85,118,249,.28),rgba(45,32,150,.18) 55%,transparent)}
+.atm-core{width:clamp(90px,8vw,170px); height:120%; filter:blur(38px); opacity:.85;
+  background:radial-gradient(closest-side,rgba(236,233,253,.9),rgba(157,146,247,.55) 45%,transparent)}
+.fx .atm-beam--a{animation:beam 22s ease-in-out infinite alternate}
+.fx .atm-beam--b{animation:beam 30s ease-in-out -9s infinite alternate-reverse}
+.fx .atm-core{animation:core 13s ease-in-out infinite alternate}
+@keyframes beam{to{rotate:calc(var(--rot) + 9deg); translate:-44% 2%}}
+@keyframes core{0%{opacity:.6; rotate:calc(var(--rot) - 2deg)} 100%{opacity:.95; rotate:calc(var(--rot) + 5deg)}}
+/* the beam leans toward the pointer: a few pixels, at depth */
+.atm-beam--a,.atm-core{margin-left:calc(var(--px,0) * 26px)}
+.atm-beam--b{margin-left:calc(var(--px,0) * -14px)}
+.atm-grain,.hs--night::after{content:""; position:absolute; inset:-50%; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.09; mix-blend-mode:overlay}
+.fx .atm-grain,.fx .ft-in::after{animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-4%)}
+  60%{transform:translate(-4%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)}}
+.hs--night{position:relative; isolation:isolate; overflow:clip}
+.hs--night::after{z-index:-1; inset:0}
+@media (max-width:900px){
+  .atm{--bx:72%; --by:-30%}
+  .atm-beam--a{width:58vw}
+}
+
+/* ---------- the sphere ----------
+   The emblem in CSS 3D, in the cool half of its palette and at instrument
+   speed: the torus turns once in half a minute, the beads take 18 and 30
+   seconds round. preserve-3d on the stage lets the bead pass behind the
+   torus; nothing on the stage itself may set opacity or filter. */
+.sph{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  perspective:1600px; --S:min(66vw,900px); --X:78%; --Y:46%}
+.sph--hero{--S:min(58vw,820px); --X:78%; --Y:40%}
+.sph--side{--S:min(56vw,720px); --X:86%; --Y:46%}
+.sph-stage{position:absolute; width:var(--S); aspect-ratio:1; left:var(--X); top:var(--Y);
+  transform-style:preserve-3d;
+  transform:translate(-50%,-50%) translate3d(calc(var(--px,0) * -18px), calc(var(--py,0) * -12px), 0)
+    rotateX(calc(var(--py,0) * -5deg)) rotateY(calc(var(--px,0) * 6deg));
+  transition:transform 1.2s var(--ease)}
+.sph-stage > *{position:absolute}
+.sph-halo{inset:14%; border-radius:50%;
+  background:radial-gradient(closest-side,rgba(115,103,212,.22),rgba(91,70,232,.05) 62%,transparent)}
+.sph-ring{inset:0; border-radius:50%; padding:1px;
+  background:linear-gradient(160deg,rgba(255,255,255,.6),rgba(185,178,238,.25) 35%,rgba(85,118,249,.15) 65%,rgba(255,255,255,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)}
+.sph-torus{left:50%; top:5%; width:22%; height:90%; margin-left:-11%; transform-style:preserve-3d}
+.sph-torus i{position:absolute; border-radius:50%; border:1px solid}
+.sph-torus i:nth-child(1){inset:0; border-color:rgba(215,174,234,.55)}
+.sph-torus i:nth-child(2){inset:7% 16%; border-color:rgba(255,255,255,.22)}
+.sph-torus i:nth-child(3){inset:14% 30%; border-color:rgba(115,103,212,.8)}
+.fx .sph-torus{animation:yspin 30s linear infinite}
+@keyframes yspin{to{transform:rotateY(360deg)}}
+.sph-orbit{inset:11% 0; transform-style:preserve-3d; transform:rotateX(80deg)}
+.sph-orbit--2{inset:22% 9%; transform:rotateX(72deg) rotateY(-22deg)}
+.sph-path{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(255,255,255,.24)}
+.sph-orbit--2 .sph-path{border-color:rgba(185,178,238,.18); border-style:dashed}
+.sph-bead{position:absolute; left:50%; top:-6px; width:12px; height:12px; margin-left:-6px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#CFC6F2 55%,#7367D4);
+  box-shadow:0 0 14px 2px rgba(185,178,238,.45); transform:rotateX(-80deg)}
+.sph-orbit--2 .sph-bead{width:7px; height:7px; margin-left:-3.5px; top:-3.5px; transform:rotateX(-72deg)}
+.fx .sph-orbit{animation:orbit 18s linear infinite}
+.fx .sph-orbit .sph-bead{animation:bead 18s linear infinite}
+.fx .sph-orbit--2{animation:orbit2 30s linear infinite}
+.fx .sph-orbit--2 .sph-bead{animation:bead2 30s linear infinite}
+@keyframes orbit{from{transform:rotateX(80deg) rotateZ(0)} to{transform:rotateX(80deg) rotateZ(360deg)}}
+@keyframes bead{from{transform:rotateZ(0) rotateX(-80deg)} to{transform:rotateZ(-360deg) rotateX(-80deg)}}
+@keyframes orbit2{from{transform:rotateX(72deg) rotateY(-22deg) rotateZ(360deg)} to{transform:rotateX(72deg) rotateY(-22deg) rotateZ(0)}}
+@keyframes bead2{from{transform:rotateZ(-360deg) rotateX(-72deg)} to{transform:rotateZ(0) rotateX(-72deg)}}
+.sph-star{left:21%; top:34%; width:9%; height:9%; opacity:.9}
+/* the home cover's beam is brighter and its headline larger, so its emblem
+   is drawn in firmer lines than on the inside covers, to read as clearly */
+.sph--hero .sph-ring{padding:1.5px}
+.sph--hero .sph-torus i:nth-child(1){border-width:1.5px; border-color:rgba(225,196,240,.85)}
+.sph--hero .sph-torus i:nth-child(2){border-color:rgba(255,255,255,.42)}
+.sph--hero .sph-torus i:nth-child(3){border-width:1.5px; border-color:rgba(150,138,240,.95)}
+.sph--hero .sph-path{border-color:rgba(255,255,255,.42)}
+.sph--hero .sph-orbit--2 .sph-path{border-color:rgba(205,198,246,.34)}
+.sph--hero .sph-halo{background:radial-gradient(closest-side,rgba(115,103,212,.34),rgba(91,70,232,.08) 62%,transparent)}
+.sph--hero .sph-star{opacity:1; filter:drop-shadow(0 0 14px rgba(185,178,238,.7))}
+.sph--hero .sph-star path{fill:#9D92F7}
+.sph--hero .sph-bead{box-shadow:0 0 18px 4px rgba(185,178,238,.6)}
+.sph-star path{fill:#9D92F7}
+.fx .sph-star{animation:star 9s ease-in-out infinite}
+@keyframes star{50%{transform:scale(.86)}}
+.sph-grain{inset:0; position:absolute;
+  background-image:radial-gradient(rgba(245,244,251,.12) 1px,transparent 1.2px); background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(55% 65% at var(--X) 45%,#000,transparent 75%);
+  mask-image:radial-gradient(55% 65% at var(--X) 45%,#000,transparent 75%)}
+
+@media (max-width:1100px){
+  .sph--hero{--S:min(80vw,720px); --X:78%; --Y:36%}
+  .sph--side{--S:min(72vw,640px); --X:86%; --Y:34%}
+}
+@media (max-width:720px){
+  .sph{--S:min(118vw,560px); --X:76%; --Y:24%}
+  .sph--hero{--S:min(118vw,560px); --X:76%; --Y:26%}
+  .sph--side{--S:min(110vw,520px); --X:84%; --Y:22%}
+}
+
+/* ---------- covers ---------- */
+.pm-hero,.wk-head{overflow:hidden}
+.pm-hero{padding-block:calc(var(--navh,76px) + clamp(40px,5vw,90px)) clamp(32px,4vw,56px)}
+.hm-hero{padding-top:calc(var(--navh,76px) + 44px)}
+.wk-head{position:relative; isolation:isolate; background:var(--band); color:var(--band-ink);
+  display:grid; align-content:end; min-height:min(82svh,840px);
+  padding-block:calc(var(--navh,76px) + clamp(56px,8vw,120px)) clamp(56px,6.4vw,104px)}
+.wk-head .wk-h1{color:var(--band-ink); max-width:14ch; font-size:clamp(44px,6.6vw,116px)}
+.wk-head .lede{color:rgba(245,244,251,.74); max-width:54ch}
+.wk-head .lede a{color:#fff; text-decoration-color:rgba(185,178,238,.6); text-underline-offset:4px}
+.wk-head .eyebrow{color:rgba(245,244,251,.6)}
+.wk-head .hero-note,.pm-hero .hero-note{color:rgba(245,244,251,.66); display:flex; gap:8px; align-items:center; margin-top:18px}
+.wk-head .hero-note svg{color:#79C8B2}
+.ec-hero,.sw-hero{position:relative; isolation:isolate; background:
+  radial-gradient(55% 70% at 84% 20%,rgba(85,118,249,.26),transparent 62%),
+  radial-gradient(40% 55% at 60% 100%,rgba(91,51,180,.24),transparent 62%), var(--band)}
+.pm-hero:not(.ec-hero):not(.sw-hero):not(.hm-hero)::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(50% 60% at 80% 10%,rgba(79,63,224,.25),transparent 65%)}
+/* the drawn heroes keep one accent line, in the brand's own iris */
+.ec-lane.is-acc,.hm-lane.is-acc{stroke:#9D92F7}
+.ec-braid-dot,.hm-conf-dot{fill:#B9B2EE}
+.ec-braid-keys li.is-acc{color:#CFC6F2}
+
+/* ---------- home ---------- */
+.hm-hero .hm-hero-in{grid-template-columns:minmax(0,1fr)}
+.hm-h1{font-size:clamp(52px,9.2vw,168px)}
+.hm-info{border-top:1px solid rgba(245,244,251,.16)}
+.hm-door b{transition:color .3s}
+.hm-door:hover b{color:var(--haze)}
+.hm-who-art{margin:clamp(8px,1vw,16px) 0 clamp(26px,3vw,44px); max-width:880px}
+.hm-who-art .hm-lane{stroke:rgba(18,19,20,.18)}
+.hm-who-art .hm-lane.is-acc{stroke:var(--signal)}
+.hm-who-art .hm-conf-dot{fill:var(--signal)}
+.hm-who-art .hm-conf-g{color:var(--faint)}
+.hm-who-art .hm-conf-keys li{color:var(--dim)}
+.hm-who-art .hm-conf-cap{color:var(--faint); text-align:left}
+.hm-who-art .hm-conf-cap i{color:var(--signal)}
+.hm-card{border-radius:16px; padding:clamp(24px,3vw,44px) !important; border:0 !important;
+  background:var(--soft); box-shadow:0 0 0 1px var(--line) inset}
+.hm-fork{gap:clamp(12px,1.4vw,20px); border:0; margin-top:0}
+.hm-card-k{color:var(--hush)}
+
+/* ---------- the deck (footer) ----------
+   Three screenshot cards stacked in depth. The front one lifts off the
+   top, tips and slides in at the back; the rest step forward. */
+.deck{position:relative; width:100%}
+.deck-stage{position:relative; aspect-ratio:16 / 11; perspective:1100px; transform-style:preserve-3d;
+  transform:rotateX(calc(var(--py,0) * -5deg)) rotateY(calc(var(--px,0) * 7deg));
+  transition:transform 1.2s var(--out); margin-top:26px}
+.deck-c{position:absolute; inset:0; margin:0; border-radius:14px; overflow:hidden; background:#07061A;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 30px 60px -28px rgba(0,0,0,.8);
+  transform-origin:50% 100%;
+  transform:translate3d(0, calc(var(--k) * -13px), calc(var(--k) * -70px)) scale(calc(1 - var(--k) * .06));
+  opacity:calc(1 - var(--k) * .28); z-index:calc(10 - var(--k));
+  transition:transform .9s var(--spring), opacity .6s ease}
+.deck-c img{width:100%; height:100%; object-fit:cover; object-position:50% 0; display:block}
+.fx .deck-c[data-k="0"] img{animation:pan 6s linear both}
+@keyframes pan{from{transform:scale(1.02)} to{transform:scale(1.09) translate3d(-1.5%,-2.5%,0)}}
+.deck-c figcaption{position:absolute; left:0; right:0; bottom:0; padding:40px 16px 13px; display:grid; gap:2px;
+  background:linear-gradient(transparent,rgba(7,6,26,.94))}
+.deck-c figcaption b{font-size:17px; font-weight:500; letter-spacing:-.03em; color:#fff}
+.deck-c figcaption span{font-size:12.5px; line-height:1.4; color:rgba(245,244,251,.72)}
+/* the card leaving the front: up off the top, tipping, then in at the back */
+.fx .deck-c.out{animation:deckOut 1s var(--out) both}
+@keyframes deckOut{
+  0%{transform:translate3d(0,0,0) scale(1); z-index:12; opacity:1}
+  42%{transform:translate3d(6%,-78%,40px) rotateX(14deg) rotateZ(-7deg) scale(.96); z-index:12; opacity:1}
+  43%{z-index:0}
+  100%{transform:translate3d(0,-26px,-140px) scale(.88); z-index:0; opacity:.44}}
+/* dealt into place the first time it scrolls into view */
+.fx .deck.dk .deck-c{transition:transform .9s var(--spring) calc((2 - var(--k)) * 120ms), opacity .6s ease calc((2 - var(--k)) * 120ms)}
+.fx .deck.dk:not(.in) .deck-c{transform:translate3d(0,60%,60px) rotateX(-28deg); opacity:0}
+.deck-bar{display:flex; align-items:center; justify-content:space-between; padding:12px 2px 8px}
+.deck-dots{display:flex; gap:4px}
+.deck-d{position:relative; width:38px; height:28px; border:0; border-radius:7px; cursor:pointer; overflow:hidden;
+  font-size:11px; color:rgba(245,244,251,.55); background:transparent; transition:color .2s, background .2s}
+.deck-d.on{color:#fff; background:rgba(255,255,255,.08)}
+.deck-d::after{content:""; position:absolute; left:6px; right:6px; bottom:4px; height:1.5px; border-radius:1px;
+  background:var(--haze); transform-origin:0 50%; transform:scaleX(0)}
+.fx .deck-d.on::after{animation:deckRun 4.6s linear both; animation-play-state:var(--run)}
+@keyframes deckRun{to{transform:scaleX(1)}}
+.deck-pp{display:grid; place-items:center; width:28px; height:28px; border:0; border-radius:7px; cursor:pointer;
+  color:#fff; background:rgba(255,255,255,.08)}
+.deck-pp:hover,.deck-d:hover{background:rgba(255,255,255,.14)}
+.deck-go{display:flex; align-items:center; justify-content:center; gap:8px; height:50px; border-radius:11px;
+  background:#000; color:#fff; text-decoration:none; font-size:15.5px; letter-spacing:-.02em;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); transition:background .24s var(--out)}
+.deck-go:hover{background:#141329}
+.deck-go svg{transition:translate .32s var(--out)}
+.deck-go:hover svg{translate:4px 0}
+
+/* ---------- rail notes ---------- */
+.hs-aside{display:grid; gap:18px; justify-items:start; align-content:end; max-width:340px}
+/* narrow screens: the note and link go under the heading, full width */
+@media (max-width:899px){
+  .hs-head-in{grid-template-columns:minmax(0,1fr); gap:20px}
+  .hs-aside{max-width:none; justify-self:stretch}
+}
+.hs-note{margin:0; padding:14px 16px; border-radius:12px; font-size:13.5px; line-height:1.6; color:var(--dim);
+  background:var(--soft); box-shadow:0 0 0 1px var(--line) inset}
+.hs-note .pm-note-l{display:block; font-size:11px; margin-bottom:6px}
+.hs--night .hs-note{background:rgba(255,255,255,.04); color:rgba(245,244,251,.72); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.hs--night .hs-note .pm-note-l{color:var(--haze)}
+
+/* ---------- home hero: the second button ---------- */
+.hm-info-cta{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end}
+.hm-info-cta .btn--ghost{--bi:var(--band-ink); --bb:transparent; --bh:rgba(255,255,255,.07); border-color:rgba(245,244,251,.24)}
+
+/* ---------- rails ---------- */
+.hs--night{background:radial-gradient(45% 60% at 92% 6%,rgba(85,118,249,.2),transparent 62%), var(--band)}
+.hs--night .hs-card{background:rgba(255,255,255,.03); border:0; box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
+.hs--paper .hs-card{background:var(--soft); box-shadow:0 0 0 1px var(--line) inset}
+.hs-bar i{background:currentColor}
+.hs-card--end{box-shadow:none !important; border:1px dashed var(--line)}
+.hs--night .hs-card--end{border-color:rgba(255,255,255,.16)}
+
+/* ---------- the client marquee ---------- */
+.strip{display:flex; align-items:center; gap:clamp(18px,3vw,48px); overflow:hidden;
+  padding:clamp(20px,2.4vw,32px) 0 clamp(20px,2.4vw,32px) var(--gut);
+  border-block:1px solid var(--line); background:var(--bg)}
+.strip-l{flex:none; max-width:14ch; font-size:11px; letter-spacing:0; text-transform:uppercase;
+  color:var(--faint); line-height:1.5}
+.strip-view{flex:1; min-width:0; overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip-track{display:flex}
+.strip-row{display:flex; flex:none; list-style:none; margin:0; padding:0}
+.strip-row li{display:flex; align-items:center; gap:clamp(28px,4vw,64px); padding-right:clamp(28px,4vw,64px)}
+.strip-n{font-family:var(--f-display); font-weight:500; font-size:clamp(24px,3vw,46px);
+  letter-spacing:-.05em; line-height:1; color:var(--ink); text-decoration:none; white-space:nowrap;
+  opacity:1; transition:color .3s}
+.strip-n::after{display:none}
+.strip-n:hover{color:var(--signal)}
+.strip-dot{width:1px; height:26px; flex:none; background:var(--line); transform:rotate(20deg)}
+.fx .strip-track{animation:marq 40s linear infinite; width:max-content; flex:none}
+.fx .strip:hover .strip-track{animation-play-state:paused}
+@keyframes marq{to{transform:translate3d(-50%,0,0)}}
+html:not(.fx) .strip-row[aria-hidden],html:not(.fx) .strip-row li:nth-child(n+4){display:none}
+html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
+
+/* ---------- closing call ----------
+   Daylight, the last of it on the page: the arch rises out of this. */
+.pm-cta{position:relative; background:var(--bg); color:var(--ink); border-top:1px solid var(--line)}
+.pm-cta-h{color:var(--ink)}
+.pm-cta-h .muted{color:var(--hush)}
+.pm-cta-p{color:var(--dim)}
+.pm-cta .btn--ghost{--bi:var(--ink); --bb:transparent; --bh:rgba(18,19,20,.05); border-color:rgba(18,19,20,.26)}
+.pm-cta .btn--ghost:hover{border-color:var(--ink)}
+.pm-cta .pm-fine{color:var(--faint)}
+
+/* ---------- motion: Averlo's reveals ----------
+   All of these are opted in by useFx() (motion/reveals.js) once motion is wanted:
+   without JS the classes are never added and the page is simply there. */
+/* headings rise out of a mask that opens top to bottom */
+.fx .mk{transition:clip-path .8s var(--out), transform .8s var(--out), opacity .8s var(--out)}
+.fx .mk:not(.in){opacity:.2; clip-path:inset(0 0 100% 0); transform:translate3d(0,40%,0)}
+.fx .mk.in{clip-path:inset(-15% -4% -30% -4%)}
+.fx .mk.done{clip-path:none}
+/* pictures: a curtain drawn down while the picture settles from a zoom */
+/* Image reveal, driven by the scroll and trailing it slightly (--rv, 0 to 1,
+   set by motion/scrub.js). A diagonal edge sweeps across the picture from the left,
+   led by a blade: the emblem's light lilac and blue at its leading edge,
+   full white behind, while the picture settles from a zoom and a
+   slight tilt and its colour comes up; scrolling back closes it the same
+   way. The edge starts a hair inside the corner, so the browser always
+   sees the image and loads it. Individual transform properties, so hover
+   zooms still add. */
+.fx .wp,.fx .rv-blade{--e:calc(var(--rv,1) * 1.62 + .01);
+  scale:calc(1.24 - var(--rv,1) * .24); rotate:calc((1 - var(--rv,1)) * -4deg); transform-origin:0 40%}
+.fx .wp{clip-path:polygon(0 0, calc(var(--e) * 100%) 0, calc((var(--e) - .42) * 100%) 100%, 0 100%);
+  filter:saturate(calc(.3 + var(--rv,1) * .7)) brightness(calc(.6 + var(--rv,1) * .4)); will-change:clip-path,scale}
+.rv-blade{display:none}
+.fx .rv-blade{display:block; position:absolute; z-index:2; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(100deg, #fff 0%, #fff 46%, #CFCAF4 66%, #B9B2EE 82%, #7F94FA 100%);
+  clip-path:polygon(calc(var(--e) * 100%) 0, calc((var(--e) + .2) * 100%) 0, calc((var(--e) - .22) * 100%) 100%, calc((var(--e) - .42) * 100%) 100%);
+  opacity:min(1, calc(var(--rv,1) * 14), calc((1 - var(--rv,1)) * 14));
+  will-change:clip-path}
+
+/* the cursor: a lagging ring and a dot, inverting what is under them */
+
+/* ---------- footer ----------
+   Averlo's sign-off, in the emblem's colours: one screen of night with a
+   light rising from below it. Its top padding clears the fixed bar, so
+   nothing in it ever sits under the navigation. */
+/* Averlo's structure: the footer is night; its first --run of height is the
+   approach. The wave canvas (FootArch.jsx) is sticky at the footer's top, a screen
+   tall, above the content, and paints the arch in screen coordinates.
+   Without it (no JS, reduced motion) the approach shows a still dome. */
+.ft{--tallest:calc(410px + 35vw); --run:max(48svh, calc(148svh - var(--tallest)));
+  position:relative; isolation:isolate; display:flow-root; overflow:clip; color:var(--band-ink); background:var(--band)}
+.ft:not([data-animated]){
+  background:radial-gradient(ellipse 96% 109% at 50% 112%, var(--band) 55%, #1C1452 64%, #5B46E8 73%, #E2DEFA 86%, var(--bg,#fff) 99%) top / 100% var(--run) no-repeat, var(--band)}
+.ft-wave{position:fixed; inset:0; z-index:3; display:block; width:100vw; height:100vh; visibility:hidden; pointer-events:none}
+.ft:not([data-animated]) .ft-wave{display:none}
+.ft-in{position:relative; z-index:1; margin-top:var(--run); overflow:clip; background:linear-gradient(var(--band), #07061A 60%)}
+@media (max-width:767px){ .ft{--tallest:calc(640px + 50vw); --run:48svh} }
+.ft-glow{position:absolute; inset:auto 0 0; height:100svh; z-index:1; pointer-events:none;
+  background:
+    radial-gradient(ellipse 62% 58% at 80% 122%, rgba(207,198,242,.42), rgba(115,103,212,.36) 28%, rgba(79,63,224,.2) 48%, transparent 72%),
+    radial-gradient(ellipse 46% 40% at 6% 112%, rgba(85,118,249,.18), transparent 70%)}
+.fx .ft-glow{animation:ftGlow 16s ease-in-out infinite alternate}
+@keyframes ftGlow{to{transform:translate3d(-3%,-2%,0) scale(1.06)}}
+.ft-in::after{content:""; position:absolute; inset:-50%; z-index:0; pointer-events:none; opacity:.08; mix-blend-mode:overlay;
+  -webkit-mask-image:linear-gradient(transparent 26%,#000 40%); mask-image:linear-gradient(transparent 26%,#000 40%);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ft-in > .wrap{position:relative; z-index:2}
+.ft-top{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) clamp(300px,25vw,400px);
+  gap:clamp(24px,3vw,56px); align-items:start}
+.ft-motto{margin:0; font-size:clamp(40px,4.3vw,90px); font-weight:500; line-height:.97; letter-spacing:-.05em; max-width:12ch}
+.ft-motto span{font-style:italic; font-weight:400; color:var(--haze)}
+.ft-about{margin:clamp(18px,2vw,28px) 0 0; max-width:44ch; font-size:14.5px; line-height:1.7; color:rgba(245,244,251,.66)}
+.ft-times{display:flex; flex-wrap:wrap; gap:16px 34px; margin-top:clamp(20px,2.4vw,34px)}
+.ft-times .clk{font-size:11px}
+.ft-times .clk-t{font-size:clamp(20px,1.6vw,26px); letter-spacing:-.02em}
+.ft-nav{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; padding-top:.6em}
+.ft-nav h3{margin:0 0 16px; font-size:11px; font-weight:400; letter-spacing:.04em; text-transform:uppercase; color:rgba(245,244,251,.5)}
+.ft-nav ul{list-style:none; margin:0; padding:0; display:grid; gap:11px}
+.ft-nav a{display:inline-flex; align-items:center; gap:6px; font-size:15px; letter-spacing:-.01em; color:#fff;
+  text-decoration:none; transition:translate .3s var(--out), color .2s ease}
+.ft-nav a:hover,.ft-nav a:focus-visible{translate:.25em 0; color:var(--haze)}
+.ft-cta{display:flex; justify-content:center; margin:clamp(28px,4vw,60px) 0}
+.ft-cta .btn{--bi:var(--ink); --bb:#fff; --bh:#E9E6FB; min-height:50px; font-size:15.5px}
+.ft-base{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:end; gap:24px;
+  padding-top:clamp(20px,2vw,28px); border-top:1px solid rgba(255,255,255,.12)}
+.ft-contact{display:grid; gap:7px; justify-items:start}
+.ft-contact .mono{font-size:11px; text-transform:uppercase; color:rgba(245,244,251,.55)}
+.ft-mail{font-size:clamp(20px,1.65vw,32px); font-weight:500; letter-spacing:-.035em; line-height:1.1;
+  color:#fff; text-decoration:none; box-shadow:0 1px 0 rgba(255,255,255,.45); transition:box-shadow .3s ease}
+.ft-mail:hover{box-shadow:0 2px 0 #fff}
+.ft-contact > span,.ft-contact > span a{font-size:14px; color:rgba(245,244,251,.7); text-decoration:none}
+.ft-contact > span a:hover{color:#fff}
+.ft-social{display:flex; gap:8px; list-style:none; margin:0; padding:0}
+.ft-social a{display:grid; place-items:center; width:42px; height:42px; border-radius:9px; color:#fff;
+  background:rgba(255,255,255,.06); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
+  transition:background .24s var(--out), color .24s var(--out)}
+.ft-social a:hover,.ft-social a:focus-visible{background:#fff; color:var(--ink)}
+.ft-legal{display:grid; justify-items:end; gap:7px; font-size:13.5px; color:rgba(245,244,251,.58)}
+.ft-legal > span:first-child{display:flex; gap:18px}
+.ft-legal a{color:rgba(245,244,251,.8); text-decoration:none}
+.ft-legal a:hover{color:#fff}
+@media (max-width:1100px){
+  .ft-in > .wrap{min-height:0}
+  .ft-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ft-say{grid-column:1 / -1}
+  .ft-deck{justify-self:end; width:min(100%,380px)}
+}
+@media (max-width:640px){
+  .ft-top{grid-template-columns:minmax(0,1fr)}
+  .ft-deck{justify-self:stretch; width:100%}
+  .ft-cta .btn{width:100%; justify-content:center}
+  .ft-base{grid-template-columns:minmax(0,1fr); justify-items:start; gap:22px}
+  .ft-legal{justify-items:start}
+}
+
+/* ---------- smaller pieces ---------- */
+.pm-tab.on,.pm-tab[aria-selected="true"]{background:var(--ink) !important; color:#fff !important; border-color:var(--ink) !important}
+.cmp-t th.is-us{background:var(--band); color:#fff}
+/* the header row: labels sit over their column's text, and ours is a
+   night tab that the column hangs from, its label in white with the logo's
+   dot */
+.cmp-t thead th:first-child{padding-left:0}
+.cmp-t thead th.is-us{color:#fff; padding:15px clamp(16px,2vw,24px) 14px 16px; border-bottom-color:var(--band);
+  border-radius:10px 10px 0 0}
+.cmp-t thead th.is-us::before{content:""; display:inline-block; width:6px; height:6px; margin:0 9px 1px 0;
+  border-radius:50%; background:#8F84F5; box-shadow:0 0 8px rgba(143,132,245,.8); vertical-align:middle}
+.cmp-t td.is-us{background:var(--soft)}
+.wkr-name{color:var(--ink)}
+.work-more a{color:var(--ink); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px}
+.va-grid li{border-radius:12px}
