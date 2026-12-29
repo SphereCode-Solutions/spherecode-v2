@@ -21,7 +21,7 @@
     @keyframes ldp{from{transform:scale(.92);opacity:.6}to{transform:scale(1);opacity:1}}
   </style>
   <script>
-    (function(d){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.classList.add('fx','ld');setTimeout(function(){d.classList.remove('ld','ld-out')},3000)})(document.documentElement)
+    (function(d){if(!/Mac|iPhone|iPad/.test(navigator.platform||''))d.classList.add('lite');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.classList.add('fx','ld');setTimeout(function(){d.classList.remove('ld','ld-out')},3000)})(document.documentElement)
   </script>
   <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon-256.png" />
   <link rel="apple-touch-icon" href="/images/favicon-256.png" />

@@ -2050,14 +2050,16 @@ html:not([data-oncover]) main{padding-top:calc(var(--navh,76px) + 24px)}
 .hs-hint{font-size:11px; text-transform:uppercase; color:var(--faint)}
 .hs--night .hs-hint{color:rgba(247,246,243,.5)}
 
-.hs.is-pin{height:calc(100vh + var(--hs-dist,0px) + var(--hs-hold,0px)); padding-block:0}
+.hs.is-pin{height:calc(100vh + var(--hs-lift,0px) + var(--hs-dist,0px) + var(--hs-hold,0px)); padding-block:0}
 .hs.is-pin .hs-stick{position:sticky; top:0; height:100vh; display:flex; flex-direction:column;
   justify-content:safe center; overflow:hidden; padding-block:calc(var(--navh,64px) + 12px) clamp(72px,9vh,96px)}
 /* cards never take more than the room the head leaves (--hs-room, measured
    by HScroll.jsx); a build card's picture gives way first */
 .hs.is-pin .hs-card{max-height:var(--hs-room,none); display:flex; flex-direction:column}
 .hs.is-pin .hs-face{flex:0 1 auto; min-height:0}
-.hs.is-pin .hs-view{overflow:clip; scroll-snap-type:none}
+.hs.is-pin .hs-view{overflow:clip; scroll-snap-type:none; transform-origin:0 50%; flex:none}
+/* short screens: the head scrolls away, then the cards pin alone (HScroll.jsx) */
+.hs.is-pin.is-lift .hs-stick{top:calc(-1 * var(--hs-lift,0px)); height:calc(100vh + var(--hs-lift,0px)); justify-content:flex-start}
 .hs.is-pin .hs-track{will-change:transform; transform-origin:50% 50%}
 /* the rail's motion (HScroll.jsx): the row rides a diagonal, each card tilts
    to it and turns in depth as it crosses the screen, and the row leans with
@@ -2605,7 +2607,7 @@ html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
 @keyframes hmScrollIn{from{opacity:0; translate:-50% -8px}}
 @media (max-width:767px){ .hm-scroll{gap:8px; scale:.85; transform-origin:50% 100%} }
 /* below desktop the hero's last row reaches its foot, so the cue gets a row of its own */
-@media (max-width:1100px){ .hm-hero{padding-bottom:calc(clamp(32px,4vw,56px) + 62px)} }
+.hm-hero{padding-bottom:calc(clamp(32px,4vw,56px) + 62px)}
 
 /* off screen, looping motion holds still (pauseOff, Fx.jsx) */
 .fx-off,.fx-off *,.fx-off::after,.fx-off *::after{animation-play-state:paused !important}
@@ -2641,6 +2643,7 @@ html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
   opacity:0; transform:translateY(8px); pointer-events:none;
   transition:opacity .3s ease, transform .3s ease}
 .pm-secnav.show{opacity:1; transform:none; pointer-events:auto}
+.pm-secnav.show.tuck{opacity:0; transform:translateY(14px); pointer-events:none}
 .pm-secnav-btn{display:inline-flex; align-items:center; gap:10px; font:inherit; font-size:13px;
   padding:10px 14px; border-radius:10px; cursor:pointer; letter-spacing:-.01em;
   border:1px solid rgba(185,178,238,.18); background:rgba(11,10,31,.82);
@@ -2698,3 +2701,25 @@ html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
    at 860px with empty page to its right */
 #send .pf{max-width:none}
 @media (min-width:1100px){ #send .pf{padding:clamp(28px,3vw,48px)} }
+
+/* short laptop screens (1366×768, 1536×864 at 125%): the whole footer fits
+   under the header at the bottom of the page, instead of losing its top */
+@media (min-width:1101px) and (max-height:820px){
+  .ft-in{padding-top:12px}
+  .ft-motto{font-size:min(4.3vw, 7.4vh)}
+  .ft-about{margin-top:14px; line-height:1.6}
+  .ft-times{margin-top:16px}
+  .ft-cta{margin:clamp(14px,3vh,30px) 0}
+  .ft-nav ul{gap:8px}
+  .ft-base{padding-top:16px}
+}
+
+/* html.lite (index.html: not a Mac): integrated-graphics laptops. The look
+   holds; the costliest effects give way — the moving film grain (a blend
+   mode repainted several times a second) and live backdrop blur, which
+   re-blurs the page under the fixed bar on every scroll frame. */
+.lite .atm-grain,.lite .ft-in::after{animation:none !important}
+.lite .hd.is-scrolled,.lite:not([data-oncover]) .hd{-webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(11,10,31,.94)}
+.lite .stk-panel{-webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(18,16,44,.985)}
+.lite .pm-secnav-btn{-webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(11,10,31,.95)}
+.lite .pm-secnav-list{-webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(11,10,31,.98)}
