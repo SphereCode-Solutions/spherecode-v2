@@ -59,11 +59,9 @@ export function useFx() {
       if (fine.matches && !root.classList.contains('lite')) offs.push(smoothWheel())
     }
     if (root.classList.contains('ld')) {
-      Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(),
-                    new Promise((r) => setTimeout(r, 1400))])
-        // the page's own entrances start as the cover begins to open, so
-        // they are set before anything is uncovered and play into view
-        .then(() => setTimeout(() => { start(); openCover() }, 120))
+      // open as soon as the page has painted once; the page's own entrances
+      // start with it, so they are set before anything is uncovered
+      requestAnimationFrame(() => requestAnimationFrame(() => { start(); openCover() }))
     } else start()
 
     let raf = 0, ev = null

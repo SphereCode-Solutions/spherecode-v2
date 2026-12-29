@@ -14,8 +14,8 @@
    the panel has closed the next page is usually already here. */
 
 // the longest panel's run plus its delay (index.html)
-const OPEN_MS = 1200
-const CLOSE_MS = 960
+const OPEN_MS = 650
+const CLOSE_MS = 620
 
 const root = () => document.documentElement
 const flush = () => { const w = document.getElementById('wipe'); if (w) void w.offsetWidth }
