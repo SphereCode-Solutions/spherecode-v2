@@ -464,6 +464,23 @@ export function Footer({ current }) {
       <FootArch />
       <i className="ft-glow" aria-hidden="true" />
       <div className="ft-in">
+        {/* the name, as a faint wordmark behind the footer; drawn as SVG and
+            stretched to the content width with textLength, so it spans
+            edge to edge at any size */}
+        <div className="ft-mark" aria-hidden="true">
+          <div className="wrap">
+            <svg viewBox="0 0 1000 196" focusable="false">
+              <defs>
+                <linearGradient id="ft-mark-g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#CFCAF4" stopOpacity=".16" />
+                  <stop offset=".75" stopColor="#7367D4" stopOpacity=".07" />
+                  <stop offset="1" stopColor="#7367D4" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <text x="0" y="150" textLength="1000" lengthAdjust="spacing">SphereCode</text>
+            </svg>
+          </div>
+        </div>
         <div className="wrap">
           <div className="ft-top">
             <div className="ft-say">

@@ -2592,3 +2592,25 @@ html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
   .hs-card:hover{translate:none}
   .hs-card:hover .hs-face img{transform:none}
 }
+
+/* the footer wordmark (Shell.jsx): the name, faint, behind the footer */
+.ft-mark{position:absolute; left:0; right:0; bottom:clamp(-28px,-1.6vw,-10px); z-index:1; pointer-events:none; user-select:none}
+.ft-mark svg{display:block; width:100%; height:auto; overflow:visible}
+.ft-mark text{font-family:var(--f-display); font-size:190px; font-weight:600; letter-spacing:-.04em;
+  fill:url(#ft-mark-g)}
+
+/* the scroll cue on the home hero (Home.jsx): a mouse whose wheel dot
+   drops and fades, on a loop; still under reduced motion */
+.hm-hero-top{position:relative}
+.hm-scroll{position:absolute; z-index:3; right:0; bottom:calc(clamp(28px,4vw,64px) + .4em);
+  display:flex; flex-direction:column; align-items:center; gap:10px; color:rgba(247,246,243,.6); text-decoration:none;
+  transition:color .25s ease}
+.hm-scroll:hover,.hm-scroll:focus-visible{color:#fff}
+.hm-scroll .mono{font-size:10.5px; letter-spacing:.06em; text-transform:uppercase}
+.hm-scroll-m{position:relative; width:22px; height:34px; border-radius:12px; border:1.5px solid currentColor}
+.hm-scroll-m i{position:absolute; left:50%; top:7px; width:3px; height:7px; margin-left:-1.5px; border-radius:2px; background:var(--haze)}
+.fx .hm-scroll-m i{animation:hmScroll 1.9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes hmScroll{0%{translate:0 0; opacity:0} 18%{opacity:1} 65%{translate:0 10px; opacity:1} 100%{translate:0 13px; opacity:0}}
+.fx .hm-scroll{animation:hmScrollIn .8s var(--out) 1.2s both}
+@keyframes hmScrollIn{from{opacity:0; translate:0 -8px}}
+@media (max-width:767px){ .hm-scroll{gap:8px; scale:.85; transform-origin:100% 100%} }

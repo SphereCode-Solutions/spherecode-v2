@@ -189,6 +189,11 @@ export default function Home() {
             <div className="hm-hero-top">
               <span className="eyebrow">Customer support, staffed and run by us</span>
               <HeroTitle />
+              {/* a small cue that the page goes on below, level with the title */}
+              <a className="hm-scroll" href="#hours">
+                <span className="hm-scroll-m" aria-hidden="true"><i /></span>
+                <span className="mono">Scroll</span>
+              </a>
             </div>
 
             <div className="hm-info">
