@@ -102,99 +102,6 @@ function smoothWheel() {
   }
 }
 
-/* The cue. The pointer stays the device's own; beside it, on a fine
-   pointer, a small card says in one word what is under it (the section, or
-   the card within it), tied to the pointer by a hairline. The card trails
-   the pointer with a lag, so the line stretches and swings as you move and
-   draws back when you stop; the word rolls over when it changes, and the
-   card fades away over anything with no word, and over the header.
-   Decorative: aria-hidden, no pointer events. */
-const CUE_CARDS = [
-  ['[data-cue]', null],
-  ['.hd', ''],
-  ['.hs-card--build', 'Software'], ['.hs-card--client', 'Account'], ['.hs-card--kind', 'Build'],
-  ['.wkr', 'Client'], ['.deck', 'Work'],
-  ['.sw-shot, .sw-win, .sw-phone, .sw-panel', 'Screenshot'],
-  ['.pm-step, .ec-step', 'Step'], ['.pm-stat', 'Figure'], ['.pm-figure, .pm-fig, .pm-dial', 'Chart'],
-  ['.pm-ledger', 'Ledger'], ['.ec-chain, .ec-esc', 'Escalation'], ['.hm-door', 'Industry'],
-  ['details', 'Question'], ['form', 'Message'], ['.pm-note, .hs-note, .pm-notes', 'Note'],
-  ['.hm-card, .pm-card', 'Detail'], ['.ab-photo', 'Office'],
-]
-const CUE_IDS = {
-  hours: 'Hours', work: 'Accounts', build: 'Software', who: 'Industries', cost: 'Cost', handle: 'Scope',
-  convos: 'Conversations', tools: 'Tools', stack: 'Tools', how: 'Process', ai: 'AI', assistants: 'Assistants',
-  faq: 'Questions', worth: 'Value', hard: 'Example', practice: 'Practice', where: 'Offices', people: 'Team',
-  send: 'Message', direct: 'Lines', next: 'Next', why: 'Reason', week: 'Week', need: 'Needs', end: 'Outcome',
-  start: 'Start', problem: 'Problem', speed: 'Speed', changes: 'Changes', software: 'Software', get: 'Deliverables',
-  journey: 'Journey', shipped: 'Shipped',
-}
-const CUE_SECTIONS = [
-  ['.ft', 'Contact'], ['.pm-cta', 'Call'], ['.work-strip', 'Clients'], ['[data-cover], .pm-hero, .wk-head', 'Intro'],
-  ['.wk-body', 'Stories'],
-]
-function cueFor(el) {
-  let card = null
-  for (let n = el; n && n !== document.body; n = n.parentElement) {
-    if (n.dataset && n.dataset.cue) return n.dataset.cue
-    if (!card) for (const [sel, w] of CUE_CARDS) if (sel !== '[data-cue]' && n.matches(sel)) { if (w === '') return ''; card = w; break }
-    if (card) return card
-    if (n.id && CUE_IDS[n.id]) return CUE_IDS[n.id]
-    for (const [sel, w] of CUE_SECTIONS) if (n.matches(sel)) return w
-  }
-  return ''
-}
-function cursor() {
-  const tag = document.createElement('div')
-  tag.className = 'cue'
-  tag.setAttribute('aria-hidden', 'true')
-  tag.innerHTML = '<i class="cue-line"></i><span class="cue-card"><i class="cue-dot"></i><span class="cue-w"><b></b><b></b></span></span>'
-  document.body.append(tag)
-  const line = tag.querySelector('.cue-line'), card = tag.querySelector('.cue-card')
-  const slots = tag.querySelectorAll('.cue-w b')
-  let px = -100, py = -100, cx = -100, cy = -100, raf = 0, word = '', flip = 0, shown = false
-  const OX = 26, OY = 30 // where the card rests, below and to the right
-  const loop = () => {
-    raf = 0
-    cx += (px + OX - cx) * 0.14
-    cy += (py + OY - cy) * 0.14
-    card.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`
-    const dx = cx - px, dy = cy - py
-    line.style.transform = `translate3d(${px}px,${py}px,0) rotate(${Math.atan2(dy, dx)}rad)`
-    line.style.width = Math.hypot(dx, dy).toFixed(1) + 'px'
-    if (Math.abs(px + OX - cx) > 0.3 || Math.abs(py + OY - cy) > 0.3) raf = requestAnimationFrame(loop)
-  }
-  const say = (w) => {
-    if (w === word) return
-    word = w
-    if (!w) { tag.classList.remove('on'); shown = false; return }
-    // roll the new word in over the old one
-    flip ^= 1
-    slots[flip].textContent = w
-    slots[flip].className = 'in'; slots[flip ^ 1].className = shown ? 'out' : ''
-    card.style.setProperty('--w', Math.ceil(w.length * 7 + 2) + 'px')
-    if (!shown) { cx = px + OX; cy = py + OY + 10 }
-    tag.classList.add('on'); shown = true
-  }
-  const move = (e) => {
-    if (e.pointerType && e.pointerType !== 'mouse') return
-    px = e.clientX; py = e.clientY
-    const t = e.target.closest ? e.target : null
-    say(t && !t.closest('input, textarea, select, [contenteditable]') ? cueFor(t) : '')
-    if (!raf) raf = requestAnimationFrame(loop)
-  }
-  const leave = () => say('')
-  window.addEventListener('pointermove', move, { passive: true })
-  document.documentElement.addEventListener('pointerleave', leave)
-  window.addEventListener('blur', leave)
-  return () => {
-    window.removeEventListener('pointermove', move)
-    document.documentElement.removeEventListener('pointerleave', leave)
-    window.removeEventListener('blur', leave)
-    if (raf) cancelAnimationFrame(raf)
-    tag.remove()
-  }
-}
-
 /* The scroll reveals. Elements are opted in (given their hidden state) only
    here, once JS runs and motion is wanted. Headings and the deck play once;
    images are scrubbed by the scroll (see scrub()), so they close again when
@@ -245,7 +152,10 @@ function scrub(els) {
     // always seen to sweep, however fast the wheel
     const k = 1 - Math.exp(-dt / 240)
     let moving = false
-    near.forEach((it) => {
+    // read every box first, then write, so the browser lays the page out
+    // once a frame rather than once per picture
+    const live = [...near]
+    live.forEach((it) => {
       const r = it.box.getBoundingClientRect()
       const pinned = it.rail && it.rail.classList.contains('is-pin')
       // how much of the frame is on screen (of as much of it as could be)
@@ -282,9 +192,12 @@ function scrub(els) {
         if (vr && r.right <= vr.right + 2) x = Math.max(x, 1)
       }
       it.want = sstep(0, 1, Math.min(y, x))
+    })
+    live.forEach((it) => {
+      const was = it.cur
       it.cur += (it.want - it.cur) * k
       if (Math.abs(it.want - it.cur) < 0.002) it.cur = it.want; else moving = true
-      set(it, it.cur)
+      if (it.cur !== was || !it.drawn) { set(it, it.cur); it.drawn = true }
     })
     if (moving) kick(); else last = 0
   }
@@ -326,6 +239,20 @@ function reveals() {
   return () => { clearTimeout(t); io.disconnect(); stopScrub() }
 }
 
+/* The looping motion (the sphere's rings, the beams, the grain, the client
+   strip, the footer glow) only runs while it is on screen or about to be:
+   off screen it is paused, so a long page is not animating a dozen layers
+   nobody can see. */
+const LOOPS = '.atm, .sph, .strip, .ft'
+function pauseOff() {
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => e.target.classList.toggle('fx-off', !e.isIntersecting))
+  }, { rootMargin: '20% 0px' })
+  const els = document.querySelectorAll(LOOPS)
+  els.forEach((el) => io.observe(el))
+  return () => { io.disconnect(); els.forEach((el) => el.classList.remove('fx-off')) }
+}
+
 export function useFx() {
   useEffect(() => {
     const root = document.documentElement
@@ -341,7 +268,8 @@ export function useFx() {
     const start = () => {
       if (still.matches) return
       offs.push(reveals())
-      if (fine.matches) { offs.push(smoothWheel()); offs.push(cursor()) }
+      offs.push(pauseOff())
+      if (fine.matches) offs.push(smoothWheel())
     }
     if (root.classList.contains('ld')) {
       const lift = () => {

@@ -108,10 +108,7 @@ open stacks of cards, and two live clocks show the Islamabad desk's time and
 the visitor's own. The footer is one screen of night that starts below the
 fixed bar. `useFx()` also runs the loader (set up in `index.html`), smooth
 wheel scrolling, the heading mask reveals, the eyebrow decode, the picture
-wipes and the cue: the device's own pointer, with a small one-word card on a
-hairline that trails it and names the section or card underneath (the words
-are in `CUE_CARDS` and `CUE_IDS` in `Fx.jsx`; any element can set its own
-with `data-cue`). All of it is skipped under reduced motion.
+wipes. All of it is skipped under reduced motion.
 
 Brand motion lives in `src/ui/Fx.jsx`: the 3D sphere behind every cover, the
 cursor spotlight on cards and the parallax. Every moving rule in the

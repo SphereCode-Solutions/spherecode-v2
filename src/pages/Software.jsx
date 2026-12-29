@@ -31,7 +31,7 @@
    "chatbot" or "free trial". No invented numbers; there are none here. */
 
 import { useEffect, useState } from 'react'
-import { BASE, Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
+import { BASE, Page, Reveal, Strip, href, bookHref, bookAttrs, shotSet } from '../ui/Shell.jsx'
 import { Sec, Ledger, WorkCards } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import { PlanVsActual, Signals } from '../ui/Figures.jsx'
@@ -244,7 +244,8 @@ function Shot({ src, alt, w, h, small = false }) {
     <figure className={'sw-shot' + (small ? ' sw-shot--sm' : '')}>
       <div className="sw-shot-bar" aria-hidden="true"><span /><span /><span /></div>
       <div className="sw-shot-win">
-        <img src={BASE + 'images/' + src} alt={alt} width={w} height={h}
+        <img src={BASE + 'images/' + src} srcSet={shotSet(src, w)} sizes={small ? '(max-width: 899px) 92vw, 34vw' : '(max-width: 899px) 92vw, 62vw'}
+             alt={alt} width={w} height={h}
              loading="lazy" decoding="async" />
       </div>
     </figure>
