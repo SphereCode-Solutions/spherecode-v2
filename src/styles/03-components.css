@@ -1,0 +1,99 @@
+/* ---------- client strip ---------- */
+.strip{border-block:1px solid var(--line); padding-block:30px}
+
+.strip-l{font-family:var(--f-mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--faint); max-width:16ch; line-height:1.6}
+.strip-n{position:relative; font-family:var(--f-display); font-weight:700;
+  font-size:clamp(17px,2vw,22px); letter-spacing:-.02em; color:var(--ink); text-decoration:none;
+  opacity:.72; transition:opacity .22s ease}
+.strip-n::after{content:""; position:absolute; left:0; right:0; bottom:-5px; height:2px;
+  background:var(--acc); border-radius:2px; transform:scaleX(0); transform-origin:left;
+  transition:transform .3s cubic-bezier(.16,.84,.26,1)}
+.strip-n:hover{opacity:1}
+.strip-n:hover::after{transform:scaleX(1)}
+
+
+
+
+.card{position:relative; background:var(--soft); border-radius:var(--r-lg);
+  padding:clamp(26px,3.4vw,52px); overflow:hidden; isolation:isolate}
+/* the glow is the signature: a soft accent bloom bleeding from one edge */
+.card::before{content:""; position:absolute; z-index:-1; inset:-55% -14% auto -14%; height:92%;
+  background:radial-gradient(58% 100% at 50% 0%, rgba(var(--acc-rgb),.52), transparent 70%);
+  filter:blur(52px); pointer-events:none}
+
+.card .eyebrow{display:inline-flex; margin-bottom:16px}
+.card p{margin-top:14px; color:var(--dim); font-size:15.5px; line-height:1.65; max-width:48ch}
+.card .btn-row{margin-top:24px}
+
+
+/* ---------- stats row ---------- */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; text-align:center}
+.stats b{display:block; font-family:var(--f-display); font-weight:700;
+  font-size:clamp(36px,5vw,62px); letter-spacing:-.03em; line-height:1; color:var(--acc-deep)}
+.stats span{display:block; margin-top:10px; font-size:14px; color:var(--dim)}
+@media(max-width:560px){.stats{grid-template-columns:1fr; gap:30px}}
+
+.people{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:48px}
+.person h4{font-size:15px; font-weight:600; margin-top:13px}
+.person p{font-size:13.5px; color:var(--dim)}
+@media(max-width:760px){
+  .people{grid-template-columns:repeat(2,1fr)}
+  
+}
+
+
+/* ---------- form ---------- */
+.cform{display:grid; gap:16px; background:#fff; border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:clamp(24px,3vw,38px); box-shadow:var(--shadow)}
+.fg{display:grid; gap:7px}
+.fg label{font-size:13.5px; font-weight:600}
+.fg input,.fg select,.fg textarea{width:100%; font-family:inherit; font-size:16px; color:var(--ink);
+  background:#fff; border:1.5px solid var(--line); border-radius:var(--r-sm); padding:12px 14px;
+  transition:border-color .2s, box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none; border-color:var(--acc-deep);
+  box-shadow:0 0 0 3px rgba(var(--acc-rgb),.22)}
+.fg textarea{resize:vertical; min-height:120px}
+.form-ok{border:1.5px solid var(--acc-deep); border-radius:var(--r-lg);
+  background:rgba(var(--acc-rgb),.10); padding:26px; text-align:center}
+.form-ok strong{display:block; font-size:17px; margin-bottom:6px}
+.err{color:#B3261E; font-size:13.5px}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+
+/* ---------- the pilot form ---------- */
+/* Pairs the short fields so the form reads as six questions rather than nine,
+   and drops the card's shadow: it sits inside a numbered section that already
+   has a rule above it, so a floating panel would be one container too many. */
+.pf{box-shadow:none; gap:clamp(16px,1.8vw,20px); max-width:860px}
+.pf-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(14px,1.8vw,20px)}
+.pf .fg input::placeholder,.pf .fg textarea::placeholder{color:var(--faint)}
+.pf-fine{margin-top:2px; font-size:13px; line-height:1.55; color:var(--dim)}
+@media (max-width:620px){ .pf-row{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- legal prose ---------- */
+.prose{max-width:70ch}
+.prose h2{font-family:var(--f-display); font-weight:700; font-size:clamp(20px,2.4vw,26px);
+  letter-spacing:-.02em; margin:44px 0 14px}
+.prose h2:first-child{margin-top:0}
+.prose p{font-size:16px; line-height:1.8; color:var(--dim); margin-bottom:16px}
+.prose ul{list-style:none; display:grid; gap:10px; margin:0 0 20px}
+.prose li{position:relative; padding-left:24px; font-size:15.5px; line-height:1.7; color:var(--dim)}
+.prose li::before{content:""; position:absolute; left:4px; top:11px; width:7px; height:7px;
+  border-radius:50%; background:var(--acc)}
+.prose a{color:var(--acc-deep); text-underline-offset:3px}
+
+@keyframes footPan{from{background-position-x:-2880px} to{background-position-x:0}}
+
+@keyframes footSpark{
+  0%{stroke-dashoffset:1400; opacity:0}
+  8%{opacity:1}
+  70%,100%{stroke-dashoffset:0; opacity:0}}
+
+/* The brand block is a logo and a five-line paragraph; standing it beside a
+   three-link column left a hole the depth of the paragraph under the links,
+   and another one under Offices. It takes its own row below the desktop
+   layout, and the three link columns keep a row to themselves. */
+/* Two columns of unequal length just moves the hole: Company runs four rows
+   against What we do's four, and Offices starts a row of its own. On a phone
+   the groups simply stack. */

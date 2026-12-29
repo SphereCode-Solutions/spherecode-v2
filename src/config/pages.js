@@ -1,48 +1,7 @@
-/* =====================================================================
-   Page metadata — one source of truth.
-
-   Read at runtime by the React pages and at build time by
+/* Page metadata: each page's slug, <title>, description and h1.
+   Read at runtime by the pages and at build time by vite.config.js and
    scripts/gen-pages.mjs, which writes each page's <head>, structured data
-   and sitemap entry. Change a line here and the page and its metadata
-   move together.
-
-   Copy rules in force: no invented statistics, clients or testimonials;
-   no pricing; no country or region named anywhere.
-   Titles ~60 characters, descriptions ~155.
-   ===================================================================== */
-
-export const SITE = 'https://spherecode.dev'
-export const BRAND = 'SphereCode Solutions'
-export const EMAIL = 'contact@spherecode.dev'
-export const PHONE = '+92 325 0827062'
-export const OFFICES = [
-  { city: 'Islamabad', lines: ['Office No. 17, Crown Plaza', 'F-11 Markaz'] },
-]
-
-/* ---- BOOKING LINK ----------------------------------------------------
-   Paste the Calendly URL here and every "Book a call" button on the site
-   points at it. While it is empty the buttons fall back to the contact
-   page, so nothing links to a dead URL.
-   --------------------------------------------------------------------- */
-/* Real customer-care clients, named with their permission.
-   Names only — no logos, no invented quotes, no claimed results. */
-export const CLIENTS = [
-  { name: 'FAHHM', url: 'https://fahhm.co' },
-  { name: 'Surkhab', url: 'https://surkhab.store' },
-  { name: 'Frontier Windows', url: 'https://frontierwindows.co.uk' },
-]
-
-/* ---- SOCIAL ----------------------------------------------------------
-   The one place these live. The footer renders them and gen-pages.mjs puts
-   the same list into every page's organisation JSON-LD as `sameAs`, so a
-   profile that moves is corrected once here rather than in three files.
-   Facebook's canonical URL is used rather than the profile.php form, which
-   only 301s to it. --------------------------------------------------- */
-export const SOCIAL = [
-  { key: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/spherecode_/' },
-  { key: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/company/spherecode-solutions/' },
-  { key: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/people/SphereCode-Solutions/61594862801595/' },
-]
+   and sitemap entry. Titles ~60 characters, descriptions ~155. */
 
 export const PAGES = {
   home: {

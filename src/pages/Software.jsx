@@ -31,13 +31,19 @@
    "chatbot" or "free trial". No invented numbers; there are none here. */
 
 import { useEffect, useState } from 'react'
-import { BASE, Page, Reveal, Strip, href, bookHref, bookAttrs, shotSet } from '../ui/Shell.jsx'
-import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
-import { IArrow } from '../ui/Icons.jsx'
-import { PlanVsActual, Signals } from '../ui/Figures.jsx'
-import HScroll, { HCard, RailHead } from '../ui/HScroll.jsx'
-import WORK from '../../data/work.json'
-import { Sphere } from '../ui/Fx.jsx'
+import { BASE, href, bookHref, bookAttrs, shotSet } from '@/lib/links'
+import { Sphere } from '@/components/brand/Sphere'
+import { PlanVsActual, Signals } from '@/components/figures/BuildFigures'
+import { IArrow } from '@/components/icons/Icons'
+import { Page } from '@/components/layout/Page'
+import { Reveal } from '@/components/motion/Reveal'
+import { Ledger } from '@/components/sections/Ledger'
+import { Sec } from '@/components/sections/Sec'
+import { SectionNav } from '@/components/sections/SectionNav'
+import { Strip } from '@/components/sections/Strip'
+import { WorkCards } from '@/components/sections/WorkCards'
+import HScroll, { HCard, RailHead } from '@/components/sections/rail/HScroll'
+import WORK from '@/data/work.json'
 
 const SECTIONS = [
   ['build', '01', 'What we build'],

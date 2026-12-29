@@ -1,0 +1,46 @@
+/* =========================================================================
+   DARK PRODUCT PANEL
+   The live helpdesk panel keeps its dark treatment and sits inside the light
+   page as a dark card — the contrast is the point. Scoping the dark tokens
+   here means the panel's own rules need no rewriting.
+   ========================================================================= */
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+@keyframes dcfade{from{opacity:0} to{opacity:1}}
+
+@keyframes draw{from{stroke-dashoffset:1} to{stroke-dashoffset:0}}
+
+@keyframes feedIn{from{opacity:0; transform:translateY(-7px)} to{opacity:1; transform:none}}
+
+
+
+@keyframes ping{0%{transform:scale(1); opacity:.65} 100%{transform:scale(3.8); opacity:0}}
+
+@keyframes covup{from{transform:scaleY(0)} to{transform:scaleY(1)}}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- FAQ accordion ---------- */
+.faq{border-top:1px solid var(--line); margin-top:clamp(36px,4vw,56px)}
+.faq-i{border-bottom:1px solid var(--line)}
+.faq h3{margin:0}
+.faq-q{display:flex; align-items:center; justify-content:space-between; gap:20px; width:100%;
+  padding:22px 4px; background:none; border:0; cursor:pointer; text-align:left;
+  font-family:var(--f-display); font-weight:700; color:var(--ink);
+  font-size:clamp(17px,1.8vw,21px); letter-spacing:-.02em; line-height:1.3;
+  transition:color .22s ease}
+.faq-q:hover{color:var(--acc-deep)}
+/* a plus that becomes a cross: two bars, one of which rotates away */
+.faq-x{position:relative; width:20px; height:20px; flex:none}
+.faq-x::before,.faq-x::after{content:""; position:absolute; inset:50% 0 auto 0; height:2px;
+  border-radius:2px; background:currentColor; translate:0 -50%;
+  transition:transform .32s cubic-bezier(.16,.84,.26,1)}
+.faq-x::after{transform:rotate(90deg)}
+.faq-q[aria-expanded="true"] .faq-x::before{transform:rotate(135deg)}
+.faq-q[aria-expanded="true"] .faq-x::after{transform:rotate(45deg)}
+.faq-a{padding:0 4px 24px}
+.faq-a p{font-size:15.5px; line-height:1.75; color:var(--dim); max-width:68ch;
+  animation:faqIn .4s cubic-bezier(.16,.84,.26,1)}
+@keyframes faqIn{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none}}
+

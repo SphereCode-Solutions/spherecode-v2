@@ -1,0 +1,436 @@
+/* =========================================================================
+   /property-management — the editorial build
+   -------------------------------------------------------------------------
+   Everything in this block is scoped under .pm, so it can set its own
+   rhythm without touching any other page. It keeps the site's tokens, type
+   scale and buttons; what it changes is the measure and the margin — a
+   number in the left margin, prose holding 62ch, and notes in the right.
+
+   Accent: ONE warm orange, written onto <html data-acc="property"> by
+   Page(). Measured against the paper:
+     #E8622C on #FAF9F6  3.21:1  → display sizes and fills only
+     ink  #121314 on #E8622C     5.52:1  → text ON the accent is ink, never white
+     deep #B8430F on paper       5.18:1  → the AA-safe accent for small text
+   ========================================================================= */
+
+
+.pm{--pm-num:clamp(44px,6vw,96px); --pm-note:clamp(180px,17vw,250px)}
+
+/* ---------- section shell ---------- */
+.pm-sec{padding-block:clamp(60px,8vw,118px); scroll-margin-top:96px}
+.pm-sec + .pm-sec{border-top:1px solid var(--line)}
+.pm-grid{display:grid; gap:clamp(22px,3vw,48px);
+  grid-template-columns:var(--pm-num) minmax(0,1fr) var(--pm-note)}
+.pm-sec--wide{--pm-note:clamp(160px,13vw,196px)}
+
+/* the section number: large, serif, and quiet — it is a margin mark, not a
+   badge, so it sits in grey rather than in the accent */
+.pm-n{font-family:var(--f-display); font-size:clamp(30px,3.6vw,52px);
+  line-height:1; color:var(--faint); letter-spacing:-.02em; padding-top:.18em; font-feature-settings:"lnum"}
+.pm-h{max-width:18ch}
+.pm-body > * + *{margin-top:clamp(18px,2vw,26px)}
+.pm-p{font-size:clamp(16px,1.25vw,18.5px); line-height:1.7; color:var(--dim); max-width:62ch}
+.pm-p--lead{font-size:clamp(18px,1.7vw,24px); line-height:1.6; color:var(--ink); max-width:50ch}
+
+/* ---------- side notes ---------- */
+.pm-notes{display:grid; gap:26px; align-content:start; padding-top:.5em}
+.pm-note{border-top:1px solid var(--ink); padding-top:12px}
+.pm-note-l{display:block; font-size:10.5px; letter-spacing:.14em; color:var(--faint); margin-bottom:9px}
+.pm-note p{font-size:13.5px; line-height:1.62; color:var(--dim)}
+/* a side note that leads with a figure rather than a sentence */
+.pm-note-fig{display:block; margin-bottom:7px;
+  font-family:var(--f-display); font-weight:500; line-height:.9;
+  font-size:clamp(34px,3.2vw,46px); letter-spacing:-.03em; color:rgb(var(--acc-rgb))}
+.pm-note-s{margin-top:8px; font-size:10.5px; letter-spacing:.06em; color:var(--faint)}
+.pm-note-s a{color:var(--acc-deep); text-decoration:underline; text-underline-offset:2px}
+
+/* ---------- hero ----------
+   A cover, not a card. The section bleeds the full width of the viewport and
+   runs near-black under the paper nav, like the opening spread of a magazine
+   under its masthead. Everything in it inverts to the site's existing band
+   tokens, so this is a darker room in the same house, not a second palette. */
+.pm-hero{position:relative; isolation:isolate; background:#0B0A1F;
+  display:grid; align-content:end; min-height:clamp(500px,72vh,790px);
+  /* reaches up behind the transparent nav; --navh is measured by Header() */
+
+  padding-block:calc(var(--navh,74px) + clamp(28px,3.4vw,56px)) clamp(32px,4vw,56px)}
+
+/* The cover sits behind everything in the section and is cropped low, so the
+   densest band of lit windows lands behind the dial rather than the
+   headline. */
+.pm-cover{position:absolute; inset:0; z-index:-2;
+  width:100%; height:100%; object-fit:cover; object-position:66% 36%;
+  /* the building has a few blue and green windows that argue with the
+     accent; pulling the saturation down leaves the warm ones glowing and
+     turns the rest into light */
+  filter:saturate(.58) contrast(1.06)}
+/* Two scrims, not one. The horizontal keeps the headline off the windows;
+   the vertical holds the bottom edge down under the dial's small type.
+   Measured on the built page: #F7F5F0 reads at 14:1 or better everywhere a
+   word sits, and the accent cells never fall below 4.9:1 against what is
+   behind them. */
+.pm-hero::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(100deg, rgba(11,10,31,.86) 0%, rgba(11,10,31,.73) 40%,
+                            rgba(11,10,31,.42) 76%, rgba(11,10,31,.28) 100%),
+    linear-gradient(to top, rgba(11,10,31,.70) 0%, rgba(11,10,31,0) 44%)}
+
+/* the home cover has no photograph to hold back: the scrim would only dim its light and emblem */
+.hm-hero::after{content:none}
+
+.pm-hero-in{position:relative; display:grid}
+.pm-hero-t{max-width:min(100%,780px)}
+.pm-h1{font-size:clamp(38px,4.6vw,66px); max-width:16ch; margin-top:20px;
+  color:var(--band-ink)}
+.pm-h1 .muted{color:rgba(247,246,243,.70)}
+/* full strength, not a dimmed white: measured against the photo behind it,
+   anything under full --band-ink dropped the lede below 4.5:1 */
+.pm-lede{margin-top:22px; max-width:56ch; font-size:clamp(17px,1.4vw,20px);
+  color:var(--band-ink)}
+.pm-hero .eyebrow{color:rgba(247,246,243,.72)}
+.pm-hero .btn-row{margin-top:clamp(26px,3vw,38px)}
+
+/* the buttons invert on the night: paper on the dark, not ink on the dark */
+.pm-hero .btn--ink{--bi:var(--ink); --bb:var(--band-ink); --bh:#fff}
+.pm-hero .btn--acc{--bi:#fff; --bb:var(--signal); --bh:var(--signal-hi)}
+.pm-hero .btn--ghost{--bi:var(--band-ink); --bh:rgba(247,246,243,.1); border-color:rgba(247,246,243,.3)}
+.pm-hero .btn--ghost:hover{border-color:var(--band-ink)}
+
+/* the dial on the cover: open hours become hollow outlines cut out of the
+   night, and the fifteen shut hours stay the accent — the same orange as the
+   windows behind them, which is the whole joke */
+.pm-hero .pm-dial-cap,
+.pm-hero .pm-dial-axis{color:rgba(247,246,243,.74)}
+.pm-hero .pm-dial-key .k--open{background:rgba(247,246,243,.1); border-color:rgba(247,246,243,.66)}
+.pm-hero .pm-hr--open{background:rgba(247,246,243,.09); border-color:rgba(247,246,243,.62)}
+.pm-hero .pm-hr--now{outline-color:var(--band-ink)}
+.pm-hero .pm-dial-read{color:var(--band-ink); max-width:58ch}
+
+/* A 13" laptop leaves 800-900px of viewport: without this the reading line
+   falls below the fold, and the dial is the reason the hero exists. */
+@media (min-width:1041px) and (max-height:950px){
+  .pm-hero{min-height:0;
+    padding-block:calc(var(--navh,74px) + clamp(16px,2vw,30px)) clamp(24px,3vw,40px)}
+  .pm-h1{font-size:clamp(34px,3.7vw,53px); margin-top:16px}
+  .pm-lede{margin-top:18px}
+  .pm-hero .btn-row{margin-top:clamp(20px,2.2vw,28px)}
+  .pm-hero .pm-dial{margin-top:clamp(20px,2.4vw,32px)}
+  .pm-hero .pm-dial-bar{height:clamp(36px,3.8vw,52px)}
+}
+
+/* ---------- the gap dial: the page's signature ----------
+   24 hours across the page. The nine your office is open are empty outlines;
+   the fifteen it is not are filled in the accent, because the gap is the
+   thing being sold against. The current hour is marked in ink. */
+.pm-dial{margin-top:clamp(34px,4vw,56px)}
+.pm-dial-cap{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
+.pm-dial-key{display:inline-flex; align-items:center; gap:7px}
+.pm-dial-key .k{width:11px; height:11px; border-radius:2px; flex:none}
+.pm-dial-key .k--open{border:1px solid var(--line); background:var(--bg)}
+.pm-dial-key .k--shut{background:var(--acc); margin-left:10px}
+.pm-dial-bar{display:grid; grid-template-columns:repeat(24,1fr); gap:3px;
+  height:clamp(44px,5vw,68px); margin-top:14px}
+.pm-hr{min-width:0; background:rgb(var(--acc-rgb)); border-radius:3px}
+.pm-hr--open{background:var(--bg); border:1px solid var(--line)}
+.pm-hr--now{outline:2px solid var(--ink); outline-offset:2px}
+.pm-dial-axis{display:flex; justify-content:space-between; margin-top:9px;
+  font-size:10px; letter-spacing:.12em; color:var(--faint)}
+.pm-dial-read{margin-top:16px; font-size:clamp(15px,1.3vw,17.5px); line-height:1.6;
+  color:var(--ink); max-width:52ch}
+
+/* ---------- 01 · the hundred-square figure ----------
+   Squares are this page's unit: twenty-four of them are a day in the hero,
+   a hundred of them are a hundred inquiries here. No card, no border box —
+   a rule above it and air around it, the way a figure sits in print. */
+.pm-full{grid-column:1 / -1; min-width:0}
+.pm-figure{margin-top:clamp(36px,4.4vw,64px); border-top:1px solid var(--ink); padding-top:20px}
+.pm-figure-head{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:baseline;
+  justify-content:space-between; margin-bottom:clamp(26px,3vw,44px)}
+.pm-figure-t{font-family:var(--f-display); font-weight:500;
+  font-size:clamp(21px,2.3vw,32px); line-height:1.12; letter-spacing:-.015em; max-width:26ch}
+.pm-figure-k{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+
+.wf-row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(20px,3vw,44px)}
+.wf{display:flex; flex-direction:column; gap:clamp(14px,1.6vw,20px)}
+.wf-head{display:flex; flex-direction:column; gap:6px}
+.wf-fig{font-family:var(--f-display); font-weight:500; line-height:.86;
+  font-size:clamp(42px,4.8vw,66px); letter-spacing:-.035em; color:rgb(var(--acc-rgb))}
+.wf-fig span{font-size:.42em; color:var(--faint); letter-spacing:0; margin-left:2px}
+.wf-l{font-size:14px; line-height:1.4; color:var(--ink); max-width:22ch;
+  min-height:2.8em}   /* two lines reserved, so every grid in a row starts level */
+
+.wf-grid{display:grid; grid-template-columns:repeat(10,1fr); gap:clamp(2px,.32vw,4px)}
+.wf-grid span{aspect-ratio:1; border-radius:1.5px; background:rgba(18,19,20,.062)}
+.wf-grid span.on{background:rgb(var(--acc-rgb))}
+/* The settled state is the filled grid; Reveal opts it into the wipe, so a
+   stalled observer leaves a correct figure rather than an empty one. */
+.pm-figure.pre .wf-grid span.on{background:rgba(18,19,20,.062)}
+.pm-figure.in .wf-grid span.on{background:rgb(var(--acc-rgb));
+  transition:background .34s ease; transition-delay:calc(var(--i) * 7ms)}
+
+.wf-src{margin-top:auto; padding-top:2px; font-size:11px; line-height:1.5; color:var(--faint)}
+.wf-src a{color:var(--dim); text-decoration:underline; text-underline-offset:2px;
+  text-decoration-color:var(--line)}
+.wf-src a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
+
+/* ---------- 02 · the multiples ----------
+   The same hundred squares, counting multiples instead of percent. Three
+   panels, not four, and the first one is the thing the other two are measured
+   against — so it is grey, and it reads as the floor rather than as a third
+   finding. One square lit out of a hundred is the whole argument. */
+.wf-row.wf-row--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wf--base .wf-fig{color:var(--faint)}
+.wf--base .wf-l{color:var(--dim)}
+.pm-figure.pre .wf--base .wf-grid span.on{background:rgba(18,19,20,.062)}
+/* after the pre rule, or an element still carrying both classes keeps the
+   empty state and the baseline square never lights */
+.wf--base .wf-grid span.on,
+.pm-figure.in .wf--base .wf-grid span.on{background:rgba(18,19,20,.42)}
+/* one study under all three panels, so the line runs the full measure instead
+   of sitting at the foot of a column */
+.wf-src--full{margin-top:clamp(22px,2.6vw,34px); padding-top:13px;
+  border-top:1px solid var(--line); max-width:78ch; font-size:11.5px}
+
+/* ---------- 03 · the ledger ----------
+   Five outcomes, ruled apart rather than boxed. The row numbers are small and
+   mono in a gutter so they cannot be mistaken for the page's section numbers,
+   which are large and serif. */
+.pm-ledger{list-style:none; margin:0; padding:0;
+  border-top:1px solid var(--ink)}
+.pm-led{display:grid; grid-template-columns:clamp(42px,4.4vw,62px) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,24px); align-items:baseline;
+  padding-block:clamp(17px,2vw,24px); border-bottom:1px solid var(--line)}
+.pm-led-n{font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--acc-deep);
+  font-feature-settings:"lnum"}
+.pm-led-t h3{font-size:clamp(17px,1.5vw,21px); font-weight:600; letter-spacing:-.018em;
+  color:var(--ink); line-height:1.3}
+.pm-led-t p{margin-top:7px; font-size:clamp(14.5px,1.15vw,16px); line-height:1.6;
+  color:var(--dim); max-width:56ch}
+/* the ledger is the body of its section, so it should not inherit the body
+   column's paragraph rhythm on top of its own rules */
+.pm-body > .pm-ledger{margin-top:clamp(6px,1vw,12px)}
+
+/* ---------- 03 · the calculator ----------
+   The one figure on this page the reader supplies. Everything else cites a
+   source; this cites the reader, so the arithmetic is printed in full under
+   it and restated on every change. Inputs read as a form — quiet, boxed,
+   legible — and the two answers get the page's serif figures, because they
+   are the only numbers here anyone will remember. */
+.pm-calc{min-width:0}
+.calc-reset{font:inherit; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint); background:none; border:0; padding:4px 0; cursor:pointer;
+  text-decoration:underline; text-underline-offset:4px;
+  text-decoration-color:var(--line); transition:color .2s, text-decoration-color .2s}
+.calc-reset:hover{color:var(--ink); text-decoration-color:currentColor}
+
+.calc-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(26px,3.4vw,56px); align-items:start}
+.calc-in{display:grid; gap:clamp(20px,2.4vw,30px); min-width:0}
+.calc-f{min-width:0}
+.calc-l{display:block; font-size:10.5px; font-weight:500; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--faint); margin-bottom:11px}
+.calc-ctl{display:flex; align-items:center; gap:clamp(12px,1.4vw,18px)}
+
+.calc-slide{flex:1 1 auto; min-width:0; height:22px; margin:0;
+  background:none; -webkit-appearance:none; appearance:none; cursor:pointer}
+.calc-slide::-webkit-slider-runnable-track{height:3px; border-radius:2px; background:var(--soft2)}
+.calc-slide::-moz-range-track{height:3px; border-radius:2px; background:var(--soft2)}
+.calc-slide::-webkit-slider-thumb{-webkit-appearance:none; appearance:none;
+  width:17px; height:17px; margin-top:-7px; border-radius:50%;
+  background:rgb(var(--acc-rgb)); border:2px solid var(--bg);
+  box-shadow:0 1px 5px -1px rgba(18,19,20,.4)}
+.calc-slide::-moz-range-thumb{width:17px; height:17px; border-radius:50%;
+  background:rgb(var(--acc-rgb)); border:2px solid var(--bg);
+  box-shadow:0 1px 5px -1px rgba(18,19,20,.4)}
+.calc-slide:focus-visible{outline:none}
+.calc-slide:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.34)}
+.calc-slide:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.34)}
+
+ /* one width for every box, so the four of them line up down the column */
+.calc-box{display:inline-flex; align-items:center; gap:4px; flex:none;
+  width:clamp(104px,9.5vw,128px);
+  padding:7px 11px; border:1px solid var(--line); border-radius:var(--r-sm,8px);
+  background:var(--bg); transition:border-color .2s}
+.calc-box:focus-within{border-color:var(--ink)}
+.calc-box i{font-style:normal; font-size:14px; color:var(--faint)}
+.calc-box input{flex:1 1 auto; min-width:0; width:auto;
+  border:0; padding:0; background:none; font:inherit;
+  font-size:15px; font-variant-numeric:tabular-nums; color:var(--ink); text-align:right}
+.calc-box input:focus{outline:none}
+.calc-help{margin-top:9px; font-size:11.5px; line-height:1.5; color:var(--faint)}
+
+.calc-out{display:grid; gap:clamp(18px,2.2vw,28px); align-content:start;
+  padding-left:clamp(18px,2.4vw,34px); border-left:1px solid var(--line); min-width:0}
+.calc-o{min-width:0}
+.calc-fig{display:block; font-family:var(--f-display); font-weight:500;
+  line-height:.95; font-size:clamp(34px,4vw,56px); letter-spacing:-.03em;
+  color:rgb(var(--acc-rgb)); font-variant-numeric:tabular-nums}
+.calc-fig[data-long]{font-size:clamp(26px,2.7vw,38px)}
+.calc-o-l{display:block; margin-top:10px; font-size:13px; line-height:1.45;
+  color:var(--dim); max-width:22ch}
+
+.calc-sum{margin-top:clamp(24px,2.8vw,36px); padding-top:14px;
+  border-top:1px solid var(--line)}
+.calc-sum > .mono{display:block; font-size:12px; line-height:1.8; color:var(--dim);
+  overflow-wrap:anywhere}
+.calc-sum > .mono b{font-weight:500; color:var(--ink)}
+.calc-fine{display:block; margin-top:10px; font-size:12px; line-height:1.6; color:var(--faint);
+  max-width:72ch}
+
+@media (max-width:860px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  /* stacked, the rule belongs above the answers rather than beside them */
+  .calc-out{padding-left:0; border-left:0; padding-top:clamp(20px,3vw,26px);
+    border-top:1px solid var(--ink);
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  .calc-out{grid-template-columns:minmax(0,1fr)}
+  .calc-box{width:96px}
+}
+
+/* ---------- 04 · the software wall ----------
+   This page now uses the same wall as the ecommerce page; see `.wall` above.
+   It used to be two tracks of names drifting past each other, which was a
+   nice effect and a poor answer: what a property manager wants to know is
+   whether their own system is on the list, and a moving list is the one kind
+   you cannot scan. The marks are the companies' own and say nothing about a
+   partnership — the line under the wall is explicit about that. */
+
+/* ---------- 03 · what you get ----------
+   A slim rule-bound row of three numbers, then the four kinds of support as
+   equal cards. The numbers used to be the section; they are now its caption,
+   because what a property manager buys is the work, not the uptime. */
+.pm-statrow{display:flex; flex-wrap:wrap; align-items:baseline;
+  gap:12px clamp(28px,4vw,72px); margin-top:0;
+  padding-block:clamp(13px,1.6vw,20px);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.pm-stat{display:inline-flex; align-items:baseline; gap:11px; min-width:0}
+.pm-fig{font-family:var(--f-display); font-weight:500; line-height:1;
+  font-size:clamp(28px,2.9vw,40px); letter-spacing:-.025em; color:var(--acc-deep)}
+.pm-stat-l{font-size:10.5px; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--faint)}
+
+.pm-cards{margin-top:clamp(22px,2.8vw,38px); display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.6vw,22px)}
+.pm-card{border:1px solid var(--line); border-radius:var(--r-md);
+  padding:clamp(20px,2.2vw,28px); background:var(--bg); min-width:0}
+.pm-card h3{font-size:clamp(16px,1.3vw,18.5px); font-weight:600; letter-spacing:-.015em;
+  color:var(--ink)}
+.pm-card p{margin-top:10px; font-size:14px; line-height:1.65; color:var(--dim)}
+@media (max-width:1040px){ .pm-cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .pm-cards{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- 04 · the resident journey ---------- */
+.pm-journey{margin-top:clamp(28px,3vw,42px)}
+.pm-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.pm-tab{font:inherit; font-size:13px; padding:9px 15px; border-radius:var(--pill);
+  border:1px solid var(--line); background:var(--bg); color:var(--dim); cursor:pointer;
+  transition:border-color .2s, color .2s, background .2s}
+.pm-tab:hover{border-color:var(--ink); color:var(--ink)}
+.pm-tab.on{background:var(--ink); border-color:var(--ink); color:#fff}
+
+/* the conversation sits on a night panel, like a phone held up in a dark
+   room: the white card is the brightest thing in the section */
+.pm-panel{position:relative; border-radius:var(--r-lg); padding:clamp(16px,2.6vw,40px);
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(79,63,224,.38), transparent 62%),
+    radial-gradient(60% 80% at 0% 100%, rgba(85,118,249,.16), transparent 60%),
+    var(--band);
+  overflow:hidden}
+.pm-panel-top{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:rgba(245,244,251,.6);
+  margin-bottom:clamp(12px,1.6vw,20px)}
+.pm-chat{background:#fff; border-radius:var(--r-md); padding:clamp(18px,2.2vw,28px);
+  box-shadow:var(--shadow-lg)}
+.pm-chat:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+.pm-chat-who{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint);
+  padding-bottom:14px; border-bottom:1px solid var(--line)}
+.pm-msgs{list-style:none; display:grid; gap:14px; padding-block:18px}
+.pm-msg{display:flex; flex-direction:column; gap:5px; max-width:min(82%,520px)}
+.pm-msg--us{margin-left:auto; align-items:flex-end}
+.pm-bub{padding:11px 15px; border-radius:16px; font-size:14.5px; line-height:1.55}
+.pm-msg--them .pm-bub{background:var(--soft); color:var(--ink); border-bottom-left-radius:5px}
+/* white on the brand indigo reads 6.9:1 */
+.pm-msg--us .pm-bub{background:var(--signal); color:#fff; border-bottom-right-radius:5px}
+.pm-time{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint)}
+.pm-did{padding-top:15px; border-top:1px solid var(--line); font-size:13px; line-height:1.6;
+  color:var(--dim)}
+.pm-did b{color:var(--ink); font-weight:500}
+
+/* ---------- 05 · how it works ---------- */
+.pm-steps{list-style:none; display:grid; gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden;
+  margin-top:clamp(28px,3vw,42px)}
+.pm-step{display:grid; grid-template-columns:40px minmax(0,1fr); gap:clamp(14px,1.8vw,26px);
+  background:var(--bg); padding:clamp(20px,2.4vw,30px)}
+.pm-step-n{display:grid; place-items:center; width:34px; height:34px; border-radius:50%;
+  border:1px solid var(--ink); font-size:12px; color:var(--ink)}
+.pm-step h3{font-family:var(--f-display); font-weight:500;
+  font-size:clamp(20px,2vw,27px); line-height:1.16; letter-spacing:-.01em}
+.pm-step p{margin-top:9px; font-size:14.5px; line-height:1.68; color:var(--dim); max-width:62ch}
+
+/* ---------- final CTA ---------- */
+.pm-cta{background:var(--soft); border-top:1px solid var(--line);
+  padding-block:clamp(66px,9vw,128px); text-align:center}
+/* These were written as .d1 and .lede, which this band has never used — its
+   markup is .pm-cta-h and .pm-cta-p — so the closing heading on every page
+   had no measure and ran the full width of the wrap. */
+.pm-cta-h{max-width:20ch; margin-inline:auto}
+.pm-cta-p{margin:20px auto 0; max-width:52ch; color:var(--dim)}
+.pm-cta .btn-row{margin-top:clamp(26px,3vw,38px); justify-content:center}
+/* The ghost button's border is --line, which is drawn for paper. This band is
+   --soft, and on it that border measured 1.1:1 — the secondary action was a
+   word floating with no edge at all. Non-text contrast wants 3:1. */
+.pm-cta .btn--ghost{border-color:rgba(18,19,20,.3)}
+.pm-cta .btn--ghost:hover{border-color:var(--ink)}
+.pm-fine{margin-top:22px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint)}
+
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .wf-row{grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,40px)}
+}
+/* three panels never go two-up: the orphan would read as a fourth measure.
+   Stacked, a full-width hundred-square grid is most of a phone screen each,
+   and you lose the comparison by the time you reach the third — so the grid
+   is capped and sits beside its number instead of under it. */
+@media (max-width:620px){
+  .wf-row.wf-row--3{grid-template-columns:minmax(0,1fr); gap:22px}
+  .wf-row--3 .wf{display:grid; grid-template-columns:1fr 160px; align-items:start;
+    gap:16px; row-gap:10px}
+  .wf-row--3 .wf-head{grid-column:1}
+  .wf-row--3 .wf-grid{grid-column:2; grid-row:1; gap:2px}
+  .wf-row--3 .wf-l{min-height:0}
+}
+@media (max-width:1040px){
+  .pm-hero{min-height:clamp(480px,70vh,720px);
+    padding-block:calc(var(--navh,74px) + clamp(22px,3vw,40px)) clamp(28px,3.6vw,48px)}
+  .pm-cover{object-position:52% 40%}
+  /* the text runs the full width here, so the scrim has to as well */
+  .pm-hero::after{background:
+    linear-gradient(to bottom, rgba(11,10,31,.72) 0%, rgba(11,10,31,.80) 52%, rgba(11,10,31,.88) 100%)}
+  .pm-h1{max-width:17ch}
+  .pm-grid{grid-template-columns:var(--pm-num) minmax(0,1fr)}
+  /* the notes follow the prose they annotate rather than disappearing */
+  .pm-notes{grid-column:2; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px; padding-top:0; margin-top:clamp(26px,3vw,38px)}
+}
+@media (max-width:720px){
+  .pm{--pm-num:auto}
+  .pm-grid{grid-template-columns:minmax(0,1fr)}
+  .pm-n{padding-top:0; font-size:28px}
+  .pm-notes{grid-column:1}
+  .pm-dial-bar{gap:2px; height:40px}
+  .pm-dial-axis span:nth-child(2),.pm-dial-axis span:nth-child(4){display:none}
+  .pm-msg{max-width:92%}
+  .pm-step{grid-template-columns:minmax(0,1fr)}
+  
+  .wf-row{grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 18px}
+  
+}
+@media (prefers-reduced-motion:reduce){
+  .pm-figure.in .wf-grid span.on{transition:none; transition-delay:0s}
+}

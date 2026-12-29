@@ -148,6 +148,9 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
         const m = -(pb + ((1 - k) * h) / 2) + 'px'
         v.style.marginTop = m; v.style.marginBottom = m
       }
+      // lifted, the cards sit in the middle of the screen rather than at its top
+      const gap = lift ? Math.max(0, Math.round((room - need * k) / 2)) : 0
+      if (gap) v.style.marginTop = (parseFloat(getComputedStyle(v).marginTop) || 0) + gap + 'px'
     }
     const stop = () => {
       if (!on) return

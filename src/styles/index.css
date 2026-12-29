@@ -1,0 +1,29 @@
+/* The stylesheet, in cascade order.
+
+   The files are numbered because order matters: later layers (08, 09) were
+   written to win over earlier ones at equal specificity, and 10-11 refine
+   both. Add a rule to the file that owns its part of the page; add a file
+   only at the end of the list unless you mean to change what wins.
+     01-foundation.css            tokens, reset, type, section rhythm, buttons
+     02-header.css                the fixed bar, its tiles, stacks and clocks
+     03-components.css            client strip, stats, forms, legal prose
+     04-ecommerce-home.css        the ecommerce and home pages, cost table, assistants, /work
+     05-panels-faq.css            the dark product panel and the FAQ accordion
+     06-editorial-property.css    the editorial system (.pm) and the property page
+     07-software.css              the software page
+     08-layer-averlo.css          v3 layer: editorial re-set, home cover, horizontal rails
+     09-layer-brand.css           v5 layer: night theme, atmosphere, sphere, deck, footer
+     10-responsive.css            tablet and phone
+     11-details.css               later refinements: wordmark, scroll cue, section nav, short screens, lite mode
+*/
+@import './01-foundation.css';
+@import './02-header.css';
+@import './03-components.css';
+@import './04-ecommerce-home.css';
+@import './05-panels-faq.css';
+@import './06-editorial-property.css';
+@import './07-software.css';
+@import './08-layer-averlo.css';
+@import './09-layer-brand.css';
+@import './10-responsive.css';
+@import './11-details.css';

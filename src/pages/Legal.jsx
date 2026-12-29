@@ -1,10 +1,11 @@
-import { Page, Reveal } from '../ui/Shell.jsx'
-import { BRAND, EMAIL, OFFICES } from '../seo.js'
 
 /* Privacy and Terms share a layout. Both describe how this company
    actually operates — notably that client customer data is processed
    inside the client's own systems, which is the material fact for a
    support provider. Have a lawyer review before relying on either. */
+import { BRAND, EMAIL, OFFICES } from '@/config/site'
+import { Page } from '@/components/layout/Page'
+import { Reveal } from '@/components/motion/Reveal'
 
 function Legal({ current, title, updated, children }) {
   return (

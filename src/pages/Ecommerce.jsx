@@ -16,18 +16,29 @@
    would undo everything the property page's cited ones earn.
    ===================================================================== */
 import { useEffect, useState } from 'react'
-import { Page, Reveal, bookHref, bookAttrs, href } from '../ui/Shell.jsx'
-import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants, WorkCards, fmt, money } from '../ui/Editorial.jsx'
-import Faq from '../ui/Faq.jsx'
-import { IArrow } from '../ui/Icons.jsx'
-import STACK from '../../data/stack.json'
-import WEEK from '../../data/week.json'
-import WORTH from '../../data/worth.json'
-import CONVOS from '../../data/convos.json'
-import COST from '../../data/cost.json'
-import VA from '../../data/assistants.json'
-import WORK from '../../data/work.json'
-import { Sphere } from '../ui/Fx.jsx'
+import { fmt, money } from '@/lib/format'
+import { bookHref, bookAttrs, href } from '@/lib/links'
+import { Sphere } from '@/components/brand/Sphere'
+import { IArrow } from '@/components/icons/Icons'
+import { Page } from '@/components/layout/Page'
+import { Reveal } from '@/components/motion/Reveal'
+import { Assistants } from '@/components/sections/Assistants'
+import { ConvoTabs } from '@/components/sections/ConvoTabs'
+import { CostTable } from '@/components/sections/CostTable'
+import Faq from '@/components/sections/Faq'
+import { Ledger } from '@/components/sections/Ledger'
+import { LogoWall } from '@/components/sections/LogoWall'
+import { Manifest } from '@/components/sections/Manifest'
+import { Sec } from '@/components/sections/Sec'
+import { SectionNav } from '@/components/sections/SectionNav'
+import { WorkCards } from '@/components/sections/WorkCards'
+import STACK from '@/data/stack.json'
+import WEEK from '@/data/week.json'
+import WORTH from '@/data/worth.json'
+import CONVOS from '@/data/convos.json'
+import COST from '@/data/cost.json'
+import VA from '@/data/assistants.json'
+import WORK from '@/data/work.json'
 
 const SECTIONS = [
   ['hours', '01', 'The hours'],
@@ -154,7 +165,7 @@ function WeekGrid() {
 }
 
 /* ------------------------------------------------- 02 · the tool wall ---
-   The wall itself lives in Editorial.jsx — the property page runs the same
+   The wall itself lives in sections/LogoWall.jsx — the property page runs the same
    one. This page only says which marks go on it, and that list is in
    data/stack.json so it can be corrected without touching code. */
 function ToolWall() {
