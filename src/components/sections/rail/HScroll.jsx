@@ -7,9 +7,9 @@
    home and software pages, built the way every other animation on this
    site is built:
 
-     The settled state is the CSS default. Without JavaScript, on a touch
-     screen, below 900px, or with reduced motion asked for, this is a plain
-     native scroller with snap points — swipe it, shift-scroll it, tab
+     The settled state is the CSS default. Without JavaScript, or with
+     reduced motion asked for, this is a plain native scroller with snap
+     points — swipe it, shift-scroll it, tab
      through it. JS opts the section INTO pinning only once it knows frames
      are coming and the row really overflows. A dead script can never leave
      cards stranded off-screen.
@@ -24,7 +24,8 @@
    ===================================================================== */
 import { useLayoutEffect, useRef } from 'react'
 
-const WANT = '(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+const WANT = '(prefers-reduced-motion: no-preference)'
+const TOUCH = '(pointer: coarse)'
 
 export default function HScroll({ id, tone = 'paper', head, label, children, className = '' }) {
   const sec = useRef(null)
@@ -39,6 +40,18 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
     const still = window.matchMedia('(prefers-reduced-motion: reduce)')
     const cards = [...t.children]
     let lastX = null, lean = 0
+    /* The screen height the pin is laid out for. On a phone or tablet the
+       browser bar slides away as you scroll, which changes innerHeight every
+       few frames; laying the pin out again each time would make the rail
+       jump. There the pin is sized once to the smaller (bar shown) height,
+       and only redone when the width changes (rotation). */
+    const touch = window.matchMedia(TOUCH)
+    let VH = 0, lastW = 0
+    const vh = () => VH || window.innerHeight
+    const readVH = () => {
+      VH = touch.matches ? document.documentElement.clientHeight : window.innerHeight
+      s.style.setProperty('--hs-vh', VH + 'px')
+    }
 
     /* The angled motion. Each card's place across the screen, c (-1 at the
        left edge, 0 at the centre, 1 at the right), sets it on a slope: lower
@@ -49,6 +62,7 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
     const fan = (x) => {
       if (still.matches) return false
       const vw = window.innerWidth
+      const amp = vw < 700 ? 0.5 : vw < 1100 ? 0.75 : 1
       const v = lastX === null ? 0 : x - lastX
       lastX = x
       lean += (Math.max(-9, Math.min(9, v * 0.22)) - lean) * 0.2
@@ -61,7 +75,8 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
         return Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - vw / 2) / (vw / 2)))
       })
       cards.forEach((el, i) => {
-        const c = cs[i], y = c * 54 + c * c * 10
+        // a phone shows one card at a time, so the angles are gentler there
+        const c = cs[i] * amp, y = c * 54 + c * c * 10
         el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) rotateZ(${(c * 3.2).toFixed(2)}deg) rotateY(${(c * -11).toFixed(2)}deg) scale(${(1 - Math.abs(c) * 0.05).toFixed(3)})`
       })
       return lean !== 0
@@ -74,11 +89,11 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       const r = s.getBoundingClientRect()
       // nothing to move while the rail is off screen; it was left settled
       // at its start or its end on the way out
-      const vh = window.innerHeight
-      if (r.bottom < -vh * 0.25 || r.top > vh * 1.25) { lean = 0; lastX = null; return }
+      const h = vh()
+      if (r.bottom < -h * 0.25 || r.top > h * 1.25) { lean = 0; lastX = null; return }
       /* the first stretch of the pin is a hold: the row stays put while its
          first cards reveal and can be looked at, then it starts to travel */
-      const run = r.height - window.innerHeight - hold - lift
+      const run = r.height - h - hold - lift
       const p = run > 0 ? Math.min(1, Math.max(0, (-r.top - lift - hold) / run)) : 0
       const x = -p * dist
       const going = fan(x)
@@ -95,8 +110,9 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
     const measure = () => {
       if (!still.matches) t.classList.add('is-fan'); else unfan()
       if (!mq.matches) { stop(); onView(); return }
+      readVH()
       if (!on) { on = true; s.classList.add('is-pin'); v.scrollLeft = 0 }
-      hold = Math.round(window.innerHeight * 0.75)
+      hold = Math.round(vh() * (touch.matches ? 0.4 : 0.75))
       s.style.setProperty('--hs-hold', hold + 'px')
       fit()
       // the track is max-content wide in both modes; read after fit(), which
@@ -128,7 +144,7 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       const hm = head ? head.offsetHeight + parseFloat(getComputedStyle(head).marginBottom) : 0
       const fh = foot ? foot.offsetHeight + parseFloat(getComputedStyle(foot).marginTop || 0) : 0
       const need = Math.max(1, ...cards.map((c) => c.offsetHeight))
-      const base = window.innerHeight - pad - fh - 8
+      const base = vh() - pad - fh - 8
       let room = base - hm
       lift = 0
       // a small squeeze keeps the head on screen; more than that, lift it
@@ -174,12 +190,21 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       if (!card) return
       const left = card.offsetLeft
       const want = Math.min(dist, Math.max(0, left - parseFloat(getComputedStyle(t).paddingLeft || 0)))
-      const run = s.offsetHeight - window.innerHeight - hold - lift
+      const run = s.offsetHeight - vh() - hold - lift
       const top = s.getBoundingClientRect().top + window.scrollY + lift + hold + (dist ? (want / dist) * run : 0)
       window.scrollTo({ top, behavior: 'auto' })
     }
 
     measure()
+    lastW = window.innerWidth
+    // a desktop window resized in height needs a new layout; a phone's bar
+    // sliding in and out does not (see VH above)
+    const onResize = () => {
+      if (touch.matches && window.innerWidth === lastW) return
+      lastW = window.innerWidth
+      measure()
+    }
+    window.addEventListener('resize', onResize)
     const ro = new ResizeObserver(measure)
     ro.observe(t); ro.observe(v)
     const hd = s.querySelector('.hs-head'); if (hd) ro.observe(hd)
@@ -190,6 +215,7 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
     t.addEventListener('focusin', onFocus)
     return () => {
       ro.disconnect()
+      window.removeEventListener('resize', onResize)
       mq.removeEventListener('change', measure)
       window.removeEventListener('scroll', onScroll)
       v.removeEventListener('scroll', onView)

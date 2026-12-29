@@ -192,8 +192,8 @@
 .hs-hint{font-size:11px; text-transform:uppercase; color:var(--faint)}
 .hs--night .hs-hint{color:rgba(247,246,243,.5)}
 
-.hs.is-pin{height:calc(100vh + var(--hs-lift,0px) + var(--hs-dist,0px) + var(--hs-hold,0px)); padding-block:0}
-.hs.is-pin .hs-stick{position:sticky; top:0; height:100vh; display:flex; flex-direction:column;
+.hs.is-pin{height:calc(var(--hs-vh,100vh) + var(--hs-lift,0px) + var(--hs-dist,0px) + var(--hs-hold,0px)); padding-block:0}
+.hs.is-pin .hs-stick{position:sticky; top:0; height:var(--hs-vh,100vh); display:flex; flex-direction:column;
   justify-content:safe center; overflow:hidden; padding-block:calc(var(--navh,64px) + 12px) clamp(72px,9vh,96px)}
 /* cards never take more than the room the head leaves (--hs-room, measured
    by HScroll.jsx); a build card's picture gives way first */
@@ -201,7 +201,7 @@
 .hs.is-pin .hs-face{flex:0 1 auto; min-height:0}
 .hs.is-pin .hs-view{overflow:clip; scroll-snap-type:none; transform-origin:0 50%; flex:none}
 /* short screens: the head scrolls away, then the cards pin alone (HScroll.jsx) */
-.hs.is-pin.is-lift .hs-stick{top:calc(-1 * var(--hs-lift,0px)); height:calc(100vh + var(--hs-lift,0px)); justify-content:flex-start}
+.hs.is-pin.is-lift .hs-stick{top:calc(-1 * var(--hs-lift,0px)); height:calc(var(--hs-vh,100vh) + var(--hs-lift,0px)); justify-content:flex-start}
 .hs.is-pin .hs-track{will-change:transform; transform-origin:50% 50%}
 /* the rail's motion (HScroll.jsx): the row rides a diagonal, each card tilts
    to it and turns in depth as it crosses the screen, and the row leans with
