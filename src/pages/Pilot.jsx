@@ -17,10 +17,18 @@
 import { useState } from 'react'
 import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
 import { Sphere } from '../ui/Fx.jsx'
-import { Sec, Ledger, WorkCards } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
 import { EMAIL } from '../seo.js'
 import { IArrow, ICheck } from '../ui/Icons.jsx'
 import WORK from '../../data/work.json'
+
+const SECTIONS = [
+  ['why', '01', 'Why it is paid'],
+  ['week', '02', 'The week itself'],
+  ['need', '03', 'What we need'],
+  ['end', '04', 'What you end with'],
+  ['start', '05', 'Ask for one'],
+]
 
 const FORM = 'https://formspree.io/f/xjglrypl'
 
@@ -279,13 +287,14 @@ export default function Pilot() {
           notes={[['05.A',
             'Everything here is something the first call would open with anyway. Answer what you know and leave the rest — a blank field is not a problem, and nothing on this form commits you to anything.']]}
           full={<PilotForm />}
-          wide
+          center
         >
           <Reveal as="p" className="pm-p">
             Tell us which queue and what the week has to prove. We reply within one working
             day.
           </Reveal>
         </Sec>
+        <SectionNav sections={SECTIONS} endSel="#start" />
       </div>
     </Page>
   )

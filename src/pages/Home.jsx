@@ -19,7 +19,7 @@
 import { Fragment, useEffect, useLayoutEffect, useState } from 'react'
 import { BASE, Page, Reveal, bookHref, bookAttrs, href, shotSet } from '../ui/Shell.jsx'
 import Faq from '../ui/Faq.jsx'
-import { Sec, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, LogoWall, ConvoTabs, Ledger, Manifest, CostTable, Assistants } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import HScroll, { HCard, RailHead } from '../ui/HScroll.jsx'
 import { PlanVsActual, Signals } from '../ui/Figures.jsx'
@@ -31,6 +31,20 @@ import SOFTWARE from '../../data/software.json'
 import COST from '../../data/cost.json'
 import VA from '../../data/assistants.json'
 import WORK from '../../data/work.json'
+
+const SECTIONS = [
+  ['hours', '01', 'The hours'],
+  ['work', '02', 'Work we run'],
+  ['build', '03', 'Software we build'],
+  ['who', '04', 'Which one are you'],
+  ['cost', '05', 'What it costs'],
+  ['handle', '06', 'What we handle'],
+  ['convos', '07', 'Conversations'],
+  ['tools', '08', 'Your tools'],
+  ['how', '09', 'How it works'],
+  ['assistants', '10', 'Add an assistant'],
+  ['faq', '11', 'Questions'],
+]
 
 
 /* ---------------------------------------------- the hero confluence ---
@@ -467,6 +481,7 @@ export default function Home() {
             </Reveal>
           </div>
         </section>
+        <SectionNav sections={SECTIONS} />
       </div>
     </Page>
   )

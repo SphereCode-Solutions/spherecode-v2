@@ -32,12 +32,18 @@
 
 import { useEffect, useState } from 'react'
 import { BASE, Page, Reveal, Strip, href, bookHref, bookAttrs, shotSet } from '../ui/Shell.jsx'
-import { Sec, Ledger, WorkCards } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, Ledger, WorkCards } from '../ui/Editorial.jsx'
 import { IArrow } from '../ui/Icons.jsx'
 import { PlanVsActual, Signals } from '../ui/Figures.jsx'
 import HScroll, { HCard, RailHead } from '../ui/HScroll.jsx'
 import WORK from '../../data/work.json'
 import { Sphere } from '../ui/Fx.jsx'
+
+const SECTIONS = [
+  ['build', '01', 'What we build'],
+  ['shipped', '02', 'What we shipped'],
+  ['how', '03', 'How we work'],
+]
 
 
 /* ------------------------------------------------------- the hero art ---
@@ -402,6 +408,7 @@ export default function Software() {
             </Reveal>
           </div>
         </section>
+        <SectionNav sections={SECTIONS} />
       </div>
     </Page>
   )

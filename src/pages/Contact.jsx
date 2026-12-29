@@ -18,10 +18,16 @@
 import { useState } from 'react'
 import { Page, Reveal, Strip, href, bookHref, bookAttrs } from '../ui/Shell.jsx'
 import { Sphere } from '../ui/Fx.jsx'
-import { Sec, Ledger } from '../ui/Editorial.jsx'
+import { Sec, SectionNav, Ledger } from '../ui/Editorial.jsx'
 import { EMAIL, PHONE, OFFICES } from '../seo.js'
 import { BOOKING_URL } from '../config.js'
 import { IArrow, ICheck } from '../ui/Icons.jsx'
+
+const SECTIONS = [
+  ['send', '01', 'Send a message'],
+  ['direct', '02', 'Direct lines'],
+  ['next', '03', 'What happens next'],
+]
 
 const FORM = 'https://formspree.io/f/xjglrypl'
 
@@ -218,6 +224,7 @@ export default function Contact() {
             </Reveal>
           </div>
         </section>
+        <SectionNav sections={SECTIONS} endSel=".pm-cta" />
       </div>
     </Page>
   )
