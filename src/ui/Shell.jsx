@@ -6,6 +6,10 @@ import { IArrow, IChevron, IBox, IKey, IClock, IChat, IMail, IPhone, IWrench, IR
 import { useFx, FootArch } from './Fx.jsx'
 
 export const BASE = import.meta.env.BASE_URL
+/* a screenshot's srcset: each shot-*.jpg in public/images has a 960px copy
+   (shot-*-960.jpg) beside the full one, so a card on a phone or a normal
+   screen downloads the small one and only a sharp screen takes the full */
+export const shotSet = (src, w) => `${BASE}images/${src.replace(/\.jpg$/, '-960.jpg')} 960w, ${BASE}images/${src} ${w}w`
 export const href = (k) => BASE + (PAGES[k].slug ? PAGES[k].slug + '/' : '')
 
 /* One source of truth: src/config.js. While BOOKING_URL is empty every
@@ -425,7 +429,8 @@ function Deck() {
           return (
             <figure key={src} className={'deck-c' + (j === prev && j !== i ? ' out' : '')}
                     data-k={k} style={{ '--k': k }} aria-hidden={k !== 0}>
-              <img src={`${BASE}images/${src}`} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
+              <img src={`${BASE}images/${src}`} srcSet={shotSet(src, w)} sizes="(max-width: 640px) 92vw, 400px"
+                   width={w} height={h} alt={alt} loading="lazy" decoding="async" />
               <figcaption><b>{name}</b><span>{line}</span></figcaption>
             </figure>
           )
