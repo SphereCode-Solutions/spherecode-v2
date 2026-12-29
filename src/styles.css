@@ -2601,3 +2601,25 @@ html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
 
 /* off screen, looping motion holds still (pauseOff, Fx.jsx) */
 .fx-off,.fx-off *,.fx-off::after,.fx-off *::after{animation-play-state:paused !important}
+
+/* the drawn figures on a rail card's night face (the software page draws
+   them on paper): the same shapes, recoloured so the bars, the line and the
+   tiles read on night instead of vanishing into it */
+.hs-face .sw-fig{border-color:rgba(185,178,238,.14); color:#F5F4FB}
+.hs-face .sw-fig-cap{color:rgba(245,244,251,.55)}
+.hs-face .sw-fig-cap i{color:var(--haze)}
+.hs-face .sw-bar-plan{border-color:rgba(185,178,238,.22); background:rgba(185,178,238,.07)}
+.hs-face .sw-bar-act{background:#E9E6FB; opacity:.85}
+.hs-face .sw-bar-act.is-acc{background:#7F72F0; opacity:1}
+.hs-face .sw-sig-rule{stroke:rgba(185,178,238,.16)}
+.hs-face .sw-sig-line{stroke:#CFCAF4}
+.hs-face .sw-sig-dot{fill:#8F84F5}
+.hs-face .sw-sig-tiles li{border-color:rgba(185,178,238,.2); background:rgba(185,178,238,.04)}
+.hs-face .sw-sig-tiles span{background:rgba(245,244,251,.32)}
+.hs-face .sw-sig-tiles li:nth-child(2) span:last-child{background:#7F72F0}
+/* the face is shorter than the paper panel, so the eight bars scale with it
+   (a fixed 17px each overflowed, and the column squeezed them to hairlines) */
+.hs-face .sw-fig--bars{display:flex; flex-direction:column; justify-content:center; gap:3.2%}
+.hs-face .sw-bar{flex:0 0 7.4%; height:auto; min-height:6px}
+.hs-face .sw-bar-act{top:22%; bottom:22%}
+.hs-face .sw-fig-cap{flex:none; margin-top:clamp(8px,1.4vw,18px)}
