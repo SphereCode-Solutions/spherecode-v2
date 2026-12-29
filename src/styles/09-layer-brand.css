@@ -380,6 +380,11 @@ html:not(.fx) .strip-view{-webkit-mask-image:none; mask-image:none}
 .ft:not([data-animated]) .ft-wave{display:none}
 .ft-in{position:relative; z-index:1; margin-top:var(--run); overflow:clip; background:linear-gradient(var(--band), #07061A 60%)}
 @media (max-width:767px){ .ft{--tallest:calc(640px + 50vw); --run:48svh} }
+/* phones and tablets: the footer's content is shorter than the screen, so it
+   would come into view while the arch still covers it. There the arch gets
+   its own stretch above the content and is gone before the content arrives
+   (FootArch.jsx), going down and coming back up. */
+@media (max-width:1100px),(pointer:coarse){ .ft[data-animated]{--run:120svh} }
 .ft-glow{position:absolute; inset:auto 0 0; height:100svh; z-index:1; pointer-events:none;
   background:
     radial-gradient(ellipse 62% 58% at 80% 122%, rgba(207,198,242,.42), rgba(115,103,212,.36) 28%, rgba(79,63,224,.2) 48%, transparent 72%),

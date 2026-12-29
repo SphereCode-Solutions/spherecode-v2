@@ -43,6 +43,7 @@ export function FootArch() {
     if (!cv || !foot || !stage || !ctx) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     foot.setAttribute('data-animated', '')
+    const small = window.matchMedia('(max-width: 1100px), (pointer: coarse)')
     const img = ctx.createImageData(AW, AH)
     const px = new Uint32Array(img.data.buffer)
     // two copies of the ramp: solid (over the footer, where the colour of
@@ -87,7 +88,12 @@ export function FootArch() {
       const top = foot.getBoundingClientRect().top
       const h = cv.offsetHeight
       if (top >= h && !g) return
-      const run = Math.min(stage.offsetTop, foot.offsetHeight - h)
+      /* desktop: the sweep ends as the footer reaches the bottom of the page.
+         Phones and tablets: it ends just before the content's top edge comes
+         up into the screen, so the content is never under the arch */
+      const run = small.matches
+        ? Math.max(h * 0.2, stage.offsetTop - window.innerHeight * 0.94)
+        : Math.min(stage.offsetTop, foot.offsetHeight - h)
       const pin = h / (h + run)
       if (!g) setPage(pageColour(foot))
       const focus = stage.querySelector('a:focus-visible, button:focus-visible')

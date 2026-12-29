@@ -25,6 +25,15 @@
 import { useLayoutEffect, useRef } from 'react'
 
 const WANT = '(prefers-reduced-motion: no-preference)'
+
+/* one card's angle for its place across the screen, c (-1 at the left
+   edge, 0 at the centre, 1 at the right); flat leaves out the turn in depth */
+const cardTf = (c, flat) => {
+  const y = c * 54 + c * c * 10
+  return flat
+    ? `translate3d(0,${y.toFixed(1)}px,0) rotate(${(c * 3.2).toFixed(2)}deg) scale(${(1 - Math.abs(c) * 0.05).toFixed(3)})`
+    : `translate3d(0,${y.toFixed(1)}px,0) rotateZ(${(c * 3.2).toFixed(2)}deg) rotateY(${(c * -11).toFixed(2)}deg) scale(${(1 - Math.abs(c) * 0.05).toFixed(3)})`
+}
 const TOUCH = '(pointer: coarse)'
 
 export default function HScroll({ id, tone = 'paper', head, label, children, className = '' }) {
@@ -59,33 +68,72 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
        left, turned in depth toward the centre and a touch smaller off it.
        The row also leans (skewX) with how fast it is travelling, and comes
        back upright, eased, once it stops. Transform only. */
+    /* Each card's centre in the row, and where the row starts on screen,
+       are measured once (geo(), on every layout change); a frame then only
+       does arithmetic and writes transforms, never reads the layout back. */
+    let mids = [], left = 0, k = 1
+    const geo = () => {
+      const tf = t.style.transform
+      t.style.transform = ''
+      for (const el of cards) el.style.transform = ''
+      left = v.getBoundingClientRect().left
+      mids = cards.map((el) => el.offsetLeft + el.offsetWidth / 2)
+      t.style.transform = tf
+    }
     const fan = (x) => {
       if (still.matches) return false
       const vw = window.innerWidth
-      const amp = vw < 700 ? 0.5 : vw < 1100 ? 0.75 : 1
-      const v = lastX === null ? 0 : x - lastX
+      const amp = ampOf(vw)
+      // a touch screen gets the slope and the tilt but not the turn in depth
+      // or the lean with speed: both cost a phone frames it cannot spare
+      const flat = touch.matches
+      const d = lastX === null ? 0 : x - lastX
       lastX = x
-      lean += (Math.max(-9, Math.min(9, v * 0.22)) - lean) * 0.2
-      if (Math.abs(lean) < 0.02) lean = 0
-      // read every card first, then write: reading one card's box after
-      // moving the one before it would make the browser lay the page out
-      // again for every card, every frame
-      const cs = cards.map((el) => {
-        const r = el.getBoundingClientRect()
-        return Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - vw / 2) / (vw / 2)))
-      })
-      cards.forEach((el, i) => {
-        // a phone shows one card at a time, so the angles are gentler there
-        const c = cs[i] * amp, y = c * 54 + c * c * 10
-        el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) rotateZ(${(c * 3.2).toFixed(2)}deg) rotateY(${(c * -11).toFixed(2)}deg) scale(${(1 - Math.abs(c) * 0.05).toFixed(3)})`
-      })
+      if (flat) lean = 0
+      else {
+        lean += (Math.max(-9, Math.min(9, d * 0.22)) - lean) * 0.2
+        if (Math.abs(lean) < 0.02) lean = 0
+      }
+      for (let i = 0; i < cards.length; i++) cards[i].style.transform = cardTf(place(i, x, vw, amp), flat)
       return lean !== 0
     }
+    // a phone shows one card at a time, so the angles are gentler there
+    const ampOf = (vw) => (vw < 700 ? 0.5 : vw < 1100 ? 0.75 : 1)
+    const place = (i, x, vw, amp) =>
+      Math.max(-1.6, Math.min(1.6, (left + k * (mids[i] + x) - vw / 2) / (vw / 2))) * amp
+
+    /* Touch screens: the browser scrolls the page on its own thread, and a
+       row moved from script every frame trails a finger by a frame or more,
+       which reads as lag. Where the browser can tie an animation to the
+       scroll itself (ViewTimeline), the row, every card's angle and the
+       progress bar are handed to it as keyframes over the pin, and run with
+       the scroll at its own rate; no script runs while you scroll. */
+    let anims = []
+    const unlink = () => { for (const a of anims) a.cancel(); anims = [] }
+    const link = () => {
+      unlink()
+      const tl = new window.ViewTimeline({ subject: s, axis: 'block' })
+      const range = {
+        timeline: tl, fill: 'both', easing: 'linear',
+        rangeStart: { rangeName: 'contain', offset: CSS.px(hold + lift) },
+        rangeEnd: { rangeName: 'contain', offset: CSS.percent(100) },
+      }
+      anims.push(t.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-dist}px,0,0)` }], range))
+      const vw = window.innerWidth, amp = ampOf(vw), N = 24
+      if (!still.matches) cards.forEach((el, i) => {
+        const kf = []
+        for (let j = 0; j <= N; j++) kf.push({ offset: j / N, transform: cardTf(place(i, -(j / N) * dist, vw, amp), true) })
+        anims.push(el.animate(kf, range))
+      })
+      const bar = s.querySelector('.hs-bar i')
+      if (bar) anims.push(bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], range))
+    }
+    const linked = () => touch.matches && 'ViewTimeline' in window && typeof CSS !== 'undefined' && !!CSS.px
     const unfan = () => { for (const el of cards) el.style.transform = ''; t.classList.remove('is-fan') }
 
     const update = () => {
       raf = 0
-      if (!on) return
+      if (!on || anims.length) return
       const r = s.getBoundingClientRect()
       // nothing to move while the rail is off screen; it was left settled
       // at its start or its end on the way out
@@ -97,7 +145,7 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       const p = run > 0 ? Math.min(1, Math.max(0, (-r.top - lift - hold) / run)) : 0
       const x = -p * dist
       const going = fan(x)
-      t.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${(-lean).toFixed(2)}deg)`
+      t.style.transform = lean ? `translate3d(${x.toFixed(1)}px,0,0) skewX(${(-lean).toFixed(2)}deg)` : `translate3d(${x.toFixed(1)}px,0,0)`
       s.style.setProperty('--hs-p', p.toFixed(4))
       if (going) raf = requestAnimationFrame(update)
     }
@@ -109,7 +157,8 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
 
     const measure = () => {
       if (!still.matches) t.classList.add('is-fan'); else unfan()
-      if (!mq.matches) { stop(); onView(); return }
+      t.classList.toggle('is-flat', touch.matches)
+      if (!mq.matches) { stop(); k = 1; geo(); onView(); return }
       readVH()
       if (!on) { on = true; s.classList.add('is-pin'); v.scrollLeft = 0 }
       hold = Math.round(vh() * (touch.matches ? 0.4 : 0.75))
@@ -118,9 +167,11 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       // the track is max-content wide in both modes; read after fit(), which
       // may widen the view when the row is drawn smaller
       dist = Math.max(0, t.scrollWidth - v.clientWidth)
-      if (dist < 48) { stop(); onView(); return }
+      if (dist < 48) { stop(); k = 1; geo(); onView(); return }
       s.style.setProperty('--hs-dist', dist + 'px')
-      update()
+      geo()
+      if (linked()) { for (const el of cards) el.style.transform = ''; t.style.transform = ''; link() }
+      else { unlink(); update() }
     }
     /* The stage is one screen tall. Cards are never cut to fit it:
        1. if the head and the tallest card fit together, both stay pinned;
@@ -154,7 +205,7 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
         s.classList.add('is-lift')
         s.style.setProperty('--hs-lift', lift + 'px')
       }
-      const k = Math.max(0.7, Math.min(1, room / need))
+      k = Math.max(0.7, Math.min(1, room / need))
       s.style.setProperty('--hs-room', Math.max(240, room / k) + 'px')
       if (k < 0.995) {
         const h = v.offsetHeight
@@ -169,6 +220,7 @@ export default function HScroll({ id, tone = 'paper', head, label, children, cla
       if (gap) v.style.marginTop = (parseFloat(getComputedStyle(v).marginTop) || 0) + gap + 'px'
     }
     const stop = () => {
+      unlink()
       if (!on) return
       on = false
       s.classList.remove('is-pin')

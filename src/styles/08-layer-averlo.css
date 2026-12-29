@@ -210,6 +210,10 @@
 /* room for the slope and the tilt, without moving the layout */
 .hs-view:has(> .is-fan){padding-block:96px; margin-block:-96px}
 .hs-track.is-fan .hs-card{will-change:transform; transform-origin:50% 60%}
+/* touch: the cards move flat (HScroll.jsx), so no 3D stage and no layer per
+   card; the row itself is the one moving layer */
+.hs-track.is-fan.is-flat{perspective:none}
+.hs-track.is-fan.is-flat .hs-card{will-change:auto}
 .hs.is-pin .hs-foot{display:flex}
 .hs.is-pin .hs-card{min-height:min(clamp(300px,46vh,540px),var(--hs-room,540px))}
 /* a short viewport cannot hold a tall head and a tall card at once */
