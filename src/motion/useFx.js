@@ -23,6 +23,7 @@ import { reveals } from '@/motion/reveals'
 import { SPOT } from '@/motion/selectors'
 import { smoothWheel } from '@/motion/smoothWheel'
 import { toHash } from '@/motion/toHash'
+import { openCover, pageWipe } from '@/motion/cover'
 
 export function useFx() {
   useEffect(() => {
@@ -42,8 +43,8 @@ export function useFx() {
     still.addEventListener('change', set)
     const offs = offs0
 
-    /* the loader (set up in index.html) lifts once the type has landed, and
-       only then does the page start moving */
+    /* the scene wipe (index.html, cover.js) opens once the type has landed,
+       and only then does the page start moving */
     const start = () => {
       // the loader has lifted and the layout has settled: land on the linked
       // section before the smooth scroll takes its starting point
@@ -51,19 +52,18 @@ export function useFx() {
       if (still.matches) return
       offs.push(reveals())
       offs.push(pauseOff())
+      offs.push(pageWipe())
       // eased wheel scrolling is for Mac trackpads and mice; elsewhere (Windows
       // laptops) the browser already smooths the wheel, and taking it over
       // moves every scroll onto the main thread, where a slow frame stutters
       if (fine.matches && !root.classList.contains('lite')) offs.push(smoothWheel())
     }
     if (root.classList.contains('ld')) {
-      const lift = () => {
-        root.classList.add('ld-out')
-        setTimeout(() => { root.classList.remove('ld', 'ld-out'); start() }, 380)
-      }
       Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(),
                     new Promise((r) => setTimeout(r, 1400))])
-        .then(() => setTimeout(lift, 220))
+        // the page's own entrances start as the cover begins to open, so
+        // they are set before anything is uncovered and play into view
+        .then(() => setTimeout(() => { start(); openCover() }, 120))
     } else start()
 
     let raf = 0, ev = null

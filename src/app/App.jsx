@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { lazy } from 'react'
+import { PageBoundary } from '@/app/PageBoundary'
 
 /* Static multi-page build: each URL is a real HTML file, so routing here
    only picks which component hydrates into it. Each page is its own chunk,
@@ -22,5 +23,5 @@ export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   const hit = ROUTES.find(([re]) => re.test(path))
   const View = hit ? hit[1] : Home
-  return <Suspense fallback={null}><View /></Suspense>
+  return <PageBoundary><View /></PageBoundary>
 }
