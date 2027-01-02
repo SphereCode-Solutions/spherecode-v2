@@ -12,7 +12,6 @@
   
 }
 @media (max-width:900px){
-  .hm-hero{min-height:0}
   .wk-head{min-height:0}
   .hs{padding-block:clamp(56px,9vw,90px)}
   .hs-head{margin-bottom:24px}
@@ -21,12 +20,9 @@
   .sw-hero .pm-hero-in,.ec-hero .pm-hero-in{grid-template-columns:minmax(0,1fr)}
   .pm-sec{padding-block:clamp(56px,10vw,96px)}
   .pm-sec > .wrap::before{display:none}
-  /* the cover's actions sit under the copy they belong to, not hard right */
-  .hm-info-cta{justify-content:flex-start}
 }
 @media (max-width:720px){
   .wk-head{padding-top:calc(var(--navh,72px) + 40px)}
-  .hm-hero{padding-top:calc(var(--navh,72px) + 36px)}
   
   .strip{flex-direction:column; align-items:flex-start; gap:14px; padding-right:0}
   .strip-l{max-width:none}
@@ -35,14 +31,8 @@
 @media (max-width:620px){
   /* a phone stacks every pair of actions full width, the main one first,
      so each page's cover ends the same way */
-  .btn-row,.hm-info-cta{flex-direction:column; align-items:stretch}
-  .btn-row .btn,.hm-info-cta .btn{justify-content:center}
-  /* the sphere sits below the bar and to the right, softened, so it stays
-     behind the headline instead of over the nav */
-  .sph,.sph--hero,.sph--side{--X:94%; --Y:calc(var(--navh,105px) + 210px); opacity:.5}
-}
-@media (max-width:460px){
-  .hm-info{grid-template-columns:minmax(0,1fr)}
+  .btn-row{flex-direction:column; align-items:stretch}
+  .btn-row .btn{justify-content:center}
 }
 /* touch screens get no hover lifts, and nothing waits on a hover to show */
 @media (hover:none){

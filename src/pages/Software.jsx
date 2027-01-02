@@ -32,7 +32,6 @@
 
 import { useEffect, useState } from 'react'
 import { BASE, href, bookHref, bookAttrs, shotSet } from '@/lib/links'
-import { Sphere } from '@/components/brand/Sphere'
 import { PlanVsActual, Signals } from '@/components/figures/BuildFigures'
 import { IArrow } from '@/components/icons/Icons'
 import { Page } from '@/components/layout/Page'
@@ -42,6 +41,7 @@ import { Sec } from '@/components/sections/Sec'
 import { SectionNav } from '@/components/sections/SectionNav'
 import { Strip } from '@/components/sections/Strip'
 import { WorkCards } from '@/components/sections/WorkCards'
+import { KindMark } from '@/components/figures/KindMark'
 import HScroll, { HCard, RailHead } from '@/components/sections/rail/HScroll'
 import WORK from '@/data/work.json'
 
@@ -222,17 +222,17 @@ const SHIPPED = [
 
 const BUILD = [
   ['Operations software',
-   'The system a team runs its day on: who did what, what it cost, what is still owed. Built around how the work actually happens, which is usually not how the spreadsheet it replaces pretended it happened.'],
+   'The system a team runs its day on: who did what, what it cost, what is still owed. Built around how the work actually happens, which is usually not how the spreadsheet it replaces pretended it happened.', 'Operations'],
   ['Practice and clinic systems',
-   'Patients, queue, stock and money on one screen, for a front desk with no technical staff behind it.'],
+   'Patients, queue, stock and money on one screen, for a front desk with no technical staff behind it.', 'Clinics'],
   ['Dashboards and reporting',
-   'The few numbers a business steers by, read out of the system that already holds them.'],
+   'The few numbers a business steers by, read out of the system that already holds them.', 'Dashboards'],
   ['AI agents and automations',
-   'An AI agent inside a live chat or an inbox you already have, and the repeated keystrokes between systems taken off a person.'],
+   'An AI agent inside a live chat or an inbox you already have, and the repeated keystrokes between systems taken off a person.', 'AI agents'],
   ['Shopify storefronts',
-   'Built so the people who own them can run them \u2014 change a price, add a product, run a sale \u2014 without coming back to us.'],
+   'Built so the people who own them can run them \u2014 change a price, add a product, run a sale \u2014 without coming back to us.', 'Storefronts'],
   ['Websites',
-   'Sites that load quickly, say the thing, and do not need a developer to correct a phone number.'],
+   'Sites that load quickly, say the thing, and do not need a developer to correct a phone number.', 'Websites'],
 ]
 
 const HOW = [
@@ -302,7 +302,6 @@ export default function Software() {
       <div className="pm sw">
         {/* ------------------------------------------------------- hero */}
         <section className="pm-hero sw-hero" data-cover>
-          <Sphere className="sph--side" plain />
           <div className="wrap pm-hero-in">
             <div className="pm-hero-t">
               <Reveal as="span" className="eyebrow">Software development</Reveal>
@@ -334,7 +333,7 @@ export default function Software() {
             runs sideways. Not numbered — they are concurrent, not a
             sequence — so each card leads with its name, not a counter. */}
         <HScroll
-          id="build" label="Six kinds of software we build"
+          id="build" leave="sink" label="Six kinds of software we build"
           head={
             <RailHead id="build" n="01"
               title={<>Six kinds of thing, <span className="muted">all of them shipped.</span></>}
@@ -345,13 +344,14 @@ export default function Software() {
             </RailHead>
           }
         >
-          {BUILD.map(([t, b]) => (
-            <HCard key={t} className="hs-card--kind">
+          {BUILD.map(([t, b, n], i) => (
+            <HCard key={t} name={n} className="hs-card--kind">
+              <KindMark i={i} />
               <h3 className="hs-card-h">{t}</h3>
               <p className="hs-card-p">{b}</p>
             </HCard>
           ))}
-          <HCard end>
+          <HCard end name="Shipped">
             <p className="hs-end-p">Four of these, opened up and photographed off the software itself.</p>
             <a className="btn btn--acc" href="#shipped">See what we shipped <IArrow /></a>
           </HCard>

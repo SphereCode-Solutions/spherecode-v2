@@ -67,10 +67,10 @@ src/
                         stripped from the build by vite.config.js
   pages/                one component per route
   components/
-    layout/             Page, Clock; header/ (bar, menus); footer/ (deck, arch)
+    layout/             Page, Clock; header/ (bar, menus); footer/ (sign-off, arch)
     sections/           the editorial kit pages are built from (Sec, Ledger,
                         CostTable, Faq, SectionNav, Calc, ...) and rail/HScroll
-    brand/              Emblem, SiteLogo, Sphere, BrandLogos (generated)
+    brand/              Emblem, SiteLogo, Planet, BrandLogos (generated)
     figures/            drawn stand-ins for builds that cannot be screenshotted
     icons/              the inline SVG icon set
     motion/Reveal.jsx   the fade-in wrapper
@@ -109,39 +109,71 @@ stalled observer, a script error or `prefers-reduced-motion` therefore leaves
 content visible rather than stranded. If you add motion, follow the same shape —
 the reverse has broken this page twice.
 
-The horizontal rails (`src/components/sections/rail/HScroll.jsx`, used on the home and software
-pages) follow the same rule. By default a rail is a native swipe scroller with
-snap points. On a desktop with a fine pointer and motion allowed, the section
-pins and vertical scroll moves the row sideways, one pixel for one pixel.
-Keyboard focus scrolls the page so the focused card is on screen.
+The rails (`src/components/sections/rail/HScroll.jsx`, twice on the home page and
+once on the software page) are the same horizon with something to carry. The
+section pins, an arch of light climbs from the bottom edge, and the heading and
+cards pass over it as one row at one constant speed. Do not add a rest or a
+snap per card: it makes scrolling feel stuck. `tone` says which side is night
+(`dusk`, `dawn`), `leave` whether the arch goes on up (`rise`) or back down
+(`sink`). On the home page the first rail ends in the night the second begins
+in. The light is a small canvas (`rail/horizon.js`, which shares the footer's
+colours). It is a function of the scroll position, so it runs the same in
+reverse. By default, and under reduced motion, a rail is a native swipe
+scroller with snap points. Keyboard focus takes the page to the focused card,
+and the names under the horizon jump to theirs.
 
-Covers are lit Averlo's way: one long, slowly drifting beam of light in the
-emblem's indigo, under film grain, with the emblem itself in CSS 3D in front
-of it: the star, the turning torus and two orbits carrying their beads
-(`src/components/brand/Sphere.jsx`). Ecommerce and Software pass `plain` and keep only
-the light, because their covers carry drawings of their own. On the way
-into the footer, Averlo's arch (`src/components/layout/footer/FootArch.jsx`, ported from how their page
-draws it): a small canvas sticky at the top of the footer paints a soft
-bell-shaped arch of lilac and indigo that rises with the scroll, pins, climbs
-off the top and fades to uncover the footer. It trails the scroll slightly,
-so it flows on for a moment after the wheel stops, and runs back down the
-same way. Images (and the drawn figures that stand in for one) reveal with a
-slow diagonal sweep led by a white and lilac blade, settling from a zoom
-and tilt; it follows the scroll both ways, and in a pinned rail the cards
-open one after another once the rail has locked (`src/motion/scrub.js`). In the rails, cards ride a diagonal,
-tilt and turn in depth as they cross the screen, and the row leans with the
-speed of the scroll (`HScroll.jsx`). The footer's `Deck` stacks the real
-work screenshots as cards: the front card lifts off and goes to the back
-every few seconds, the deck leans toward the pointer, and it pauses on hover
-and on its own button.
+The home cover is type on open ground over a ring of tiles
+(`src/components/sections/hero/`): a cylinder in CSS 3D seen from inside,
+which drifts slowly, can be dragged, and has a pause button. What hangs on it
+is listed in `ringTiles.jsx`, and every figure there is already stated
+elsewhere on the site. Its geometry is a few variables at the top of
+`src/styles/12-hero-ring.css`. Work, Pilot, About and Contact carry the
+sphere itself, lit from behind (`src/components/brand/Planet.jsx`); the other
+covers have drawings of their own. The Work page lays each client's panel over
+the last (`sections/ClientStack.jsx`, `position: sticky`). The way
+into the footer (`src/components/layout/footer/FootArch.jsx`) is the same lit edge,
+drawn in CSS as part of the page: nothing is laid over the content and nothing
+trails the scroll. The bead rides the edge and the name rises at the end by
+`animation-timeline: view()`; browsers without it show both in place. The strip
+stands on the colour the page ends in: `--ground`, or white for the pages listed
+in `PAPER` in `Footer.jsx`. Pictures settle from a slight zoom as they come into view
+(`src/motion/scrub.js`). 
 
-The header and footer follow Averlo's patterns, rebuilt in SphereCode's own
-colours. The header is a row of equal glass tiles: Services and Contact
-open stacks of cards, and two live clocks show the Islamabad desk's time and
-the visitor's own. The footer is one screen of night that starts below the
-fixed bar. `useFx()` also runs the loader (set up in `index.html`), smooth
-wheel scrolling, the heading mask reveals, the eyebrow decode, the picture
-wipes. All of it is skipped under reduced motion.
+The bar (`layout/header/`) floats over the page and takes the time of day behind
+it: paper by day, glass by night. Dark ground that scrolls past is marked
+`data-night`; the rails set that attribute themselves as
+their light crosses the bar (`useNight.js`). Mark any new dark section the same
+way. The emblem's bead marks the current page and travels to the link being
+pointed at. Phones get one row and a full-screen sheet (`Sheet.jsx`).
+
+What depends on a screen's height, on touch or on an older browser is in
+`src/styles/16-devices.css`. A rail only pins if a card fits at 86% of its size
+or more (`FITS` in `HScroll.jsx`); otherwise, as on a phone on its side, it is
+the plain swipe row.
+
+The footer is one screen of night under the arch: the page's closing line, the
+index, and the name going down behind the lit edge of the sphere. Both are
+styled in `src/styles/15-frame.css`.
+
+Between pages, and on arrival, the same horizon does the work: night climbs the
+screen behind the lit edge, the emblem waits in it with its bead going round,
+and the next page is what the light uncovers. Its look is inline in
+`index.html`, its timing in `src/motion/cover.js`; the two must agree. After 3
+seconds it opens onto the skeleton rather than hold anyone up. Pages other than
+home are written from `index.html`, so run `npm run build` after changing it to
+see the change on them in development.
+
+`public/videos/` holds each film as `<name>.mp4` (H.264, `moov` atom first, so it
+starts before it has all arrived) with its still, `<name>.jpg`.
+`sections/Clip.jsx` plays them: silent and only while on screen, with Pause and
+Sound buttons, and as a still with a Play button under reduced motion or data
+saving. Nothing but the still loads until then, and the service worker leaves
+them alone. `leads` is on the home page (`sections/Leads.jsx`), `frontier-site` on
+the Work page, in a panel the colour of the film's own navy.
+
+`useFx()` also opens that cover, and runs smooth
+wheel scrolling, the heading mask reveals and the picture
+reveals. All of it is skipped under reduced motion.
 
 Page-wide motion lives in `src/motion/` (`useFx.js` wires it up): the reveals,
 the cursor spotlight on cards, the parallax and the smooth wheel. Every moving rule in the
@@ -159,4 +191,25 @@ emblem; the tokens at the top of `src/styles/01-foundation.css` list them.
 - [ ] Decide what happens to the blog: it is 301'd to the homepage today, which
       throws away whatever search traffic those posts had.
 
-Image licences and attributions: `CREDITS.md`.
+## Image credits
+
+Stock photographs are from Unsplash, under the
+[Unsplash License](https://unsplash.com/license), which allows free commercial
+use without attribution. They are credited anyway, and `/terms/` says they
+are, so keep this list up to date. They show an industry, never people
+presented as our staff, and never another company's branding.
+
+| File in `public/images/` | Subject | Photographer |
+| --- | --- | --- |
+| `ecommerce.jpg` | Cardboard parcels with blue tape | [Rohit Choudhari](https://unsplash.com/photos/a-large-pile-of-brown-cardboard-boxes-with-blue-tape-qO2ztAz5g7A) |
+| `ecommerce-wide.jpg` | Open cardboard boxes | [Luke Heibert](https://unsplash.com/photos/a-lot-of-brown-boxes-that-are-open-gthSas4oYC0) |
+| `property.jpg` | Apartment building at dusk | [Tobias Wilden](https://unsplash.com/photos/apartment-building-reflecting-pink-sky-4453DIQWtsQ) |
+| `property-wide.jpg` | Key in a door | [Dima Solomin](https://unsplash.com/photos/a-close-up-of-a-key-on-a-door-LkoDqb5E3zg) |
+
+`ring/*.jpg` are 520 x 720 crops of these, of `property-night@2x.jpg` and of the
+`shot-*` screenshots. `og.png` is rendered from `scripts/og.html`, and
+`favicon-256.png` is the SphereCode mark. The typeface is Inter Tight (SIL Open
+Font License 1.1, via Google Fonts).
+
+Photographs of the team and the office have to be real ones: stock people would
+undo the point of showing them.

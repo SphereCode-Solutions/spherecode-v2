@@ -1,8 +1,7 @@
 /* ---------- client strip ---------- */
 .strip{border-block:1px solid var(--line); padding-block:30px}
 
-.strip-l{font-family:var(--f-mono); font-size:11px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--faint); max-width:16ch; line-height:1.6}
+.strip-l{font-family:var(--f-mono); font-size:12.5px; color:var(--faint); max-width:16ch; line-height:1.6}
 .strip-n{position:relative; font-family:var(--f-display); font-weight:700;
   font-size:clamp(17px,2vw,22px); letter-spacing:-.02em; color:var(--ink); text-decoration:none;
   opacity:.72; transition:opacity .22s ease}

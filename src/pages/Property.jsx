@@ -339,7 +339,7 @@ export default function Property() {
     <Page current="property" accent="property" overlay>
       <div className="pm">
         {/* ------------------------------------------------------ hero */}
-        <section className="pm-hero" data-cover>
+        <section className="pm-hero pm-hero--night" data-cover data-night>
           {/* THE COVER PHOTO. public/images/property-night.jpg is the 1600px
               file and property-night@2x.jpg the 2880px one — swap them as a
               pair, the srcset below names both. Source: Pexels photo
@@ -503,7 +503,7 @@ export default function Property() {
         </Sec>
 
         {/* ------------------------------------------------ 07 journey */}
-        <Sec
+        <Sec full={<ConvoTabs convos={CONVOS} label="Example conversations" idp="rj" />}
           id="journey" n="07"
           title={<>From first inquiry <span className="muted">to move-out.</span></>}
           notes={[['07.A',
@@ -514,16 +514,10 @@ export default function Property() {
             The same team takes the 9pm leasing question, the Saturday work order and the 2am
             escalation, which is why the second call never starts from nothing.
           </Reveal>
-          <ConvoTabs convos={CONVOS} label="Example conversations" idp="rj" />
         </Sec>
 
         {/* ----------------------------------------------- 07 how it works */}
-        <Sec
-          id="how" n="08"
-          title={<>How your support team starts. <span className="muted">Three steps.</span></>}
-          notes={[['08.A',
-            'You keep the scripts and the escalation matrix whether or not you carry on after the pilot week.']]}
-        >
+        <Sec full={
           <ol className="pm-steps">
             {STEPS.map(([t, b], i) => (
               <Reveal as="li" className="pm-step" key={t} delay={i * 90}>
@@ -532,6 +526,12 @@ export default function Property() {
               </Reveal>
             ))}
           </ol>
+          }
+          id="how" n="08"
+          title={<>How your support team starts. <span className="muted">Three steps.</span></>}
+          notes={[['08.A',
+            'You keep the scripts and the escalation matrix whether or not you carry on after the pilot week.']]}
+        >
         </Sec>
 
         {/* --------------------------------------------------- 08 AI */}
@@ -570,8 +570,7 @@ export default function Property() {
         </Sec>
 
         {/* -------------------------------------------------- 11 faq */}
-        <Sec id="faq" n="11" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
-          <Faq items={FAQ} idBase="pmfaq" />
+        <Sec full={<Faq items={FAQ} idBase="pmfaq" />} id="faq" n="11" title={<>Questions <span className="muted">we get asked first.</span></>} wide>
         </Sec>
 
         {/* ------------------------------------------------- client strip */}

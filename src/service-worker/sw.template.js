@@ -12,6 +12,7 @@
                copy can never be stale
      the rest  images, fonts: served from the cache at once and refreshed
                in the background (stale while revalidate)
+     video     never touched: streamed from the network
 
    Each build has its own cache; the old one is deleted when the new worker
    takes over, so a deploy never leaves a visitor on old code. */
@@ -88,6 +89,9 @@ self.addEventListener('fetch', (e) => {
   const req = e.request
   if (req.method !== 'GET') return
   const url = new URL(req.url)
+  // video is asked for in byte ranges, and a partial answer cannot be cached:
+  // it goes straight to the network
+  if (req.headers.has('range') || /\.mp4$/.test(url.pathname)) return
   if (req.mode === 'navigate') { e.respondWith(page(req)); return }
   if (url.origin === self.location.origin) {
     if (url.pathname.endsWith('/sw.js')) return

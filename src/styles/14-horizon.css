@@ -1,0 +1,203 @@
+/* =========================================================================
+   THE HORIZON
+   -------------------------------------------------------------------------
+   One idea across the site: the edge of a sphere, lit, with the day on one
+   side of it and the night on the other. The footer's arch is that edge.
+   Here the rails ride over it, and the inside covers have it rising.
+   ========================================================================= */
+
+/* ---------- the rail (sections/rail/HScroll.jsx) ---------- */
+.hs{border-top:0; background:#fff}
+.hs .hs-card{background:#fff; color:var(--ink); border:0; border-radius:20px;
+  box-shadow:0 0 0 1px rgba(40,30,120,.08), 0 30px 60px -30px rgba(20,14,80,.45)}
+.hs .hs-card::before,.hs .hs-card::after{content:none}
+.hs .hs-card--end{background:#fff; border:0; box-shadow:0 0 0 1px rgba(40,30,120,.08), 0 30px 60px -30px rgba(20,14,80,.45) !important}
+/* the closing card carries the sphere itself */
+.hs .hs-card--end{position:relative; overflow:hidden}
+.hs .hs-card--end::before{content:""; display:block; position:absolute; inset:auto; left:22%; top:-34%; width:130%; height:auto; aspect-ratio:1; padding:0; border-radius:50%; opacity:1 !important; -webkit-mask:none; mask:none;
+  background:radial-gradient(circle at 74% 16%,#0B0A1F 34%,#1C145C 52%,#3426AA 64%,#5B46E8 77%,#A79CF6 92%,#E2DEFA 106%)}
+.hs .hs-tag,.hs .hs-facts dt{color:var(--faint)}
+.hs .hs-facts > div{border-top-color:var(--line)}
+.hs .hs-card--kind{justify-content:space-between}
+.hs .hs-card--kind .hs-card-h{margin-top:auto}
+.kind{display:block; width:100%; height:auto; margin:4px 0 10px; fill:none; stroke:#8F86E8; stroke-width:1.5}
+.kind .is-fill{fill:var(--signal); stroke:none}
+.kind .is-bold{stroke:var(--signal); stroke-width:5; stroke-linecap:round}
+
+.hs.is-pin{padding-block:0; scroll-margin-top:0}
+.hs--dawn.is-pin{background:var(--band)}
+.hs.is-pin .hs-stick{position:sticky; top:0; height:var(--hs-vh,100vh); overflow:hidden; isolation:isolate}
+.hs.is-pin .hs-sky{display:block; position:absolute; inset:0; z-index:-1; width:100%; height:100%}
+.hs.is-pin .hs-head{position:absolute; inset:0; margin:auto; height:fit-content; translate:0 -6%; will-change:transform,opacity}
+.hs.is-pin .hs-h{font-size:clamp(40px,6.4vw,112px); letter-spacing:-.05em}
+.hs.is-pin .hs-view{position:absolute; inset:0; overflow:visible; pointer-events:none}
+.hs.is-pin .hs-track{display:block; position:static; width:auto; padding:0}
+.hs.is-pin .hs-card{position:absolute; left:50%; top:0; min-height:var(--hs-ch,0); will-change:transform; pointer-events:auto}
+/* while the row is travelling, nothing in it moves on its own account: a card
+   sliding under a resting pointer must not lift, nor its picture zoom */
+.hs.is-pin .hs-card,.hs.is-pin .hs-card:hover{translate:none; transition:none}
+.hs.is-pin .hs-face img,.hs.is-pin .hs-card:hover .hs-face img{transform:none; scale:none; transition:none}
+.hs--dawn.is-pin .hs-head{color:#fff}
+.hs--dawn.is-pin :is(.hs-p,.hs-note){color:rgba(245,244,251,.74)}
+.hs--dawn.is-pin .pm-note-l{color:#fff}
+html .hs--dawn.is-pin .hs-h .muted{color:#A9A6BC}
+
+/* the names of the cards, standing on the far side of the horizon */
+.hs.is-pin .hs-foot{position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center;
+  gap:4px; padding:10px var(--gut) 20px; color:#fff}
+.hs--dawn.is-pin .hs-foot{color:var(--ink)}
+.hs-foot button{font:inherit; font-size:14.5px; letter-spacing:-.012em; color:inherit; background:none; border:0; cursor:pointer;
+  padding:9px 13px; border-radius:8px; opacity:.72; transition:opacity .25s ease, background-color .25s ease}
+.hs-foot button:hover{opacity:1}
+.hs-foot button[data-on]{opacity:1; background:rgba(255,255,255,.16)}
+.hs--dawn .hs-foot button[data-on]{background:rgba(18,19,20,.08)}
+.hs--dusk .hs-foot button:focus-visible{outline-color:#fff}
+@media (max-width:760px){
+  .hs.is-pin .hs-foot{gap:0; padding-bottom:12px}
+  .hs-foot button{width:36px; height:36px; padding:0; display:grid; place-items:center; background:none !important}
+  .hs-foot button span{width:8px; height:8px; border-radius:4px; background:currentColor; color:transparent; font-size:0; transition:width .3s var(--out)}
+  .hs--dusk .hs-foot button span{background:#fff} .hs--dawn .hs-foot button span{background:var(--ink)}
+  .hs-foot button[data-on] span{width:22px}
+}
+
+/* ---------- the planet (brand/Planet.jsx) ---------- */
+.wk-head{min-height:min(92svh,900px); align-content:center}
+.planet{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  --S:max(66vw,92svh); --lx:30%; --ly:22%}
+.planet--1{--lx:50%; --ly:14%}
+.planet--2{--lx:18%; --ly:44%}
+.planet--3{--lx:24%; --ly:70%}
+.planet-in{position:absolute; width:var(--S); aspect-ratio:1; left:57%; top:34%}
+.planet-in i{position:absolute; border-radius:50%}
+.planet-glow{inset:-13%; background:radial-gradient(closest-side,rgba(91,70,232,.6) 74%,rgba(167,156,246,.4) 84%,rgba(226,222,250,.35) 92%,transparent)}
+.planet-body{inset:0; background:radial-gradient(circle at calc(100% - var(--lx)) calc(100% - var(--ly)),
+  #0B0A1F 42%,#1C145C 58%,#3426AA 70%,#5B46E8 82%,#A79CF6 95%,#E2DEFA 108%)}
+.planet-orbit{position:absolute; inset:-9%; border-radius:50%; border:1px solid rgba(91,70,232,.34); rotate:-50deg}
+.planet-orbit i{left:50%; top:-7px; width:14px; height:14px; margin-left:-7px; background:var(--signal)}
+.fx .planet-orbit{animation:planetOrbit 90s linear infinite}
+@keyframes planetOrbit{to{transform:rotate(360deg)}}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .planet-in{animation:planetRise linear both; animation-timeline:scroll(root); animation-range:0 100vh}
+  }
+}
+@keyframes planetRise{to{transform:translate3d(-7%,-22%,0) scale(1.06)}}
+@media (max-width:900px){
+  .wk-head{min-height:0; align-content:start; padding-bottom:min(78vw,56svh)}
+  .planet{--S:150vw}
+  .planet-in{left:-4vw; top:auto; bottom:calc(-150vw + min(60vw,42svh))}
+  @keyframes planetRise{to{transform:translate3d(0,-8%,0)}}
+}
+
+/* ---------- the client stack (/work/) ---------- */
+.wk-body{background:#fff}
+.cst{list-style:none; margin:0; padding:clamp(40px,6vw,96px) 0; display:grid; gap:clamp(16px,2vw,28px)}
+.cst-in{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(24px,4vw,72px);
+  padding:clamp(22px,3.4vw,56px); border-radius:28px; background:var(--cb); color:var(--ci); overflow:hidden}
+.cst-c--surkhab{--cb:#CFC9F3; --ci:var(--ink); --cl:rgba(18,19,20,.16)}
+.cst-c--frontier{--cb:#09142F; --ci:#fff; --cl:rgba(255,255,255,.26)}
+.cst-c--fahhm{--cb:var(--signal); --ci:#fff; --cl:rgba(255,255,255,.26)}
+.cst-t{display:flex; flex-direction:column; align-items:flex-start; min-width:0}
+.cst-tag{font-size:15px; letter-spacing:-.01em}
+.cst-name{margin-top:10px; font-size:clamp(44px,6vw,104px); font-weight:500; letter-spacing:-.055em; line-height:.92}
+.cst-line{margin-top:clamp(12px,1.4vw,20px); max-width:42ch; font-size:clamp(16px,1.25vw,19px); line-height:1.45; letter-spacing:-.012em}
+.cst-facts{width:100%; margin:auto 0 0; padding-top:clamp(22px,2.6vw,40px)}
+.cst-facts > div{display:grid; grid-template-columns:clamp(90px,8vw,130px) minmax(0,1fr); gap:14px; padding:9px 0;
+  border-top:1px solid var(--cl); font-size:15.5px; line-height:1.4; letter-spacing:-.01em}
+.cst-facts dt{opacity:.82}
+.cst-facts dd{margin:0}
+.cst-a{display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-weight:500; letter-spacing:-.015em;
+  text-underline-offset:5px; text-decoration-thickness:1px}
+.cst-c :focus-visible{outline-color:currentColor}
+/* the picture runs off the panel's right and bottom edges */
+.cst-art{position:relative; min-height:clamp(260px,34vw,520px); margin:0 calc(-1 * clamp(22px,3.4vw,56px)) calc(-1 * clamp(22px,3.4vw,56px)) 0}
+.cst-art img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:0 0; border-radius:16px 0 0 0}
+@media (min-width:900px) and (min-height:720px){
+  .cst-c{position:sticky; top:calc(var(--navh,72px) + 14px + var(--i) * 12px)}
+  .cst-in{min-height:min(calc(100svh - var(--navh,72px) - 64px),760px)}
+  @supports (animation-timeline:view()){
+    @media (prefers-reduced-motion:no-preference){
+      /* covered by the next, a panel drops back a little */
+      .cst-c:not(:last-child) .cst-in{transform-origin:50% 0; animation:cstBack linear both; animation-timeline:view(); animation-range:exit-crossing -10% exit-crossing 60%}
+    }
+  }
+}
+@keyframes cstBack{to{transform:scale(.94)}}
+@media (max-width:899px){
+  .cst-in{grid-template-columns:minmax(0,1fr)}
+  .cst-art{min-height:56vw; margin-left:0}
+  .cst-facts{margin-top:0}
+}
+
+/* ---------- lists ----------
+   Title on one side, what it means on the other, across the whole measure.
+   The row at the middle of the screen is lit. */
+.ec-layers{border-top:0}
+.ec-layer{padding-block:clamp(20px,2.3vw,34px); border-top:1px solid var(--line); border-bottom:0; align-items:baseline}
+.ec-layer h3,.ec-layer h4{font-size:clamp(21px,2.1vw,34px); font-weight:500; letter-spacing:-.035em; line-height:1.12; text-wrap:balance}
+.ec-layer p{margin-top:8px; max-width:52ch; font-size:clamp(15.5px,1.2vw,18px); line-height:1.55; letter-spacing:-.01em}
+.ec-layer-n,.ec-layers.is-marked .ec-layer-n{font-size:15px; letter-spacing:-.01em}
+@media (min-width:900px){
+  .ec-layer > div{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,72px); align-items:baseline}
+  .ec-layer p{margin-top:0}
+  .ec-layers.is-steps .ec-layer{grid-template-columns:clamp(60px,8vw,128px) minmax(0,1fr)}
+  .ec-layers.is-marked .ec-layer{grid-template-columns:clamp(120px,14vw,220px) minmax(0,1fr)}
+  .fx .ec-layer :is(h3,h4){color:var(--quiet); transition:color .35s ease, translate .5s var(--out)}
+  .fx .ec-layer.is-lit :is(h3,h4){color:var(--ink); translate:10px 0}
+}
+
+/* ---------- the closing call ----------
+   Centred, so the footer's arch comes up to a point right under it. */
+.pm-cta{text-align:center; padding-block:clamp(88px,12vw,190px) clamp(60px,7vw,110px)}
+.pm-cta > .wrap{display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; gap:0}
+.pm-cta :is(.d1,.pm-cta-h){max-width:13ch; font-size:clamp(46px,7.6vw,132px); letter-spacing:-.052em; line-height:.94}
+.pm-cta :is(.lede,.pm-cta-p){margin-top:clamp(18px,2.2vw,32px); max-width:52ch; text-wrap:balance; color:var(--dim)}
+.pm-cta .btn-row{grid-column:1; justify-content:center; margin-top:clamp(22px,2.6vw,36px)}
+.pm-cta .pm-fine{margin-top:18px; color:var(--dim)}
+@media (max-width:620px){ .pm-cta .btn-row{justify-self:stretch} }
+
+/* ---------- films (sections/Clip.jsx) ---------- */
+.clip{display:grid; gap:10px; min-width:0}
+.clip video{display:block; width:100%; height:auto; background:#000}
+.clip-c{display:flex; gap:4px; margin-left:-10px}
+.clip-c button{min-height:40px; padding:0 10px; border:0; border-radius:8px; background:none; cursor:pointer;
+  font:inherit; font-size:14.5px; letter-spacing:-.012em; color:inherit; opacity:.8; transition:opacity .2s ease, background-color .2s ease}
+.clip-c button:hover{opacity:1; background:rgba(255,255,255,.1)}
+@media (pointer:coarse){ .clip-c button{min-height:44px} }
+
+/* on the work page the film stands on its own navy: no frame, no edges */
+.cst-art .clip{position:absolute; inset:0 clamp(22px,3.4vw,56px) clamp(8px,1vw,16px) 0; grid-template-rows:minmax(0,1fr) auto; justify-items:center}
+.cst-art .clip video{width:100%; height:100%; object-fit:contain; background:none;
+  -webkit-mask:linear-gradient(transparent,#000 3%,#000 97%,transparent); mask:linear-gradient(transparent,#000 3%,#000 97%,transparent)}
+.cst-art .clip-c{margin:0}
+@media (max-width:899px){
+  .cst-c--frontier .cst-art{min-height:0; margin:0}
+  .cst-art .clip{position:static}
+  .cst-art .clip video{max-width:480px; height:auto; margin-inline:auto}
+}
+
+/* ---------- calls brought to you (sections/Leads.jsx) ---------- */
+.lds{padding-block:clamp(28px,4vw,64px); scroll-margin-top:calc(var(--navh,66px) - 12px)}
+.lds-in{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(28px,5vw,96px);
+  padding:clamp(22px,3.4vw,56px); border-radius:28px; background:var(--band); color:var(--band-ink)}
+.lds-t{display:flex; flex-direction:column; align-items:flex-start; min-width:0}
+html .lds-h{max-width:12ch; margin:0; color:#fff; font-size:clamp(38px,5vw,84px); letter-spacing:-.05em; line-height:.96}
+html .lds-h .muted{color:#A9A6BC}
+.lds-p{margin-top:clamp(16px,1.8vw,26px); max-width:44ch; font-size:clamp(16px,1.25vw,19px); line-height:1.5; letter-spacing:-.012em; color:rgba(245,244,251,.8)}
+.lds-l{width:100%; margin:auto 0 0; padding-top:clamp(28px,3.4vw,56px)}
+.lds-l > div{display:grid; grid-template-columns:clamp(150px,13vw,210px) minmax(0,1fr); gap:16px; padding:12px 0; border-top:1px solid var(--band-line);
+  font-size:16px; line-height:1.45; letter-spacing:-.01em}
+.lds-l dt{font-weight:500}
+.lds-l dd{margin:0; color:rgba(245,244,251,.76)}
+.btn.lds-b{--bi:var(--ink); --bb:#fff; --bh:#E9E6FB; margin-top:clamp(20px,2vw,32px)}
+.lds-v{position:relative; align-self:center; width:100%; max-width:min(560px,calc((100svh - var(--navh,72px) - 150px) * .75)); min-width:min(100%,300px); justify-self:end}
+.lds-v video{border-radius:18px; box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.lds-n{position:absolute; right:0; bottom:0; display:flex; align-items:center; height:40px; font-size:13.5px; color:rgba(245,244,251,.66)}
+.lds-in :focus-visible{outline-color:var(--haze)}
+@media (max-width:899px){
+  .lds-in{grid-template-columns:minmax(0,1fr); border-radius:24px}
+  .lds-l > div{grid-template-columns:minmax(0,1fr); gap:2px}
+  .lds-v{max-width:480px; justify-self:center}
+}
+@media (max-width:480px){ .lds .lds-n{position:static; height:auto; margin-top:2px} }
+@media (pointer:coarse){ .lds-n{height:44px} }

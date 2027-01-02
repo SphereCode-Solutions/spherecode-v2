@@ -18,7 +18,6 @@
 import { useEffect, useState } from 'react'
 import { fmt, money } from '@/lib/format'
 import { bookHref, bookAttrs, href } from '@/lib/links'
-import { Sphere } from '@/components/brand/Sphere'
 import { IArrow } from '@/components/icons/Icons'
 import { Page } from '@/components/layout/Page'
 import { Reveal } from '@/components/motion/Reveal'
@@ -407,7 +406,6 @@ export default function Ecommerce() {
       <div className="pm ec">
         {/* ------------------------------------------------------- hero */}
         <section className="pm-hero ec-hero" data-cover>
-          <Sphere className="sph--side" plain />
           <div className="wrap pm-hero-in">
             <div className="pm-hero-t">
               <Reveal as="span" className="eyebrow">Customer support for ecommerce brands</Reveal>
@@ -491,7 +489,7 @@ export default function Ecommerce() {
         </Sec>
 
         {/* ------------------------------------------------- 04 convos */}
-        <Sec
+        <Sec full={<ConvoTabs convos={CONVOS.ecommerce} label="Example customer conversations" idp="ec" />}
           id="convos" n="04"
           title={<>The same desk takes the 11pm question <span className="muted">and the Sunday complaint.</span></>}
           notes={[['04.A',
@@ -502,7 +500,6 @@ export default function Ecommerce() {
             Five of them, taken across one week, and deliberately the ordinary ones. Every one
             arrived outside your hours, and none was still waiting when you opened.
           </Reveal>
-          <ConvoTabs convos={CONVOS.ecommerce} label="Example customer conversations" idp="ec" />
         </Sec>
 
         {/* -------------------------------------------------- 05 worth */}

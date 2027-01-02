@@ -23,7 +23,7 @@ import { reveals } from '@/motion/reveals'
 import { SPOT } from '@/motion/selectors'
 import { smoothWheel } from '@/motion/smoothWheel'
 import { toHash } from '@/motion/toHash'
-import { HOLD_MS, openCover, pageWipe } from '@/motion/cover'
+import { holdMs, openCover, pageWipe } from '@/motion/cover'
 
 export function useFx() {
   useEffect(() => {
@@ -43,7 +43,7 @@ export function useFx() {
     still.addEventListener('change', set)
     const offs = offs0
 
-    /* the scene wipe (index.html, cover.js) opens once the type has landed,
+    /* the page transition (index.html, cover.js) opens once the page has drawn,
        and only then does the page start moving */
     const start = () => {
       // the loader has lifted and the layout has settled: land on the linked
@@ -61,8 +61,8 @@ export function useFx() {
     if (root.classList.contains('ld')) {
       // open as soon as the page has painted once; the page's own entrances
       // start with it, so they are set before anything is uncovered
-      // (held a moment after arrival, so the logo reads rather than flickers)
-      const wait = Math.max(0, HOLD_MS - performance.now())
+      // (held a moment after arrival, so the emblem reads rather than flickers)
+      const wait = Math.max(0, holdMs() - performance.now())
       requestAnimationFrame(() => setTimeout(() => { start(); openCover() }, wait))
     } else start()
 

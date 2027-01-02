@@ -19,7 +19,7 @@
    halves and the lede links to /software/ rather than pretending otherwise. */
 import { OFFICES } from '@/config/site'
 import { href, bookHref, bookAttrs } from '@/lib/links'
-import { Sphere } from '@/components/brand/Sphere'
+import { Planet } from '@/components/brand/Planet'
 import { IArrow } from '@/components/icons/Icons'
 import { Page } from '@/components/layout/Page'
 import { Reveal } from '@/components/motion/Reveal'
@@ -78,7 +78,7 @@ export default function About() {
     <Page current="about" overlay>
       <div className="pm">
         <section className="wk-head" data-cover>
-          <Sphere className="sph--side" />
+          <Planet phase={2} />
           <div className="wrap">
             <Reveal as="span" className="eyebrow">About</Reveal>
             <Reveal as="h1" className="d1 wk-h1" delay={60}>

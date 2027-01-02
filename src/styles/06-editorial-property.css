@@ -35,13 +35,13 @@
 /* ---------- side notes ---------- */
 .pm-notes{display:grid; gap:26px; align-content:start; padding-top:.5em}
 .pm-note{border-top:1px solid var(--ink); padding-top:12px}
-.pm-note-l{display:block; font-size:10.5px; letter-spacing:.14em; color:var(--faint); margin-bottom:9px}
+.pm-note-l{display:block; font-size:12.5px; color:var(--faint); margin-bottom:9px}
 .pm-note p{font-size:13.5px; line-height:1.62; color:var(--dim)}
 /* a side note that leads with a figure rather than a sentence */
 .pm-note-fig{display:block; margin-bottom:7px;
   font-family:var(--f-display); font-weight:500; line-height:.9;
   font-size:clamp(34px,3.2vw,46px); letter-spacing:-.03em; color:rgb(var(--acc-rgb))}
-.pm-note-s{margin-top:8px; font-size:10.5px; letter-spacing:.06em; color:var(--faint)}
+.pm-note-s{margin-top:8px; font-size:12.5px; color:var(--faint)}
 .pm-note-s a{color:var(--acc-deep); text-decoration:underline; text-underline-offset:2px}
 
 /* ---------- hero ----------
@@ -74,9 +74,6 @@
     linear-gradient(100deg, rgba(11,10,31,.86) 0%, rgba(11,10,31,.73) 40%,
                             rgba(11,10,31,.42) 76%, rgba(11,10,31,.28) 100%),
     linear-gradient(to top, rgba(11,10,31,.70) 0%, rgba(11,10,31,0) 44%)}
-
-/* the home cover has no photograph to hold back: the scrim would only dim its light and emblem */
-.hm-hero::after{content:none}
 
 .pm-hero-in{position:relative; display:grid}
 .pm-hero-t{max-width:min(100%,780px)}
@@ -124,7 +121,7 @@
    thing being sold against. The current hour is marked in ink. */
 .pm-dial{margin-top:clamp(34px,4vw,56px)}
 .pm-dial-cap{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;
-  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
+  font-size:12.5px; color:var(--faint)}
 .pm-dial-key{display:inline-flex; align-items:center; gap:7px}
 .pm-dial-key .k{width:11px; height:11px; border-radius:2px; flex:none}
 .pm-dial-key .k--open{border:1px solid var(--line); background:var(--bg)}
@@ -135,7 +132,7 @@
 .pm-hr--open{background:var(--bg); border:1px solid var(--line)}
 .pm-hr--now{outline:2px solid var(--ink); outline-offset:2px}
 .pm-dial-axis{display:flex; justify-content:space-between; margin-top:9px;
-  font-size:10px; letter-spacing:.12em; color:var(--faint)}
+  font-size:12.5px; color:var(--faint)}
 .pm-dial-read{margin-top:16px; font-size:clamp(15px,1.3vw,17.5px); line-height:1.6;
   color:var(--ink); max-width:52ch}
 
@@ -149,7 +146,7 @@
   justify-content:space-between; margin-bottom:clamp(26px,3vw,44px)}
 .pm-figure-t{font-family:var(--f-display); font-weight:500;
   font-size:clamp(21px,2.3vw,32px); line-height:1.12; letter-spacing:-.015em; max-width:26ch}
-.pm-figure-k{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+.pm-figure-k{font-size:12.5px; color:var(--faint)}
 
 .wf-row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(20px,3vw,44px)}
 .wf{display:flex; flex-direction:column; gap:clamp(14px,1.6vw,20px)}
@@ -169,7 +166,7 @@
 .pm-figure.in .wf-grid span.on{background:rgb(var(--acc-rgb));
   transition:background .34s ease; transition-delay:calc(var(--i) * 7ms)}
 
-.wf-src{margin-top:auto; padding-top:2px; font-size:11px; line-height:1.5; color:var(--faint)}
+.wf-src{margin-top:auto; padding-top:2px; font-size:12.5px; line-height:1.5; color:var(--faint)}
 .wf-src a{color:var(--dim); text-decoration:underline; text-underline-offset:2px;
   text-decoration-color:var(--line)}
 .wf-src a:hover{color:var(--acc-deep); text-decoration-color:currentColor}
@@ -201,7 +198,7 @@
 .pm-led{display:grid; grid-template-columns:clamp(42px,4.4vw,62px) minmax(0,1fr);
   gap:clamp(12px,1.6vw,24px); align-items:baseline;
   padding-block:clamp(17px,2vw,24px); border-bottom:1px solid var(--line)}
-.pm-led-n{font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--acc-deep);
+.pm-led-n{font-size:12.5px; font-weight:500; color:var(--acc-deep);
   font-feature-settings:"lnum"}
 .pm-led-t h3{font-size:clamp(17px,1.5vw,21px); font-weight:600; letter-spacing:-.018em;
   color:var(--ink); line-height:1.3}
@@ -218,7 +215,7 @@
    legible — and the two answers get the page's serif figures, because they
    are the only numbers here anyone will remember. */
 .pm-calc{min-width:0}
-.calc-reset{font:inherit; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+.calc-reset{font:inherit; font-size:12.5px;
   color:var(--faint); background:none; border:0; padding:4px 0; cursor:pointer;
   text-decoration:underline; text-underline-offset:4px;
   text-decoration-color:var(--line); transition:color .2s, text-decoration-color .2s}
@@ -228,8 +225,7 @@
   gap:clamp(26px,3.4vw,56px); align-items:start}
 .calc-in{display:grid; gap:clamp(20px,2.4vw,30px); min-width:0}
 .calc-f{min-width:0}
-.calc-l{display:block; font-size:10.5px; font-weight:500; letter-spacing:.15em;
-  text-transform:uppercase; color:var(--faint); margin-bottom:11px}
+.calc-l{display:block; font-size:12.5px; font-weight:500; color:var(--faint); margin-bottom:11px}
 .calc-ctl{display:flex; align-items:center; gap:clamp(12px,1.4vw,18px)}
 
 .calc-slide{flex:1 1 auto; min-width:0; height:22px; margin:0;
@@ -309,7 +305,7 @@
 .pm-stat{display:inline-flex; align-items:baseline; gap:11px; min-width:0}
 .pm-fig{font-family:var(--f-display); font-weight:500; line-height:1;
   font-size:clamp(28px,2.9vw,40px); letter-spacing:-.025em; color:var(--acc-deep)}
-.pm-stat-l{font-size:10.5px; letter-spacing:.15em; text-transform:uppercase;
+.pm-stat-l{font-size:12.5px;
   color:var(--faint)}
 
 .pm-cards{margin-top:clamp(22px,2.8vw,38px); display:grid;
@@ -340,12 +336,12 @@
     var(--band);
   overflow:hidden}
 .pm-panel-top{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
-  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:rgba(245,244,251,.6);
+  font-size:12.5px; color:rgba(245,244,251,.6);
   margin-bottom:clamp(12px,1.6vw,20px)}
 .pm-chat{background:#fff; border-radius:var(--r-md); padding:clamp(18px,2.2vw,28px);
   box-shadow:var(--shadow-lg)}
 .pm-chat:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
-.pm-chat-who{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint);
+.pm-chat-who{font-size:12.5px; color:var(--faint);
   padding-bottom:14px; border-bottom:1px solid var(--line)}
 .pm-msgs{list-style:none; display:grid; gap:14px; padding-block:18px}
 .pm-msg{display:flex; flex-direction:column; gap:5px; max-width:min(82%,520px)}
@@ -354,7 +350,7 @@
 .pm-msg--them .pm-bub{background:var(--soft); color:var(--ink); border-bottom-left-radius:5px}
 /* white on the brand indigo reads 6.9:1 */
 .pm-msg--us .pm-bub{background:var(--signal); color:#fff; border-bottom-right-radius:5px}
-.pm-time{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint)}
+.pm-time{font-size:12.5px; color:var(--faint)}
 .pm-did{padding-top:15px; border-top:1px solid var(--line); font-size:13px; line-height:1.6;
   color:var(--dim)}
 .pm-did b{color:var(--ink); font-weight:500}
@@ -385,7 +381,7 @@
    word floating with no edge at all. Non-text contrast wants 3:1. */
 .pm-cta .btn--ghost{border-color:rgba(18,19,20,.3)}
 .pm-cta .btn--ghost:hover{border-color:var(--ink)}
-.pm-fine{margin-top:22px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+.pm-fine{margin-top:22px; font-size:12.5px;
   color:var(--faint)}
 
 
