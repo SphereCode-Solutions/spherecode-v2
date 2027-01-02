@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Reveal } from '@/components/motion/Reveal'
 
 /* ============================================================== the ledger ===
@@ -11,11 +12,20 @@ import { Reveal } from '@/components/motion/Reveal'
    navigation land where a reader expects. */
 export function Ledger({ items, steps = false, plain = false, marked = false, hl: H = 'h3' }) {
   const Tag = plain ? 'ul' : 'ol'
+  const list = useRef(null)
+  /* the row crossing the middle of the screen is lit (html.fx only: without
+     motion every row simply reads at full strength) */
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-lit', e.isIntersecting)),
+      { rootMargin: '-46% 0px -46% 0px' })
+    ;[...list.current.children].forEach((li) => io.observe(li))
+    return () => io.disconnect()
+  }, [])
   /* `marked`: the rows carry their own marker in the first column rather than
      a running number — "Day one", "Days two to four". A sequence whose steps
      are already named should say the name, not count them again. */
   return (
-    <Tag className={'ec-layers' + (steps ? ' is-steps' : '') + (plain ? ' is-plain' : '')
+    <Tag ref={list} className={'ec-layers' + (steps ? ' is-steps' : '') + (plain ? ' is-plain' : '')
       + (marked ? ' is-marked' : '')}>
       {items.map((row, i) => {
         const [mark, t, b] = marked ? row : [null, row[0], row[1]]

@@ -1,7 +1,7 @@
 import { sstep } from '@/lib/math'
 
 /* The scroll reveals. Elements are opted in (given their hidden state) only
-   here, once JS runs and motion is wanted. Headings and the deck play once;
+   here, once JS runs and motion is wanted. Headings play once;
    images are scrubbed by the scroll (see scrub()), so they close again when
    you scroll back up past them. */
 /* Each image's reveal follows its place on screen: closed while its top
@@ -15,25 +15,9 @@ export function scrub(els) {
      as off screen, so a closed image would never be seen to open */
   const BOX = 'figure, .sw-shot, .hs-face, .wkr, .ab-photo, .pm-cover'
   const items = els.map((el) => {
-    /* the blade: a band of indigo to lilac that leads the edge across the
-       picture. It is laid exactly over the image (same box, same zoom and
-       tilt), so it stays on the edge whatever the frame looks like. */
-    const blade = document.createElement('i')
-    blade.className = 'rv-blade'
-    blade.setAttribute('aria-hidden', 'true')
     const host = el.parentElement
-    if (host && getComputedStyle(host).position === 'static') host.style.position = 'relative'
-    el.after(blade)
-    return { el, blade, box: el.closest(BOX) || host || el, rail: el.closest('.hs'), cur: 0, want: 0 }
+    return { el, box: el.closest(BOX) || host || el, rail: el.closest('.hs'), cur: 0, want: 0 }
   })
-  const place = (it) => {
-    const b = it.blade.style
-    b.left = it.el.offsetLeft + 'px'; b.top = it.el.offsetTop + 'px'
-    b.width = it.el.offsetWidth + 'px'; b.height = it.el.offsetHeight + 'px'
-  }
-  items.forEach(place)
-  const sizes = new ResizeObserver(() => items.forEach(place))
-  items.forEach((it) => sizes.observe(it.el))
   const byBox = new Map(items.map((it) => [it.box, it]))
   const near = new Set()
   const io = new IntersectionObserver((es) => {
@@ -41,7 +25,7 @@ export function scrub(els) {
     kick()
   }, { rootMargin: '25% 30% 25% 30%' })
   let raf = 0, last = 0
-  const set = (it, v) => { const t = v.toFixed(4); it.el.style.setProperty('--rv', t); it.blade.style.setProperty('--rv', t) }
+  const set = (it, v) => { const t = v.toFixed(4); it.el.style.setProperty('--rv', t) }
   const tick = (now) => {
     raf = 0
     const dt = Math.min(48, last ? now - last : 16); last = now
@@ -105,10 +89,9 @@ export function scrub(els) {
   window.addEventListener('scroll', kick, { passive: true, capture: true })
   window.addEventListener('resize', kick)
   return () => {
-    io.disconnect(); sizes.disconnect()
+    io.disconnect()
     window.removeEventListener('scroll', kick, { capture: true })
     window.removeEventListener('resize', kick)
     if (raf) cancelAnimationFrame(raf)
-    items.forEach((it) => it.blade.remove())
   }
 }

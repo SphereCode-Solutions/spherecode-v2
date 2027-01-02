@@ -1,0 +1,91 @@
+/* =========================================================================
+   v6 · LIGHT LAYER
+   -------------------------------------------------------------------------
+   The site opens in daylight. Covers and the bar stand on --ground, type is
+   ink, the second clause of a heading is one step quieter, and the one
+   filled button is ink. Indigo is for marks, links and figures. Night is
+   kept for three places: the client rail, the property cover's photograph,
+   and the footer. Last in the cascade, so it wins at equal specificity.
+   ========================================================================= */
+:root{
+  --ground:#F4F4F7;
+  --quiet:#74717F;            /* the second clause: 4.4:1 on ground, large type only */
+  --f-mono:var(--f-body);     /* labels share the page's one family */
+  --shadow-pop:0 1px 2px rgba(18,19,20,.05), 0 24px 48px -24px rgba(18,19,20,.28);
+}
+.mono{letter-spacing:-.005em; font-variant-numeric:tabular-nums}
+
+/* ---------- type ---------- */
+html :is(.d1,.d2,.d3,.pm-h1,.wk-h1,.hm-h1,.hs-h,.pm-cta-h,.work-h) .muted{
+  color:var(--quiet); font-style:normal; font-weight:inherit; letter-spacing:inherit}
+html .pm-hero--night :is(.d1,.d2,.hs-h,.pm-h1) .muted{color:#A9A6BC}
+.eyebrow{gap:9px; font-size:14px; letter-spacing:-.01em; color:var(--dim)}
+.eyebrow::before{width:6px; height:6px; border-radius:50%; background:var(--signal); opacity:1}
+
+/* ---------- buttons ---------- */
+html .btn.btn--acc{--bb:var(--ink); --bh:#2A2C2F; box-shadow:none}
+html .btn.btn--acc:hover{box-shadow:none}
+
+/* ---------- covers ----------
+   Light ground; the inside ones carry the planet (14-horizon.css). */
+.wk-head,.ec-hero,.sw-hero{background:var(--ground); color:var(--ink)}
+.ec-hero::before,.ec-hero::after,.sw-hero::before,.sw-hero::after{content:none}
+.wk-head{min-height:min(74svh,720px)}
+.wk-head .wk-h1,:is(.ec-hero,.sw-hero) .pm-h1{color:var(--ink)}
+.wk-head .wk-h1{font-size:clamp(44px,5.9vw,104px)}
+.wk-head .lede,:is(.ec-hero,.sw-hero) .pm-lede{color:var(--dim)}
+.wk-head .lede a{color:var(--ink); text-decoration-color:rgba(18,19,20,.35)}
+.wk-head .eyebrow,:is(.ec-hero,.sw-hero) .eyebrow{color:var(--dim)}
+.wk-head .hero-note,.pm-hero .hero-note{color:var(--dim)}
+.wk-head .hero-note svg{color:#2F7D68}
+:is(.wk-head,.ec-hero,.sw-hero) .btn--ink{--bi:#fff; --bb:var(--ink); --bh:#2A2C2F}
+html :is(.wk-head,.ec-hero,.sw-hero) .btn--ghost{--bi:var(--ink); --bb:transparent; --bh:rgba(18,19,20,.05); border-color:rgba(18,19,20,.22)}
+html :is(.wk-head,.ec-hero,.sw-hero) .btn--ghost:hover{border-color:var(--ink)}
+
+/* ecommerce: the five lanes, in ink */
+.ec-hero .ec-lane{stroke:rgba(18,19,20,.24)}
+.ec-hero .ec-lane.is-acc{stroke:var(--signal)}
+.ec-hero .ec-braid-dot{fill:var(--signal)}
+.ec-hero .ec-braid-keys li,.ec-hero .ec-braid-cap{color:var(--dim)}
+.ec-hero .ec-braid-keys li.is-acc{color:var(--signal)}
+
+/* software: the drawn screen, on white */
+.sw-hero .sw-win{background:#fff; border-color:rgba(18,19,20,.1); border-radius:12px; overflow:hidden; box-shadow:var(--shadow-pop)}
+.sw-hero :is(.sw-win-bar,.sw-win-nav,.sw-win-tiles li,.sw-win-rows li){border-color:rgba(18,19,20,.09)}
+.sw-hero .sw-win-tiles li{border-radius:6px}
+.sw-hero .sw-win-bar i{background:rgba(18,19,20,.16)}
+.sw-hero :is(.sw-win-bar b,.sw-win-v,.sw-win-rows li .sw-win-v){background:rgba(18,19,20,.1)}
+.sw-hero :is(.sw-win-nav li,.sw-win-l){color:var(--dim)}
+.sw-hero .sw-win-nav li.on{color:var(--signal)}
+.sw-hero .sw-win-rule{stroke:rgba(18,19,20,.08)}
+.sw-hero .sw-rig-cap{color:var(--dim)}
+
+/* property: the photograph is the cover, set into the page under the bar */
+.pm-hero--night{margin:calc(var(--navh,72px) + 4px) clamp(8px,1vw,16px) 0; border-radius:18px;
+  padding-top:clamp(36px,4.4vw,72px)}
+
+/* ---------- sections ---------- */
+.pm-sec > .wrap::before{display:none}
+.pm-sec + .pm-sec{border-top:0}
+.pm-sec + .pm-sec > .wrap::after{content:""; position:absolute; left:var(--gut); right:var(--gut);
+  top:calc(-1 * clamp(64px,8.4vw,150px)); height:1px; background:var(--line)}
+.pm-note,.hs-note{padding:0; border-radius:0; background:none; box-shadow:none}
+.pm-note-l,.hs-note .pm-note-l{font-size:13px; font-weight:500; letter-spacing:-.01em; color:var(--ink); margin-bottom:4px}
+.pm-cta{border-top:0; background:var(--ground)}
+.ec-layers,.hm-fork,.work-rows{border-top-color:var(--line)}
+
+/* ---------- the section menu ---------- */
+.pm-secnav-btn,.lite .pm-secnav-btn{background:rgba(255,255,255,.92); color:var(--ink); border-color:rgba(18,19,20,.1); box-shadow:var(--shadow-pop)}
+.pm-secnav-btn:hover,.pm-secnav-btn:focus-visible{border-color:rgba(18,19,20,.35)}
+.pm-secnav-btn i,.pm-secnav-list a[aria-current] i{color:var(--signal)}
+.pm-secnav-btn .chev{color:var(--faint)}
+.pm-secnav-list,.lite .pm-secnav-list{background:#fff; border-color:rgba(18,19,20,.1); box-shadow:var(--shadow-pop)}
+.pm-secnav-list a{color:var(--dim)}
+.pm-secnav-list a + a{border-top-color:rgba(18,19,20,.06)}
+.pm-secnav-list a:hover,.pm-secnav-list a:focus-visible{background:var(--ground); color:var(--ink)}
+.pm-secnav-list a[aria-current]{color:var(--ink); font-weight:500}
+.pm-secnav-list i{color:var(--faint)}
+
+/* integrated graphics (html.lite): no live blur */
+.lite .hd.is-scrolled,.lite:not([data-oncover]) .hd{background:rgba(255,255,255,.97)}
+.lite .stk-panel{background:#fff}

@@ -1,42 +1,54 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { EMAIL, PHONE } from '@/config/site'
 import { href, bookHref, bookAttrs } from '@/lib/links'
-import { Emblem } from '@/components/brand/Emblem'
 import { SiteLogo } from '@/components/brand/SiteLogo'
-import { IChat, IPhone, IMail, IClock, IChart, IUsers, ISpark, IArrow } from '@/components/icons/Icons'
+import { IChat, IPhone, IMail, IRocket, IArrow } from '@/components/icons/Icons'
 import { Clock } from '@/components/layout/Clock'
 import { Drop } from '@/components/layout/header/Drop'
+import { Sheet } from '@/components/layout/header/Sheet'
+import { useNight } from '@/components/layout/header/useNight'
 import { SERVICES, MENUS } from '@/components/layout/header/menus'
 import useNow from '@/hooks/useNow'
 
+const Row = ({ to, Icon, t, b, ...rest }) => (
+  <a className="stk-row" href={to} {...rest}>
+    <span className="stk-ico"><Icon size={17} /></span>
+    <span><b>{t}</b><span>{b}</span></span>
+  </a>
+)
+
 /* ------------------------------------------------------------------- header
-   Built on Averlo's bar, in SphereCode's own colours:
-     - no slab: the logo, a row of equal tiles, and on the right a square
-       action tile and two live clocks, all standing on the page itself
-     - at the top of a cover it is transparent; once the page moves it
-       becomes frosted night glass with a hairline under it. It never hides.
-     - every tile is a quiet glass chip. On hover it turns the emblem's haze
-       and an icon slides in at its left, pushing the label over
-     - Services and Contact open a stack of cards that drop in one after
-       another; Contact is the inverted tile, because it is the one action
-     - on load, every item rises into place left to right
-   Without JS it is a plain row of links; the stacks open on focus too. */
+   The logo, the four links centred, and on the right the desk's own time
+   and the one action.
+     - at the top of a page it has no ground of its own. Once the page moves
+       it becomes a floating pane, and it takes the time of day behind it:
+       paper by day, glass by night (useNight)
+     - the emblem's bead marks the page you are on, and travels to the link
+       you point at
+     - Services and Contact open a panel
+     - on a phone the links move to a sheet behind the menu button */
 export function Header({ current }) {
   const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
   const bar = useRef(null)
+  const nav = useRef(null)
+  const burger = useRef(null)
   const now = useNow()
+  const night = useNight(bar)
+  const close = useCallback((refocus) => { setOpen(false); if (refocus === true) burger.current.focus() }, [])
 
-  /* covers reach up behind the bar; its height changes between breakpoints
-     and once the page moves, so it is measured rather than assumed */
+  /* covers reach up behind the bar, so where it ends is measured rather
+     than assumed */
   useEffect(() => {
     const el = bar.current
-    if (!el) return
     const measure = () => document.documentElement.style
-      .setProperty('--navh', Math.round(el.getBoundingClientRect().height) + 'px')
+      .setProperty('--navh', Math.round(el.offsetTop + el.offsetHeight) + 'px')
     measure()
-    const ro = new ResizeObserver(measure)
+    // next frame: it can change the page's height, which others are watching
+    let raf = 0
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure) })
     ro.observe(el)
-    return () => ro.disconnect()
+    return () => { cancelAnimationFrame(raf); ro.disconnect() }
   }, [])
 
   useEffect(() => {
@@ -48,85 +60,83 @@ export function Header({ current }) {
     return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf) }
   }, [])
 
-  const tile = (k, label, Icon, i) => (
+  /* the bead: under the link being pointed at or focused, else under the
+     current page's; away when there is neither */
+  const bead = useCallback((tile) => {
+    const n = nav.current
+    const at = tile || n.querySelector('.tile[aria-current], .tile[data-here]')
+    n.toggleAttribute('data-bead', !!at)
+    if (!at) return
+    const t = at.querySelector('span').getBoundingClientRect()
+    n.style.setProperty('--bx', (t.left + t.width / 2 - n.getBoundingClientRect().left).toFixed(1) + 'px')
+  }, [])
+  useEffect(() => {
+    bead()
+    const rest = () => bead()
+    document.fonts?.ready.then(() => nav.current && bead())
+    window.addEventListener('resize', rest)
+    return () => window.removeEventListener('resize', rest)
+  }, [bead, current])
+  const point = (e) => { const d = e.target.closest('.tile, .hd-drop'); if (d) bead(d.matches('.tile') ? d : d.querySelector('.tile')) }
+
+  const tile = (k, label, i) => (
     <a className="tile hd-i" href={href(k)} style={{ '--i': i }}
        aria-current={current === k ? 'page' : undefined}>
-      <Icon size={15} />{label}
+      <span>{label}</span>
     </a>
   )
 
   return (
-    <header ref={bar} className={'hd' + (scrolled ? ' is-scrolled' : '')}>
+    <header ref={bar} className={'hd' + (scrolled ? ' is-scrolled' : '') + (night || open ? ' is-night' : '') + (open ? ' is-open' : '')}>
       <span className="hd-i hd-logo" style={{ '--i': 0 }}><SiteLogo /></span>
 
-      <nav className="hd-nav" aria-label="Main">
-        <Drop label="Services" Icon={ISpark} i={1} current={current} wide
-              keys={SERVICES.map((x) => x[0])}>
+      <nav className="hd-nav" aria-label="Main" ref={nav}
+           onPointerOver={point} onPointerLeave={() => bead()} onFocus={point} onBlur={() => bead()}>
+        <Drop label="Services" i={1} current={current} wide keys={SERVICES.map((x) => x[0])}>
           <div className="stk-grid">
-            {MENUS.map((m, r) => (
-              <div key={m.key} className="stk-c stk-panel" style={{ '--r': r }}>
+            {MENUS.map((m) => (
+              <div key={m.key}>
                 <a className="stk-h" href={href(m.key)} aria-current={current === m.key ? 'page' : undefined}>
-                  <span className="mono">{m.head}</span>
-                  <b>{m.label} <IArrow size={14} /></b>
+                  {m.label} <IArrow size={14} />
                 </a>
                 {m.items.map(([Icon, t, b, at]) => (
-                  <a key={t} className="stk-row" href={href(m.key) + (at ? '#' + at : '')}>
-                    <span className="stk-ico"><Icon size={17} /></span>
-                    <span><b>{t}</b><span>{b}</span></span>
-                  </a>
+                  <Row key={t} to={href(m.key) + (at ? '#' + at : '')} Icon={Icon} t={t} b={b} />
                 ))}
               </div>
             ))}
           </div>
-          <div className="stk-c stk-panel stk-panel--row" style={{ '--r': 2 }}>
+          <div className="stk-grid stk-foot">
             {SERVICES.slice(2).map(([k, Icon, t, b]) => (
-              <a key={k} className="stk-row" href={href(k)}
-                 aria-current={current === k ? 'page' : undefined}>
-                <span className="stk-ico"><Icon size={17} /></span>
-                <span><b>{t}</b><span>{b}</span></span>
-              </a>
+              <Row key={k} to={href(k)} Icon={Icon} t={t} b={b} aria-current={current === k ? 'page' : undefined} />
             ))}
           </div>
         </Drop>
-        {tile('work', 'Work', IChart, 2)}
-        {tile('about', 'About', IUsers, 3)}
-        <Drop label="Contact" Icon={IChat} to={href('contact')} invert i={4} current={current}
-              keys={['contact']}>
-          <div className="stk-c stk-panel" style={{ '--r': 0 }}>
-            <a className="stk-row" href={`mailto:${EMAIL}`}>
-              <span className="stk-ico"><IMail size={17} /></span>
-              <span><small className="mono">Email</small><b>{EMAIL}</b></span>
-            </a>
-            <a className="stk-row" href={`tel:${PHONE.replace(/\s/g, '')}`}>
-              <span className="stk-ico"><IPhone size={17} /></span>
-              <span><small className="mono">Phone</small><b>{PHONE}</b></span>
-            </a>
+        {tile('work', 'Work', 2)}
+        {tile('about', 'About', 3)}
+        <Drop label="Contact" to={href('contact')} i={4} current={current} keys={['contact']}>
+          <Row to={href('contact')} Icon={IChat} t="Send a message" b="We reply within one working day" />
+          <Row to={`mailto:${EMAIL}`} Icon={IMail} t={EMAIL} b="Email" />
+          <Row to={`tel:${PHONE.replace(/\s/g, '')}`} Icon={IPhone} t={PHONE} b="Phone" />
+          <div className="stk-foot">
+            <Row to={href('pilot')} Icon={IRocket} t="Pilot week" b="One real queue, five days, reported daily" />
           </div>
-          <a className="stk-c stk-pill" style={{ '--r': 1 }} href={bookHref()} {...bookAttrs()}>
-            Book a 15-minute call <IArrow size={15} />
-          </a>
-          <a className="stk-c stk-panel stk-pilot" style={{ '--r': 2 }} href={href('pilot')}>
-            <span className="mono">Pilot week</span>
-            <b>One real queue, five days, reported daily — and you keep the playbook either way.</b>
-            <span className="stk-pilot-go">See how it works <IArrow size={14} /></span>
-          </a>
-          <a className="stk-c stk-card" style={{ '--r': 3 }} href={href('contact')}>
-            <span>Send a<br />message</span>
-            <Emblem className="stk-orb" />
-          </a>
         </Drop>
+        <i className="hd-bead" aria-hidden="true" />
       </nav>
 
       <div className="hd-side">
-        <a className="sq hd-i" style={{ '--i': 5 }} href={bookHref()} {...bookAttrs()}
-           aria-label="Book a call">
-          <IClock size={16} /><span className="sq-tip" aria-hidden="true">Book a call</span>
-        </a>
-        <span className="hd-clocks hd-i" style={{ '--i': 6 }} aria-hidden="true">
+        <span className="hd-clocks hd-i" style={{ '--i': 5 }} aria-hidden="true">
           <Clock label="Islamabad desk" tz="Asia/Karachi" now={now} />
-          <Clock label="Your time" now={now} />
         </span>
+        <a className="btn hd-book hd-i" style={{ '--i': 6 }} href={bookHref()} {...bookAttrs()}>
+          Book a call
+        </a>
+        <button type="button" className="hd-menu" ref={burger} aria-expanded={open} aria-controls="sheet"
+                aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => setOpen((v) => !v)}>
+          <i /><i />
+        </button>
       </div>
+      <Sheet open={open} close={close} current={current} />
     </header>
   )
 }

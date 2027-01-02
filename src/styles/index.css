@@ -5,19 +5,23 @@
    both. Add a rule to the file that owns its part of the page; add a file
    only at the end of the list unless you mean to change what wins.
      01-foundation.css            tokens, reset, type, section rhythm, buttons
-     02-header.css                the fixed bar, its tiles, stacks and clocks
      03-components.css            client strip, stats, forms, legal prose
      04-ecommerce-home.css        the ecommerce and home pages, cost table, assistants, /work
      05-panels-faq.css            the dark product panel and the FAQ accordion
      06-editorial-property.css    the editorial system (.pm) and the property page
      07-software.css              the software page
-     08-layer-averlo.css          v3 layer: editorial re-set, home cover, horizontal rails
-     09-layer-brand.css           v5 layer: night theme, atmosphere, sphere, deck, footer
+     08-layer-averlo.css          v3 layer: editorial re-set, horizontal rails
+     09-layer-brand.css           v5 layer: night theme, atmosphere, forms
      10-responsive.css            tablet and phone
-     11-details.css               later refinements: wordmark, scroll cue, section nav, short screens, lite mode
+     11-details.css               later refinements: section nav, short screens, lite mode
+     12-hero-ring.css             the home cover: centred type and the ring
+     13-light.css                 v6 layer: light covers and section chrome
+     14-horizon.css               the rails' horizon, the planet, the client stack, full-width lists
+     15-frame.css                 the bar, its panels and phone sheet; the footer
+     16-devices.css               short screens, touch, the smallest phones, old browsers
 */
+
 @import './01-foundation.css';
-@import './02-header.css';
 @import './03-components.css';
 @import './04-ecommerce-home.css';
 @import './05-panels-faq.css';
@@ -27,3 +31,8 @@
 @import './09-layer-brand.css';
 @import './10-responsive.css';
 @import './11-details.css';
+@import './12-hero-ring.css';
+@import './13-light.css';
+@import './14-horizon.css';
+@import './15-frame.css';
+@import './16-devices.css';

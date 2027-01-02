@@ -1,0 +1,81 @@
+/* =========================================================================
+   HOME · the cover
+   -------------------------------------------------------------------------
+   Centred type on open ground, and under it the ring (sections/hero).
+   The ring's geometry, all in --u (one design pixel at 1440 x 900):
+     --R  the cylinder's radius     --f  the lens: smaller is wider
+     --d  how far the viewer stands behind the centre, in radii
+   ========================================================================= */
+.hm-hero{position:relative; isolation:isolate; overflow:hidden; background:var(--ground); color:var(--ink);
+  display:flex; flex-direction:column; min-height:max(600px,min(100svh,1180px));
+  padding-top:calc(var(--navh,72px) + clamp(28px,6.4svh,76px))}
+.hm-hero-t{position:relative; z-index:1; display:grid; justify-items:center; text-align:center}
+.hm-h1{margin-top:clamp(14px,2svh,22px); font-size:clamp(44px,min(5.9vw,10.4svh),104px); letter-spacing:-.048em; line-height:1}
+.hm-lede{margin-top:clamp(14px,2.2svh,24px); max-width:60ch; font-size:clamp(16px,1.2vw,19px); line-height:1.5;
+  letter-spacing:-.012em; color:var(--dim); text-wrap:balance}
+.hm-lede a{color:var(--ink); text-decoration-line:underline; text-decoration-thickness:1px; text-underline-offset:4px;
+  text-decoration-color:rgba(18,19,20,.35); transition:text-decoration-color .2s ease}
+.hm-lede a:hover{text-decoration-color:currentColor}
+.hm-cta{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 24px; margin-top:clamp(18px,2.8svh,30px)}
+.hm-more{padding:10px 0; font-size:15.5px; font-weight:500; letter-spacing:-.02em; text-underline-offset:5px;
+  text-decoration-thickness:1px; text-decoration-color:rgba(18,19,20,.35); transition:text-decoration-color .2s ease}
+.hm-more:hover{text-decoration-color:currentColor}
+
+.ring{--u:min(100vw / 1440, 100svh / 900); --R:calc(900 * var(--u)); --f:calc(352 * var(--u)); --d:.82;
+  --w:calc(290 * var(--u)); --h:calc(428 * var(--u));
+  position:relative; flex:1; display:flex; flex-direction:column; min-height:calc(330 * var(--u))}
+.ring-stage{position:relative; flex:1; perspective:var(--f); cursor:grab; touch-action:pan-y;
+  -webkit-user-select:none; user-select:none}
+.ring-stage.is-drag{cursor:grabbing}
+.ring-turn{position:absolute; left:50%; top:50%; transform-style:preserve-3d; will-change:transform;
+  transform:translateZ(calc(var(--f) - var(--d) * var(--R))) rotateY(var(--turn,0deg))}
+.rt{position:absolute; left:calc(var(--w) / -2); top:calc(var(--h) / -2); width:var(--w); height:var(--h);
+  transform:rotateY(var(--a)) translateZ(calc(-1 * var(--R))); backface-visibility:hidden;
+  overflow:hidden; border-radius:calc(7 * var(--u)); background:#fff; color:var(--ink);
+  display:flex; flex-direction:column; justify-content:space-between; padding:calc(22 * var(--u)); pointer-events:none}
+.rt > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.rt--ink{background:#121314; color:#fff}
+.rt--indigo{background:var(--signal); color:#fff}
+.rt--blue{background:#3552E8; color:#fff}
+.rt--haze{background:#CFC9F3}
+.rt-big{font-size:calc(104 * var(--u)); font-weight:500; letter-spacing:-.06em; line-height:.9}
+.rt-say{font-size:calc(38 * var(--u)); font-weight:500; letter-spacing:-.04em; line-height:1.06}
+.rt-foot{font-size:calc(17 * var(--u)); line-height:1.3; letter-spacing:-.01em}
+.rt-list{list-style:none; font-size:calc(42 * var(--u)); font-weight:500; letter-spacing:-.045em; line-height:1.18}
+.rt-star{position:absolute; inset:12% 0; width:100%; height:76%; fill:var(--signal)}
+.rt-week{display:block; width:100%; height:70%; fill:var(--signal)}
+.rt-week .is-open{fill:#E4E1F5}
+.rt-emblem{--logo-bg:#fff; position:absolute !important; left:10%; top:50%; width:80%; aspect-ratio:1; translate:0 -50%}
+
+.ring-foot{display:flex; justify-content:space-between; align-items:center; padding-block:8px 14px;
+  position:relative; z-index:1; font-size:13px; color:var(--dim)}
+.ring-foot button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:8px 0 8px 16px}
+.ring-foot button:hover{color:var(--ink)}
+
+/* phones and upright tablets: a smaller ring with fewer tiles, closer in */
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+  .hm-hero{min-height:0}
+  .ring{--u:calc(100vw / 390); --R:calc(330 * var(--u)); --f:calc(156 * var(--u)); --d:.76;
+    --w:calc(176 * var(--u)); --h:calc(252 * var(--u)); flex:none; min-height:0; margin-top:12px}
+  .ring-stage{flex:none; height:calc(272 * var(--u))}
+  .rt{padding:calc(14 * var(--u)); border-radius:calc(5 * var(--u))}
+  .rt-big{font-size:calc(64 * var(--u))}
+  .rt-say{font-size:calc(25 * var(--u))}
+  .rt-foot{font-size:calc(12 * var(--u))}
+}
+@media (max-width:760px){
+  .hm-hero{padding-top:calc(var(--navh,100px) + 36px)}
+  .hm-h1{font-size:clamp(44px,13.4vw,76px); line-height:.98}
+  .hm-h1 .muted{display:block}
+  .hm-lede{font-size:16.5px}
+}
+
+/* the page's one entrance: the words settle, then the ring comes up */
+.fx .hm-hero-t > *{animation:hmIn .7s var(--out) backwards}
+.fx .hm-hero-t > :nth-child(2){animation-delay:.06s}
+.fx .hm-hero-t > :nth-child(3){animation-delay:.12s}
+.fx .hm-hero-t > :nth-child(4){animation-delay:.18s}
+.fx .ring{animation:ringIn 1s var(--out) .22s backwards}
+html.ld :is(.hm-hero-t > *,.ring){animation-play-state:paused}
+@keyframes hmIn{from{opacity:0; transform:translate3d(0,14px,0)}}
+@keyframes ringIn{from{opacity:0}}

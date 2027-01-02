@@ -18,7 +18,7 @@
 import { useState } from 'react'
 import { EMAIL, PHONE, OFFICES, BOOKING_URL, FORM_ENDPOINT } from '@/config/site'
 import { href, bookHref, bookAttrs } from '@/lib/links'
-import { Sphere } from '@/components/brand/Sphere'
+import { Planet } from '@/components/brand/Planet'
 import { IArrow, ICheck } from '@/components/icons/Icons'
 import { Page } from '@/components/layout/Page'
 import { Reveal } from '@/components/motion/Reveal'
@@ -103,6 +103,7 @@ function ContactForm() {
             <option value="" disabled>Select one</option>
             <option>Ecommerce support</option>
             <option>Property management support</option>
+            <option>Live transfers and leads</option>
             <option>Not sure yet</option>
           </select>
         </div>
@@ -130,7 +131,7 @@ export default function Contact() {
     <Page current="contact" overlay>
       <div className="pm">
         <section className="wk-head" data-cover>
-          <Sphere className="sph--side" />
+          <Planet phase={3} />
           <div className="wrap">
             <Reveal as="span" className="eyebrow">Contact</Reveal>
             <Reveal as="h1" className="d1 wk-h1" delay={60}>

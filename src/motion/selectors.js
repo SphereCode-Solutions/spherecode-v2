@@ -12,10 +12,9 @@ export const MASK = '.pm-h, .work-h, .pm-cta-h, .hs-h, .wk-h1, .pm-h1, .ec-sub, 
 /* pictures, and the drawn figures that stand in for one where there is no
    screenshot (a rail's first card is one), so every card reveals */
 export const WIPE = '.hs-face img, .hs-face .sw-fig, .pm-cover, .sw-shot img, main figure img, .wkr img, .ab-photo img'
-export const CODE = '.eyebrow, .hs-tag'
 
 /* The looping motion (the sphere's rings, the beams, the grain, the client
    strip, the footer glow) only runs while it is on screen or about to be:
    off screen it is paused, so a long page is not animating a dozen layers
    nobody can see. */
-export const LOOPS = '.atm, .sph, .strip, .ft'
+export const LOOPS = '.planet, .strip, .ft'

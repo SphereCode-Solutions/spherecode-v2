@@ -7,7 +7,7 @@ import { openCover } from '@/motion/cover'
    its styles are there too (inline), for the same reason. Shown while a
    page's code loads, and, with `offline`, when it cannot load because the
    connection is gone and this page has not been saved for offline yet.
-   While loading, the scene wipe stays shut (the page opens it once it has
+   While loading, the page's cover stays shut (the page opens it once it has
    drawn); offline there is no page to do that, so the skeleton opens it. */
 export function PageSkeleton({ offline = false, onRetry }) {
   useEffect(() => { if (offline) openCover() }, [offline])
@@ -23,7 +23,7 @@ export function PageSkeleton({ offline = false, onRetry }) {
             <div className="sk-note" role="status">
               <b>You are offline.</b>
               <span>This page has not been saved on this device yet. It will open as soon as you are back online.</span>
-              <button type="button" className="btn btn--onband" onClick={onRetry}>Try again</button>
+              <button type="button" className="btn btn--ink" onClick={onRetry}>Try again</button>
             </div>
           )}
         </div>

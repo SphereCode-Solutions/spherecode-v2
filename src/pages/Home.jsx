@@ -16,9 +16,8 @@
    than its equivalent on either industry page. It is the same editorial kit:
    numbered margin marks, a prose column, side notes, full-measure figures.
    ===================================================================== */
-import { Fragment, useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BASE, bookHref, bookAttrs, href, shotSet } from '@/lib/links'
-import { Sphere } from '@/components/brand/Sphere'
 import { PlanVsActual, Signals } from '@/components/figures/BuildFigures'
 import { IArrow } from '@/components/icons/Icons'
 import { Page } from '@/components/layout/Page'
@@ -27,6 +26,8 @@ import { Assistants } from '@/components/sections/Assistants'
 import { ConvoTabs } from '@/components/sections/ConvoTabs'
 import { CostTable } from '@/components/sections/CostTable'
 import Faq from '@/components/sections/Faq'
+import { HeroRing } from '@/components/sections/hero/HeroRing'
+import { Leads } from '@/components/sections/Leads'
 import { Ledger } from '@/components/sections/Ledger'
 import { LogoWall } from '@/components/sections/LogoWall'
 import { Manifest } from '@/components/sections/Manifest'
@@ -46,13 +47,14 @@ const SECTIONS = [
   ['work', '02', 'Work we run'],
   ['build', '03', 'Software we build'],
   ['who', '04', 'Which one are you'],
-  ['cost', '05', 'What it costs'],
-  ['handle', '06', 'What we handle'],
-  ['convos', '07', 'Conversations'],
-  ['tools', '08', 'Your tools'],
-  ['how', '09', 'How it works'],
-  ['assistants', '10', 'Add an assistant'],
-  ['faq', '11', 'Questions'],
+  ['leads', '05', 'Calls brought to you'],
+  ['cost', '06', 'What it costs'],
+  ['handle', '07', 'What we handle'],
+  ['convos', '08', 'Conversations'],
+  ['tools', '09', 'Your tools'],
+  ['how', '10', 'How it works'],
+  ['assistants', '11', 'Add an assistant'],
+  ['faq', '12', 'Questions'],
 ]
 
 
@@ -151,41 +153,17 @@ function Fork() {
    version of it, and it sits straight after the work cards because those
    cards are where SiteTrack is first mentioned. */
 const BUILDS = [
-  { t: 'SiteTrack', fig: <PlanVsActual />,
+  { n: 'SiteTrack', t: 'SiteTrack', fig: <PlanVsActual />,
     b: 'A construction programme management system: every project\u2019s progress, contracts and payments in one place, with a field app that keeps working without a signal. Built for FAHHM.' },
-  { t: 'A clinic management system',
+  { n: 'Clinic system', t: 'A clinic management system',
     shot: ['shot-clinic.jpg', 1700, 1062, 'The clinic dashboard: today\u2019s visits, the live queue and a visit statistics chart, on demo data.'],
     b: 'The queue, the patients, the stock and the money on one screen, run by the people at the front desk rather than by a developer.' },
-  { t: 'Storefronts and sites',
+  { n: 'Storefronts', t: 'Storefronts and sites',
     shot: ['shot-surkhab.jpg', 1600, 956, 'Surkhab\u2019s Shopify storefront: a seasonal sale banner over the shop navigation.'],
     b: 'Surkhab\u2019s Shopify store and FAHHM\u2019s website. Built so the owner can change a price or a product without booking us first.' },
-  { t: 'AI inside a channel you already have', fig: <Signals />,
+  { n: 'AI in live chat', t: 'AI inside a channel you already have', fig: <Signals />,
     b: 'We implemented the AI that answers live chat on Frontier Windows\u2019 site. The trained team takes whatever it hands over.' },
 ]
-
-/* ------------------------------------------------- the hero headline ---
-   Two lines, each in its own mask, rising once on load. It is the page's
-   one orchestrated moment, so nothing else on the cover moves with it. The
-   settled state is the CSS default; .is-in is only withheld (and so the
-   lines only start low) once JS knows motion is wanted. */
-function HeroTitle() {
-  const [ready, setReady] = useState(false)
-  useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return
-    setReady(true)
-  }, [])
-  const lines = [['Someone answers.', ''], ['Every time.', 'muted']]
-  return (
-    <h1 className={'d1 hm-h1' + (ready ? ' is-anim' : '')}>
-      {lines.map(([t, cls], i) => (
-        <Fragment key={t}>
-          <span className="ln" style={{ '--i': i }}><span className={cls || undefined}>{t}</span></span>
-          {i < lines.length - 1 && ' '}
-        </Fragment>
-      ))}
-    </h1>
-  )
-}
 
 const PICKED = HOME.convos.map(([set, id, tab]) => ({
   ...CONVOS[set].find((c) => c.id === id),
@@ -203,44 +181,28 @@ export default function Home() {
     <Page current="home" overlay>
       <div className="pm hm">
         {/* ------------------------------------------------------- hero ---
-            Averlo's cover: the headline set as large as the measure allows,
-            a hairline across the lower third, and the facts in a row of
-            columns under it — what we do, the two doors, and the action. */}
-        <section className="pm-hero hm-hero" data-cover>
-          <Sphere className="sph--hero" />
-          <div className="wrap hm-hero-in">
-            <div className="hm-hero-top">
-              <span className="eyebrow">Customer support, staffed and run by us</span>
-              <HeroTitle />
-            </div>
-
-            <div className="hm-info">
-              <p className="hm-info-lede">
-                A trained team that answers every customer and resident, in your name, inside
-                your tools, with AI handling the simple repeat questions. For ecommerce brands
-                and property management companies.
-              </p>
-              <a className="hm-door" href={href('ecommerce')}>
-                <span className="mono">If you sell</span>
-                <b>Ecommerce brands <IArrow size={15} /></b>
+            One line, one sentence, one button, and under them the ring: the
+            work, the two industries and the hours, hung around the viewer.
+            The two industry pages are linked from the sentence itself. */}
+        <section className="hm-hero" data-cover>
+          <div className="wrap hm-hero-t">
+            <p className="eyebrow">Customer support, staffed and run by us</p>
+            <h1 className="d1 hm-h1">
+              Someone answers. <span className="muted">Every time.</span>
+            </h1>
+            <p className="hm-lede">
+              A trained team that answers in your name, inside your tools, with AI handling the
+              simple repeat questions. For <a href={href('ecommerce')}>ecommerce brands</a> and{' '}
+              <a href={href('property')}>property management companies</a>.
+            </p>
+            <div className="hm-cta">
+              <a className="btn btn--ink" href={bookHref()} {...bookAttrs()}>
+                Book a 15-minute call <IArrow />
               </a>
-              <a className="hm-door" href={href('property')}>
-                <span className="mono">If you manage</span>
-                <b>Property management <IArrow size={15} /></b>
-              </a>
-              <div className="hm-info-cta">
-                <a className="btn btn--acc" href={bookHref()} {...bookAttrs()}>
-                  Book a 15-minute call <IArrow />
-                </a>
-                <a className="btn btn--ghost" href="#who">Which one are you?</a>
-              </div>
+              <a className="hm-more" href="#work">See the work we run</a>
             </div>
           </div>
-          {/* a small cue that the page goes on below, at the foot of the hero */}
-          <a className="hm-scroll" href="#hours">
-            <span className="hm-scroll-m" aria-hidden="true"><i /></span>
-            <span className="mono">Scroll</span>
-          </a>
+          <HeroRing />
         </section>
 
         {/* -------------------------------------------------- 01 hours */}
@@ -262,11 +224,10 @@ export default function Home() {
         </Sec>
 
         {/* --------------------------------------------------- 02 work ---
-            The three accounts as a pinned rail on the night band: scroll
-            down and the clients slide past. Each card is the same spec
+            The three accounts ride over a dusk horizon as you scroll. Each card is the same spec
             sheet as /work, cut to the facts that compare. */}
         <HScroll
-          id="work" tone="night" label="Client accounts we run"
+          id="work" tone="dusk" label="Client accounts we run"
           head={
             <RailHead id="work" n="02"
               title={<>Work we <span className="muted">already run.</span></>}
@@ -278,7 +239,7 @@ export default function Home() {
           }
         >
           {WORK.clients.map((c) => (
-            <HCard key={c.id} className="hs-card--client">
+            <HCard key={c.id} name={c.name} className="hs-card--client">
               <span className="hs-tag mono">{c.tag}</span>
               <h3 className="hs-name">{c.name}</h3>
               <p className="hs-card-p">{c.line}</p>
@@ -293,9 +254,9 @@ export default function Home() {
               </a>
             </HCard>
           ))}
-          <HCard end>
-            <p className="hs-end-p">The full spec sheet for each account, and what we built for two of them.</p>
-            <a className="btn btn--onband" href={href('work')}>See the work <IArrow /></a>
+          <HCard end name="All work">
+            <p className="hs-end-p">The full spec sheet for each account, and what we built for them.</p>
+            <a className="btn btn--ink" href={href('work')}>See the work <IArrow /></a>
           </HCard>
         </HScroll>
 
@@ -304,7 +265,7 @@ export default function Home() {
             software where there is one, the drawn figure where there is
             not. Never a stock image standing in for either. */}
         <HScroll
-          id="build" label="Software we have built"
+          id="build" tone="dawn" label="Software we have built"
           head={
             <RailHead id="build" n="03"
               /* the nbsp keeps "Not only" together on one line */
@@ -317,7 +278,7 @@ export default function Home() {
           }
         >
           {BUILDS.map((x) => (
-            <HCard key={x.t} wide className="hs-card--build">
+            <HCard key={x.t} name={x.n} wide className="hs-card--build">
               <div className="hs-face">
                 {x.shot
                   ? <img src={BASE + 'images/' + x.shot[0]} srcSet={shotSet(x.shot[0], x.shot[1])}
@@ -346,11 +307,15 @@ export default function Home() {
           </Reveal>
         </Sec>
 
+        {/* -------------------------------------------------- 05 leads ---
+            The third thing we do, for companies that sell rather than support. */}
+        <Leads />
+
         {/* --------------------------------------------------- 03 cost */}
         <Sec
-          id="cost" n="05"
+          id="cost" n="06"
           title={<>A full support team <span className="muted">for less than one in-house hire.</span></>}
-          notes={[['05.A',
+          notes={[['06.A',
             'You pay for the hours you need covered, so an account that only wants evenings and weekends is not carrying a night shift it uses twice.']]}
           full={<CostTable cost={COST} />}
           wide
@@ -360,9 +325,9 @@ export default function Home() {
 
         {/* ------------------------------------------------- 04 handle */}
         <Sec
-          id="handle" n="06"
+          id="handle" n="07"
           title={<>What lands in the inbox, <span className="muted">and who takes it.</span></>}
-          notes={[['06.A',
+          notes={[['07.A',
             'The routing is written with you before anything goes live and it is yours to change. Nobody improvises at the moment it matters.']]}
           full={<Manifest rows={HOME.handle.rows} takes={HOME.handle.takes} />}
           wide
@@ -375,9 +340,9 @@ export default function Home() {
 
         {/* ------------------------------------------------- 05 convos */}
         <Sec
-          id="convos" n="07"
+          id="convos" n="08"
           title={<>Two from a store, <span className="muted">two from a building.</span></>}
-          notes={[['07.A',
+          notes={[['08.A',
             'Written examples, not transcripts. No real customer, resident, order or property appears in any of them, and none ever will — publishing a real thread would mean publishing somebody’s customer.']]}
           wide
         >
@@ -390,9 +355,9 @@ export default function Home() {
 
         {/* -------------------------------------------------- 06 tools */}
         <Sec
-          id="tools" n="08"
+          id="tools" n="09"
           title={<>We answer inside the tools <span className="muted">you already pay for.</span></>}
-          notes={[['08.A',
+          notes={[['09.A',
             'Nothing is migrated and you do not buy another tool to make this work. Your helpdesk, your store, your property software — we are users on them, at the narrowest permissions that let the work happen.']]}
           full={<LogoWall marks={MARKS} also={ALSO} note={STACK.note} />}
           wide
@@ -405,12 +370,12 @@ export default function Home() {
 
         {/* ---------------------------------------------------- 07 how */}
         <Sec
-          id="how" n="09"
+          id="how" n="10"
           title={<>How your desk starts, <span className="muted">and how it runs.</span></>}
           notes={[
-            ['09.A',
+            ['10.A',
              'Live in about two weeks from the day access lands. The pilot week is paid, at a reduced rate, and you can stop after it.'],
-            ['09.B',
+            ['10.B',
              'We do not build AI and we do not resell it. You pay the tool directly and own the account, so it stays yours if we part ways.'],
           ]}
           full={
@@ -434,9 +399,9 @@ export default function Home() {
 
         {/* ---------------------------------------------- 08 assistants */}
         <Sec
-          id="assistants" n="10"
+          id="assistants" n="11"
           title={<>Need more hands? <span className="muted">Add a dedicated assistant.</span></>}
-          notes={[['10.A',
+          notes={[['11.A',
             'Store work or property work \u2014 the two industry pages list what each one actually covers. Same people, same playbook, same month-to-month terms as the desk.']]}
           full={
             <Assistants

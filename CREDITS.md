@@ -23,6 +23,7 @@ exactly that reason.
 
 | File | How it was made |
 | --- | --- |
+| `public/images/ring/*.jpg` | 520 x 720 crops of the photographs above, `property-night@2x.jpg` and the `shot-*` screenshots, for the home cover's ring. |
 | `public/images/og.png` | Rendered from `scripts/og.html` — plain white, wordmark and one line. |
 | `public/images/favicon-256.png` | Existing SphereCode mark, carried over unchanged. |
 

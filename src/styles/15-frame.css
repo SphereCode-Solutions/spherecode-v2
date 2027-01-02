@@ -1,0 +1,232 @@
+/* =========================================================================
+   THE FRAME: the bar at the top of every page, the sign-off at the bottom
+   ========================================================================= */
+
+/* ---------- the logo ---------- */
+.logo{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:inherit; white-space:nowrap; flex:none}
+.logo-mark{width:30px; height:30px; flex:none; --logo-bg:var(--ground); transition:transform .8s var(--out)}
+.logo:hover .logo-mark{transform:rotate(-14deg)}
+.logo-txt b{display:block; font-family:var(--f-display); font-weight:600; font-size:20px; letter-spacing:-.045em; line-height:1}
+.logo-txt > span{display:none}
+
+/* ---------- the bar ----------
+   Lined up with the page's content, whatever the screen's width; its ground
+   (::before) reaches 14px further out on each side. */
+.hd{--ink2:var(--dim); --wash:rgba(18,19,20,.06);
+  position:fixed; z-index:90; top:10px; height:56px;
+  left:max(var(--gut), calc((100vw - 1520px) / 2 + var(--gut))); right:max(var(--gut), calc((100vw - 1520px) / 2 + var(--gut)));
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; color:var(--ink); font-size:15px;
+  transition:color .3s ease}
+.hd.is-night{--ink2:rgba(245,244,251,.76); --wash:rgba(255,255,255,.1); color:#fff}
+.hd::before,.hd::after{content:""; position:absolute; z-index:-1; inset:0 -14px; border-radius:16px; opacity:0; transition:opacity .3s ease}
+.hd::before{background:rgba(255,255,255,.93); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:0 0 0 1px rgba(18,19,20,.06), 0 14px 34px -18px rgba(28,20,92,.3)}
+.hd::after{background:rgba(20,18,48,.92); -webkit-backdrop-filter:blur(18px) saturate(1.3); backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.hd.is-scrolled:not(.is-night)::before,html:not([data-oncover]) .hd:not(.is-night)::before,.hd.is-night::after{opacity:1}
+.hd.is-night .logo-mark{--logo-bg:#141230}
+.lite .hd::before{-webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(255,255,255,.97)}
+.lite .hd::after{-webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(20,18,48,.97)}
+.hd-logo{justify-self:start; display:flex}
+
+.hd-nav{position:relative; display:flex; gap:2px}
+.hd-drop{position:relative}
+.tile{display:flex; align-items:center; gap:6px; height:40px; padding:0 15px; border:0; border-radius:10px; background:none;
+  font:inherit; letter-spacing:-.014em; white-space:nowrap; color:var(--ink2); text-decoration:none; cursor:pointer; transition:color .2s ease}
+.tile .chev{width:11px; height:11px; opacity:.6; transition:transform .3s var(--out)}
+.tile:hover,.tile:focus-visible,.tile[aria-current],.tile[data-here],.hd-drop[data-open] > .tile{color:inherit}
+.hd-drop[data-open] .chev{transform:rotate(180deg)}
+.hd :focus-visible{outline:2px solid var(--signal); outline-offset:2px}
+.hd.is-night :focus-visible{outline-color:var(--haze)}
+/* the emblem's bead, on its way between the links */
+.hd-bead{position:absolute; left:-2.5px; bottom:2px; width:5px; height:5px; border-radius:50%; background:var(--signal); pointer-events:none;
+  translate:var(--bx,0) 0; opacity:0; scale:0; transition:translate .5s var(--out), opacity .25s ease, scale .35s var(--out), background-color .3s ease}
+.hd-nav[data-bead] .hd-bead{opacity:1; scale:1}
+.hd.is-night .hd-bead{background:var(--haze)}
+
+.hd-side{justify-self:end; display:flex; align-items:center; gap:20px}
+.clk-l{color:var(--ink2)}
+.clk-t{font-variant-numeric:tabular-nums}
+.clk-t i{font-style:normal}
+.hd-clocks .clk{display:flex; gap:7px; font-size:13.5px; white-space:nowrap}
+.hd .hd-book{--bi:#fff; --bb:var(--ink); --bh:#2A2C2F; min-height:40px; padding:0 16px; border-radius:10px; font-size:14.5px}
+.hd.is-night .hd-book{--bi:var(--ink); --bb:#fff; --bh:#E9E6FB}
+.hd-menu{display:none}
+
+/* every item rises into place on load, left to right */
+.fx .hd-i{animation:hdIn .55s var(--out) backwards; animation-delay:calc(var(--i,0) * 60ms + 80ms)}
+html.ld .hd-i{animation-play-state:paused}
+@keyframes hdIn{from{opacity:0; transform:translate3d(0,10px,0)}}
+
+/* ---- the panels under Services and Contact ---- */
+.stk{position:absolute; z-index:95; top:calc(100% + 14px); left:50%; width:340px; padding:8px; border-radius:16px;
+  background:#fff; color:var(--ink); box-shadow:0 0 0 1px rgba(18,19,20,.07), 0 30px 60px -24px rgba(28,20,92,.38);
+  translate:-50% 0; transform:translate3d(0,-8px,0); transform-origin:50% 0; opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .16s ease, transform .16s ease, visibility 0s linear .16s}
+.stk::before{content:""; position:absolute; inset:-16px 0 auto; height:16px}
+.hd-drop[data-open] .stk{opacity:1; transform:none; visibility:visible; pointer-events:auto;
+  transition:opacity .2s ease, transform .34s var(--out), visibility 0s}
+.stk--wide{width:min(740px,calc(100vw - 2 * var(--gut)))}
+.stk-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 8px}
+.stk-foot{margin-top:8px; padding-top:8px; border-top:1px solid var(--line)}
+.stk-h{display:inline-flex; align-items:center; gap:6px; margin:4px 0; padding:8px 10px; border-radius:8px;
+  font-size:16px; font-weight:500; letter-spacing:-.022em; color:inherit; text-decoration:none}
+.stk-h svg{color:var(--signal); transition:translate .3s var(--out)}
+.stk-h:hover svg{translate:3px 0}
+.stk-row{display:grid; grid-template-columns:36px minmax(0,1fr); gap:12px; align-items:center; padding:9px 10px; border-radius:10px;
+  color:inherit; text-decoration:none; transition:background-color .2s ease}
+.stk-row:hover,.stk-row:focus-visible{background:var(--soft)}
+.stk-ico{display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--mist); color:var(--signal)}
+.stk-row b{display:block; font-size:14.5px; font-weight:500; letter-spacing:-.014em; line-height:1.35}
+.stk-row span span{display:block; font-size:13px; line-height:1.4; color:var(--dim)}
+.stk :is(.stk-row,.stk-h)[aria-current="page"],.stk [aria-current="page"] b{color:var(--signal)}
+.hd .stk :focus-visible{outline-color:var(--signal)}
+@media (max-width:1100px){
+  .hd-clocks{display:none}
+  /* the wide panel is centred on the screen, not on its link */
+  .hd-nav,.hd-drop:has(> .stk--wide){position:static}
+  .hd-bead{display:none}
+  .tile[aria-current],.tile[data-here]{font-weight:500}
+}
+
+/* ---- phones: one row, and a sheet ---- */
+.sheet{display:none}
+@media (max-width:767px){
+  .hd{top:8px; height:54px; grid-template-columns:1fr auto}
+  .hd::before,.hd::after{inset:0 -8px}
+  .hd-nav{display:none}
+  .hd-side{gap:8px}
+  .hd-menu{position:relative; display:block; width:44px; height:44px; margin-right:-6px; padding:0; border:0; border-radius:10px; background:none; color:inherit}
+  .hd-menu i{position:absolute; left:12px; width:20px; height:1.5px; border-radius:1px; background:currentColor; top:21px; translate:0 -3.5px; transition:translate .3s var(--out), rotate .3s var(--out)}
+  .hd-menu i + i{translate:0 3.5px}
+  .is-open .hd-menu i{translate:0 0; rotate:45deg} .is-open .hd-menu i + i{rotate:-45deg}
+  .hd.is-open::before,.hd.is-open::after{opacity:0}
+  .sheet{position:fixed; z-index:-1; inset:0; display:flex; flex-direction:column; justify-content:space-between; gap:28px; overflow-y:auto; overscroll-behavior:contain;
+    padding:calc(var(--navh,62px) + 28px) var(--gut) max(26px,env(safe-area-inset-bottom)); color:#fff;
+    background:radial-gradient(130% 62% at 50% 124%,#CFC6F2,#5B46E8 24%,#3426AA 44%,#1C145C 66%,transparent), var(--band);
+    clip-path:inset(0 0 100% 0); visibility:hidden; transition:clip-path .45s var(--out), visibility 0s linear .45s}
+  .sheet[data-open]{clip-path:inset(0); visibility:visible; transition:clip-path .55s var(--out), visibility 0s}
+  .sheet ul{list-style:none; margin:0; padding:0}
+  .sheet a:where(:not(.btn)){color:inherit; text-decoration:none}
+  .sheet-big a{display:block; padding:9px 0; font-size:clamp(27px,8.2vw,36px); font-weight:500; letter-spacing:-.045em; line-height:1.1}
+  .sheet-sub{display:flex; gap:26px; margin-top:22px !important}
+  .sheet-sub a{display:block; padding:10px 0; font-size:18px; letter-spacing:-.02em; color:rgba(245,244,251,.8)}
+  .sheet li a[aria-current="page"]{color:var(--haze)}
+  .sheet .btn{--bi:var(--ink); --bb:#fff; --bh:#E9E6FB; width:100%; min-height:52px; justify-content:center}
+  .sheet-end p{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 20px; margin-top:16px; font-size:15px}
+  .sheet-end p a{padding:6px 0}
+}
+/* the bar takes no room, so a page without a cover starts below it */
+html:not([data-oncover]) main{padding-top:calc(var(--navh,66px) + 24px)}
+
+/* ---------- the sign-off ----------
+   The way in (FootArch.jsx) is the lit edge of a sphere of radius --R; the
+   light is --T deep, and --H is the whole strip: the light, and the drop of
+   the edge from the middle of the screen to its sides. It stands on the
+   colour every page ends in. */
+.ft{--R:100vw; --T:clamp(110px,13vw,230px); --H:calc(var(--T) + 13.5vw); --ink2:rgba(245,244,251,.66);
+  position:relative; isolation:isolate; overflow:clip; color:#fff; background:var(--band)}
+.ft-rise{position:relative; height:var(--H); overflow:clip; background:var(--ground); view-timeline:--ftRise block}
+.ft--paper .ft-rise{background:#fff}
+.ft-dome{position:absolute; inset:0 0 -1px; background:radial-gradient(circle at 50% calc(var(--R) + var(--T)),
+  var(--band) var(--R),#100E30 calc(var(--R) + var(--T) * .1),#1C145C calc(var(--R) + var(--T) * .22),#3426AA calc(var(--R) + var(--T) * .38),
+  #5B46E8 calc(var(--R) + var(--T) * .54),#A79CF6 calc(var(--R) + var(--T) * .74),#E2DEFA calc(var(--R) + var(--T) * .88),rgba(226,222,250,0) calc(var(--R) + var(--T)))}
+/* an arm from the sphere's middle to its edge, with the bead at the end */
+.ft-orbit{position:absolute; left:50%; top:calc(var(--T) * .46); width:0; height:calc(var(--R) + var(--T) * .54); transform-origin:50% 100%; transform:rotate(14deg)}
+.ft-orbit i{position:absolute; left:-5px; top:-5px; width:10px; height:10px; border-radius:50%; background:#fff; box-shadow:0 0 18px 5px rgba(226,222,250,.55)}
+.ft-night{position:absolute; inset:calc(var(--H) * .5) 0 0; z-index:-1}
+@media (max-width:900px){ .ft{--R:72vw; --H:calc(var(--T) + 20.5vw)} }
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .ft-orbit{animation:ftOrbit linear both; animation-timeline:--ftRise; animation-range:cover 5% cover 95%}
+    .ft-set{view-timeline:--ftSet block}
+    .ft-mark svg{animation:ftName cubic-bezier(.3,.1,.4,1) both; animation-timeline:--ftSet; animation-range:entry 25% entry 100%}
+  }
+}
+@keyframes ftOrbit{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@keyframes ftName{from{transform:translate3d(0,62%,0)}}
+.ft-in{position:relative; z-index:1; display:flex; flex-direction:column; min-height:100svh;
+  padding-top:calc(var(--navh,66px) + clamp(20px,5svh,64px)); overflow:clip}
+.ft a:not(.btn){color:inherit; text-decoration:none}
+.ft :focus-visible{outline-color:var(--haze)}
+.ft-top{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(24px,4vw,72px); align-items:end}
+.ft-motto{margin:0; max-width:13ch; font-size:clamp(44px,min(6.2vw,11svh),118px); font-weight:500; line-height:.95; letter-spacing:-.052em}
+.ft-motto span{color:var(--haze)}
+.ft-act{display:grid; justify-items:start; gap:clamp(18px,2vw,28px)}
+.ft-act p{max-width:46ch; font-size:15.5px; line-height:1.6; letter-spacing:-.008em; color:var(--ink2)}
+.ft-act .btn{--bi:var(--ink); --bb:#fff; --bh:#E9E6FB; min-height:50px; font-size:15.5px}
+.ft-nav{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px clamp(20px,3vw,48px); margin-block:clamp(28px,6svh,72px) auto}
+.ft-nav h3{margin:0 0 12px; font-size:14px; font-weight:400; letter-spacing:-.01em; color:var(--ink2)}
+.ft-nav ul{list-style:none; margin:0; padding:0; display:grid; gap:2px; justify-items:start}
+.ft-nav li{font-size:16px; line-height:1.3; letter-spacing:-.016em; padding-block:5px; overflow-wrap:anywhere}
+.ft-nav a{text-decoration:underline transparent 1px; text-underline-offset:5px; transition:text-decoration-color .25s ease, color .25s ease}
+.ft-nav a:hover{color:var(--haze); text-decoration-color:currentColor}
+.ft-times{display:grid; align-content:start; gap:12px; padding-top:38px}
+.ft-times .clk{display:flex; justify-content:space-between; gap:16px; max-width:260px; font-size:16px; line-height:1.3; letter-spacing:-.016em}
+
+/* the name, going down behind the edge of the sphere */
+.ft-set{--limb:clamp(96px,13vw,210px); position:relative; isolation:isolate; margin-top:clamp(24px,4svh,56px); overflow:clip; overflow-clip-margin:80px}
+.ft-mark{padding-bottom:calc(var(--limb) * .62)}
+.ft-mark svg{display:block; width:100%; height:auto; overflow:visible}
+.ft-mark text{font-family:var(--f-display); font-size:190px; font-weight:600; fill:url(#ft-mark-g)}
+.ft-limb{position:absolute; z-index:1; left:50%; top:calc(100% - var(--limb)); width:340vw; aspect-ratio:1; translate:-50% 0; border-radius:50%;
+  background:radial-gradient(closest-side,var(--band) 94.6%,#1C145C 96.6%,#3426AA 98%,#5B46E8 99.1%,#CFC6F2 99.9%);
+  box-shadow:0 0 70px 6px rgba(91,70,232,.6), 0 0 14px rgba(207,198,242,.55)}
+.ft-base{position:absolute; z-index:2; left:0; right:0; bottom:0; margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  padding-bottom:clamp(8px,1vw,16px); font-size:14px; letter-spacing:-.01em; color:rgba(245,244,251,.8)}
+.ft-base ul{display:flex; gap:4px; list-style:none; margin:0; padding:0}
+.ft-base li a{display:grid; place-items:center; width:44px; height:44px; border-radius:10px; transition:background-color .2s ease}
+.ft-base li a:hover{background:rgba(255,255,255,.14); color:#fff}
+.ft-base > span:last-child{justify-self:end; display:flex; gap:20px}
+.ft-base > span a{padding-block:8px}
+.ft-base > span a:hover{color:#fff; text-decoration:underline; text-underline-offset:5px}
+@media (max-width:900px){
+  .ft-top{grid-template-columns:minmax(0,1fr)}
+  .ft-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ft-nav{margin-block:44px 56px}
+  .ft-set{margin-top:auto}   /* down to the foot of a tall screen */
+  .ft-times{padding-top:0}
+}
+@media (max-width:640px){
+  .ft-act .btn{width:100%; justify-content:center}
+  .ft-nav{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .ft-nav li{padding-block:7px; font-size:15.5px}
+  .ft-nav > div:nth-child(3){grid-column:1}
+  .ft-times{gap:14px}
+  .ft-times .clk{display:grid; gap:2px; justify-content:start}
+  .ft-times .clk-l{font-size:14px}
+  .ft-set{--limb:138px}
+  .ft-mark{padding-bottom:calc(var(--limb) * .84)}
+  .ft-limb{width:420vw}
+  .ft-base{grid-template-columns:1fr auto; row-gap:0}
+  .ft-base ul{order:3; grid-column:1 / -1; justify-self:center}
+}
+/* short laptop screens (1366 x 768): the whole sign-off still fits */
+@media (min-width:901px) and (max-height:880px){
+  .ft-in{padding-top:calc(var(--navh,66px) + 18px)}
+  .ft-motto{font-size:min(5.6vw,10svh)}
+  .ft-act{gap:14px} .ft-act p{font-size:14.5px; line-height:1.5} .ft-act .btn{min-height:44px}
+  .ft-nav{margin-top:22px} .ft-nav h3{margin-bottom:6px} .ft-nav li{padding-block:3px; font-size:15px}
+  .ft-times{gap:7px; padding-top:28px} .ft-times .clk{font-size:15px}
+  .ft-set{--limb:calc(7.5vw + 56px); margin-top:12px}
+}
+/* the home page's line is the longest: a sentence to each row, sized to its
+   column, so it never takes a third row and pushes itself up under the bar */
+@media (min-width:901px){
+  .ft-motto--two{max-width:none; font-size:min(4.9vw,11svh,86px); white-space:nowrap}
+  .ft-motto--two span{display:block}
+}
+/* shorter still: the name sits lower behind the sphere, and the rest closes up */
+@media (min-width:901px) and (max-height:740px){
+  .ft-in{padding-top:calc(var(--navh,66px) + 14px)}
+  .ft-motto{font-size:min(4.6vw,8.4svh)}
+  .ft-act{gap:10px} .ft-act p{max-width:56ch; font-size:14px; line-height:1.42} .ft-act .btn{min-height:40px}
+  .ft-nav{margin-top:14px} .ft-nav h3{margin-bottom:2px} .ft-nav li{padding-block:1px; font-size:14.5px}
+  .ft-times{gap:3px; padding-top:22px} .ft-times .clk{font-size:14.5px}
+  .ft-mark{padding-bottom:calc(var(--limb) * .36)}
+}
+/* a tablet held upright: the whole sign-off on one screen */
+@media (min-width:641px) and (max-width:900px) and (min-height:900px){
+  .ft-motto--two{max-width:none} .ft-motto--two span{display:block}
+  .ft-nav{margin-block:36px 40px}
+}

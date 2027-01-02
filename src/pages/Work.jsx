@@ -15,11 +15,11 @@
    data/work.json which renders nothing at all until a real one exists.
    ===================================================================== */
 import { bookHref, bookAttrs, href } from '@/lib/links'
-import { Sphere } from '@/components/brand/Sphere'
+import { Planet } from '@/components/brand/Planet'
 import { IArrow } from '@/components/icons/Icons'
 import { Page } from '@/components/layout/Page'
 import { Reveal } from '@/components/motion/Reveal'
-import { WorkCards } from '@/components/sections/WorkCards'
+import { ClientStack } from '@/components/sections/ClientStack'
 import WORK from '@/data/work.json'
 
 export default function Work() {
@@ -27,7 +27,7 @@ export default function Work() {
     <Page current="work" overlay>
       <div className="pm wk">
         <section className="wk-head" data-cover>
-          <Sphere className="sph--side" />
+          <Planet phase={0} />
           <div className="wrap">
             <Reveal as="span" className="eyebrow">Work we already run</Reveal>
             <Reveal as="h1" className="d1 wk-h1" delay={60}>
@@ -43,7 +43,7 @@ export default function Work() {
 
         <section className="wk-body" aria-label="Client stories">
           <div className="wrap">
-            <WorkCards clients={WORK.clients} hl="h2" />
+            <ClientStack clients={WORK.clients} />
           </div>
         </section>
 
